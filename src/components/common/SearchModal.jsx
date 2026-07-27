@@ -1,0 +1,148 @@
+import React, { useState } from 'react';
+import { Search, X, BookOpen, Bell, Building, ArrowRight } from 'lucide-react';
+import { collegeData } from '../../data/collegeData';
+
+export default function SearchModal({ isOpen, onClose, onScrollToSection, onOpenApplyModal }) {
+  const [query, setQuery] = useState('');
+
+  if (!isOpen) return null;
+
+  const matchedCourses = collegeData.courses.filter(c => 
+    c.title.toLowerCase().includes(query.toLowerCase()) || 
+    c.subjects.some(s => s.toLowerCase().includes(query.toLowerCase()))
+  );
+
+  const matchedNotices = collegeData.notices.filter(n => 
+    n.title.toLowerCase().includes(query.toLowerCase()) || 
+    n.summary.toLowerCase().includes(query.toLowerCase())
+  );
+
+  const matchedFacilities = collegeData.facilities.filter(f => 
+    f.title.toLowerCase().includes(query.toLowerCase()) || 
+    f.description.toLowerCase().includes(query.toLowerCase())
+  );
+
+  return (
+    <div className="fixed inset-0 z-50 bg-navy-950/80 backdrop-blur-md flex items-start justify-center p-4 pt-20">
+      <div className="bg-white max-w-2xl w-full rounded-3xl shadow-2xl border border-slate-200 overflow-hidden relative animate-slide-up">
+        
+        {/* Search Header Input */}
+        <div className="p-4 bg-navy-900 border-b border-navy-700 flex items-center gap-3">
+          <Search size={20} className="text-gold-400 shrink-0" />
+          <input 
+            type="text"
+            autoFocus
+            placeholder="Quick search courses, notices, facilities..."
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            className="w-full bg-transparent text-white text-sm focus:outline-none placeholder:text-slate-400"
+          />
+          {query && (
+            <button onClick={() => setQuery('')} className="text-slate-400 hover:text-white">
+              <X size={18} />
+            </button>
+          )}
+          <button onClick={onClose} className="text-xs bg-navy-800 text-slate-300 hover:text-white px-2.5 py-1 rounded-lg">
+            Esc
+          </button>
+        </div>
+
+        {/* Search Results list */}
+        <div className="p-6 max-h-[60vh] overflow-y-auto space-y-5">
+          {!query ? (
+            <div className="text-center text-xs text-slate-500 py-6 space-y-2">
+              <p className="font-semibold text-slate-700">Try searching for:</p>
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                <button onClick={() => setQuery('B.Sc')} className="bg-slate-100 px-2.5 py-1 rounded-lg hover:bg-slate-200">B.Sc. PCM</button>
+                <button onClick={() => setQuery('B.Ed')} className="bg-slate-100 px-2.5 py-1 rounded-lg hover:bg-slate-200">B.Ed. NCTE</button>
+                <button onClick={() => setQuery('Fee')} className="bg-slate-100 px-2.5 py-1 rounded-lg hover:bg-slate-200">Fee Structure</button>
+                <button onClick={() => setQuery('Library')} className="bg-slate-100 px-2.5 py-1 rounded-lg hover:bg-slate-200">Central Library</button>
+              </div>
+            </div>
+          ) : (
+            <>
+              {/* Courses results */}
+              {matchedCourses.length > 0 && (
+                <div className="space-y-2">
+                  <h4 className="font-serif font-bold text-xs uppercase text-gold-600 flex items-center gap-1">
+                    <BookOpen size={14} /> Degree Courses ({matchedCourses.length})
+                  </h4>
+                  <div className="space-y-1.5">
+                    {matchedCourses.map(c => (
+                      <div 
+                        key={c.id} 
+                        onClick={() => { onClose(); onScrollToSection('courses'); }}
+                        className="p-3 bg-slate-50 rounded-xl hover:bg-navy-50 cursor-pointer flex items-center justify-between border border-slate-200"
+                      >
+                        <div>
+                          <h5 className="font-bold text-xs text-navy-900">{c.title}</h5>
+                          <p className="text-[11px] text-slate-500">{c.annualFee} • {c.duration}</p>
+                        </div>
+                        <ArrowRight size={14} className="text-gold-600" />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Notices results */}
+              {matchedNotices.length > 0 && (
+                <div className="space-y-2 pt-2">
+                  <h4 className="font-serif font-bold text-xs uppercase text-navy-700 flex items-center gap-1">
+                    <Bell size={14} /> Bulletins & Circulars ({matchedNotices.length})
+                  </h4>
+                  <div className="space-y-1.5">
+                    {matchedNotices.map(n => (
+                      <div 
+                        key={n.id} 
+                        onClick={() => { onClose(); onScrollToSection('notices'); }}
+                        className="p-3 bg-slate-50 rounded-xl hover:bg-navy-50 cursor-pointer flex items-center justify-between border border-slate-200"
+                      >
+                        <div>
+                          <h5 className="font-bold text-xs text-navy-900">{n.title}</h5>
+                          <p className="text-[11px] text-slate-500">{n.date} • {n.category}</p>
+                        </div>
+                        <ArrowRight size={14} className="text-navy-700" />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Facilities results */}
+              {matchedFacilities.length > 0 && (
+                <div className="space-y-2 pt-2">
+                  <h4 className="font-serif font-bold text-xs uppercase text-emerald-700 flex items-center gap-1">
+                    <Building size={14} /> Campus Infrastructure ({matchedFacilities.length})
+                  </h4>
+                  <div className="space-y-1.5">
+                    {matchedFacilities.map(f => (
+                      <div 
+                        key={f.id} 
+                        onClick={() => { onClose(); onScrollToSection('facilities'); }}
+                        className="p-3 bg-slate-50 rounded-xl hover:bg-navy-50 cursor-pointer flex items-center justify-between border border-slate-200"
+                      >
+                        <div>
+                          <h5 className="font-bold text-xs text-navy-900">{f.title}</h5>
+                          <p className="text-[11px] text-slate-500">{f.category}</p>
+                        </div>
+                        <ArrowRight size={14} className="text-emerald-700" />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {matchedCourses.length === 0 && matchedNotices.length === 0 && matchedFacilities.length === 0 && (
+                <div className="text-center py-8 text-xs text-slate-500">
+                  No matching results for "{query}".
+                </div>
+              )}
+            </>
+          )}
+        </div>
+
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,193 @@
+import React from 'react';
+import { 
+  FileText, CheckCircle2, Calendar, Download, HelpCircle, 
+  Sparkles, ArrowRight, ShieldCheck, DollarSign, GraduationCap, Clock
+} from 'lucide-react';
+import { collegeData } from '../../data/collegeData';
+import { societyData } from '../../data/societyData';
+
+export default function AdmissionProcess({ onOpenApplyModal }) {
+  const steps = [
+    {
+      num: "01",
+      title: "Online / Offline Registration",
+      desc: "Fill the application form online via this website or obtain the hardcopy form from the College Admission Cell.",
+      status: "Active Now"
+    },
+    {
+      num: "02",
+      title: "Merit List Publication",
+      desc: "Streamwise merit lists generated based on 10+2 marks (UG) or Graduation marks (PG) published on campus notice board.",
+      status: "Weekly Rounds"
+    },
+    {
+      num: "03",
+      title: "Document Verification",
+      desc: "Visit the college administrative office with original academic marksheets, transfer certificate, and Aadhaar card.",
+      status: "Campus Desk"
+    },
+    {
+      num: "04",
+      title: "Fee Payment & Admission Receipt",
+      desc: "Deposit tuition fee online or via bank challan/demand draft to secure your seat and receive official enrollment number.",
+      status: "Seat Confirmed"
+    }
+  ];
+
+  const importantDates = [
+    { event: "Start of Online Applications (Session 2026-27)", date: "June 01, 2026", status: "Ongoing" },
+    { event: "First Merit List Declaration (UG Courses)", date: "August 05, 2026", status: "Upcoming" },
+    { event: "Counseling & Document Verification Round 1", date: "August 08 - 14, 2026", status: "Upcoming" },
+    { event: "Commencement of Orientation & Regular Classes", date: "August 20, 2026", status: "Upcoming" }
+  ];
+
+  return (
+    <section id="admissions" className="py-20 bg-white relative overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+        
+        {/* Header */}
+        <div className="text-center max-w-3xl mx-auto space-y-3">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-100 text-gold-800 text-xs font-bold uppercase tracking-wider">
+            <GraduationCap size={14} className="text-gold-600" /> Admissions Session 2026-27
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-navy-900 tracking-tight">
+            Admission Process & Fee Structure
+          </h2>
+          <div className="w-20 h-1 bg-gradient-to-r from-gold-400 to-navy-700 mx-auto rounded-full" />
+          <p className="text-slate-600 text-sm sm:text-base">
+            Transparent, merit-based admission procedure for all Undergraduate, Postgraduate, and Professional Degree courses.
+          </p>
+        </div>
+
+        {/* 4-Step Process Roadmap Cards */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {steps.map((step, idx) => (
+            <div 
+              key={idx} 
+              className="bg-slate-50 p-6 rounded-2xl border border-slate-200 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all space-y-3 relative group overflow-hidden"
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-3xl font-display font-extrabold text-gold-500 opacity-80 group-hover:scale-110 transition-transform">
+                  {step.num}
+                </span>
+                <span className="bg-navy-100 text-navy-800 text-[10px] font-bold px-2 py-0.5 rounded uppercase">
+                  {step.status}
+                </span>
+              </div>
+              <h3 className="font-serif font-bold text-lg text-navy-900">{step.title}</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">{step.desc}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* Main Content Grid: Fee Structure Table & Important Dates */}
+        <div className="grid lg:grid-cols-12 gap-8 items-start">
+          
+          {/* Fee Structure Table */}
+          <div className="lg:col-span-7 bg-slate-50 p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xl space-y-6">
+            <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+              <div>
+                <span className="text-xs text-gold-600 font-bold uppercase tracking-wider block">Transparent Annual Fees</span>
+                <h3 className="font-serif font-bold text-xl text-navy-900">Fee Structure Overview (2026-27)</h3>
+              </div>
+              <span className="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full">
+                UGC Approved Rates
+              </span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead>
+                  <tr className="bg-navy-900 text-white">
+                    <th className="p-3 rounded-l-xl">Course Name</th>
+                    <th className="p-3">Duration</th>
+                    <th className="p-3">Annual Fee</th>
+                    <th className="p-3 rounded-r-xl text-right">Fee Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200 text-slate-700">
+                  {collegeData.courses.map((c) => (
+                    <tr key={c.id} className="hover:bg-white transition-colors">
+                      <td className="p-3 font-bold text-navy-900">{c.title}</td>
+                      <td className="p-3">{c.duration.split(' ')[0]} {c.duration.split(' ')[1]}</td>
+                      <td className="p-3 font-semibold text-gold-700">{c.annualFee}</td>
+                      <td className="p-3 text-right">
+                        <span className="bg-slate-200 text-slate-800 text-[10px] px-2 py-0.5 rounded font-medium">
+                          Installment Eligible
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="bg-navy-50 p-4 rounded-xl border border-navy-100 text-xs text-slate-700 space-y-1">
+              <p className="font-bold text-navy-900">Scholarship & Fee Concession Notes:</p>
+              <p>• Government Post-Matric Scholarship available for SC/ST/OBC/EWS candidates.</p>
+              <p>• Up to 50% tuition fee waiver for state-level sports medalists & 90%+ board scorers.</p>
+            </div>
+          </div>
+
+          {/* Important Dates Timeline & Downloads */}
+          <div className="lg:col-span-5 space-y-6">
+            
+            {/* Timeline */}
+            <div className="bg-navy-900 text-white p-6 sm:p-8 rounded-3xl border border-navy-700 shadow-xl space-y-5">
+              <div className="flex items-center gap-2 border-b border-navy-700 pb-3">
+                <Calendar className="text-gold-400" size={20} />
+                <h3 className="font-serif font-bold text-lg text-white">Admission Schedule & Dates</h3>
+              </div>
+
+              <div className="space-y-4">
+                {importantDates.map((item, i) => (
+                  <div key={i} className="flex items-start gap-3 bg-navy-800/80 p-3 rounded-xl border border-navy-700">
+                    <div className="p-2 bg-gold-500/20 text-gold-400 rounded-lg shrink-0">
+                      <Clock size={16} />
+                    </div>
+                    <div className="space-y-0.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[10px] bg-gold-500 text-navy-950 px-2 py-0.2 rounded font-bold uppercase">{item.status}</span>
+                        <span className="text-xs text-gold-400 font-semibold">{item.date}</span>
+                      </div>
+                      <h4 className="text-xs font-semibold text-white pt-0.5">{item.event}</h4>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <button 
+                onClick={onOpenApplyModal}
+                className="w-full bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold py-3 rounded-xl text-xs flex items-center justify-center gap-2 shadow-gold-glow transition-all"
+              >
+                <GraduationCap size={16} /> Start Online Application Now
+              </button>
+            </div>
+
+            {/* Downloads Prospectus Card */}
+            <div className="bg-gold-50 p-6 rounded-2xl border border-gold-200 space-y-3">
+              <div className="flex items-center gap-3">
+                <div className="p-2.5 bg-gold-500 text-navy-950 rounded-xl shadow">
+                  <FileText size={20} />
+                </div>
+                <div>
+                  <h4 className="font-serif font-bold text-navy-900 text-sm">Download Official Prospectus</h4>
+                  <p className="text-xs text-slate-600">Information Brochure 2026-27 (PDF Format)</p>
+                </div>
+              </div>
+              <button 
+                onClick={() => alert("Downloading official Maa Sumitra Educational Society Information Prospectus PDF...")}
+                className="w-full bg-navy-900 hover:bg-navy-800 text-white font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 shadow"
+              >
+                <Download size={15} className="text-gold-400" /> Download Prospectus (4.2 MB)
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  );
+}
