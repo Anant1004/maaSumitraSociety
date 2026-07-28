@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
-import { 
-  Award, Users, Zap, ShieldCheck, CheckCircle2, ChevronRight, 
+import {
+  Award, Users, Zap, ShieldCheck, CheckCircle2, ChevronRight,
   Quote, Calendar, Landmark, BookOpen
 } from 'lucide-react';
 import { societyData } from '../../data/societyData';
 
 export default function SocietyOverview() {
   const [activeLeader, setActiveLeader] = useState(0);
+  const [activeDesk, setActiveDesk] = useState('president');
 
   const getIcon = (iconName) => {
     switch (iconName) {
@@ -20,12 +21,12 @@ export default function SocietyOverview() {
 
   return (
     <section id="society" className="py-20 bg-slate-50 relative overflow-hidden">
-      
+
       {/* Decorative background grid */}
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#0B2545_1px,transparent_1px)] [background-size:16px_16px]" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-16">
-        
+
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-navy-100 text-navy-800 text-xs font-bold uppercase tracking-wider">
@@ -42,7 +43,7 @@ export default function SocietyOverview() {
 
         {/* Vision & Mission Cards Grid */}
         <div className="grid md:grid-cols-2 gap-8">
-          
+
           {/* Society Vision */}
           <div className="bg-white p-8 rounded-2xl shadow-xl border border-slate-200/80 hover:shadow-2xl transition-all relative overflow-hidden group">
             <div className="absolute top-0 right-0 w-32 h-32 bg-gold-500/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-500" />
@@ -104,6 +105,120 @@ export default function SocietyOverview() {
           </div>
         </div>
 
+        {/* Executive Messages (President & Secretary Desk) */}
+        {(societyData.presidentMessage || societyData.secretaryMessage) && (
+          <div id="executive-desk" className="bg-white rounded-3xl p-8 sm:p-12 shadow-2xl border border-slate-200/90 relative overflow-hidden space-y-8">
+            <div className="absolute top-0 right-0 w-80 h-80 bg-gold-500/10 rounded-full blur-3xl pointer-events-none" />
+
+            {/* Header & Desk Switcher Tabs */}
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200/80 pb-6">
+              <div className="space-y-1">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600 text-white text-xs font-bold uppercase tracking-wider shadow-sm">
+                  <Award size={14} className="text-yellow-400" /> Executive Desk Messages
+                </div>
+                <h3 className="text-2xl sm:text-3xl font-serif font-bold text-navy-950">
+                  {activeDesk === 'president'
+                    ? societyData.presidentMessage?.title || "President’s Message"
+                    : societyData.secretaryMessage?.title || "Secretary’s Message"}
+                </h3>
+              </div>
+
+              {/* Desk Toggle Buttons */}
+              <div className="flex items-center gap-2 bg-slate-100 p-1.5 rounded-2xl border border-slate-200">
+                <button
+                  onClick={() => setActiveDesk('president')}
+                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${activeDesk === 'president'
+                      ? 'bg-navy-950 text-yellow-400 shadow-md border border-yellow-500/40'
+                      : 'text-slate-600 hover:text-navy-950'
+                    }`}
+                >
+                  <Award size={14} /> President's Desk
+                </button>
+                <button
+                  onClick={() => setActiveDesk('secretary')}
+                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${activeDesk === 'secretary'
+                      ? 'bg-navy-950 text-yellow-400 shadow-md border border-yellow-500/40'
+                      : 'text-slate-600 hover:text-navy-950'
+                    }`}
+                >
+                  <Award size={14} /> Secretary's Desk
+                </button>
+              </div>
+            </div>
+
+            {/* Active Message Content */}
+            {(() => {
+              const currentMsg = activeDesk === 'president'
+                ? (societyData.presidentMessage || societyData.secretaryMessage)
+                : (societyData.secretaryMessage || societyData.presidentMessage);
+
+              if (!currentMsg) return null;
+
+              return (
+                <div key={activeDesk} className="grid lg:grid-cols-12 gap-8 items-start animate-fade-in">
+
+                  {/* Executive Profile Sidebar */}
+                  <div className="lg:col-span-4 bg-navy-900 text-white p-6 sm:p-8 rounded-2xl border border-navy-700 space-y-5 text-center shadow-lg">
+                    <div className="relative inline-block w-40 h-40 sm:w-48 sm:h-48 rounded-2xl overflow-hidden border-2 border-gold-400 shadow-xl mx-auto">
+                      <img
+                        src={currentMsg.image}
+                        alt={currentMsg.author}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <div className="space-y-1">
+                      <h4 className="font-serif font-bold text-xl text-white">{currentMsg.author}</h4>
+                      <p className="text-gold-400 font-semibold text-xs">{currentMsg.designation}</p>
+                      <p className="text-slate-300 text-xs font-medium pt-1">{currentMsg.organization}</p>
+                    </div>
+                    <div className="pt-2 border-t border-navy-800 text-[11px] text-slate-400 flex items-center justify-center gap-1.5 font-medium">
+                      <CheckCircle2 size={14} className="text-emerald-400" /> Verified Executive Desk
+                    </div>
+                  </div>
+
+                  {/* Message Body */}
+                  <div className="lg:col-span-8 space-y-5 relative text-slate-700">
+                    <Quote size={56} className="text-gold-500/15 absolute -top-4 -left-2 pointer-events-none" />
+
+                    <div className="space-y-2 relative z-10">
+                      <p className="font-serif font-bold text-navy-950 text-base sm:text-lg">
+                        {currentMsg.salutation}
+                      </p>
+                      <p className="text-xs sm:text-sm font-semibold text-gold-600 tracking-wide uppercase">
+                        {currentMsg.greetings}
+                      </p>
+                    </div>
+
+                    <div className="space-y-4 text-xs sm:text-sm sm:leading-relaxed text-slate-700 font-sans relative z-10">
+                      {currentMsg.paragraphs.map((paragraph, idx) => (
+                        <p key={idx}>{paragraph}</p>
+                      ))}
+                    </div>
+
+                    {/* Motto Card Highlight */}
+                    {currentMsg.motto && (
+                      <div className="bg-gradient-to-r from-yellow-500/20 via-red-500/10 to-transparent p-4 rounded-xl border-l-4 border-red-600 text-navy-950 font-serif font-bold text-base italic flex items-center gap-3">
+                        <Quote size={20} className="text-red-600 shrink-0 rotate-180" />
+                        <span>"{currentMsg.motto}"</span>
+                      </div>
+                    )}
+
+                    {/* Valediction & Signoff */}
+                    <div className="pt-4 border-t border-slate-200/80 space-y-1">
+                      <p className="text-xs text-slate-500 italic">{currentMsg.valediction}</p>
+                      <p className="font-serif font-bold text-navy-900 text-base">{currentMsg.author}</p>
+                      <p className="text-xs text-slate-600 font-medium">{currentMsg.designation}, {currentMsg.organization}</p>
+                    </div>
+
+                  </div>
+
+                </div>
+              );
+            })()}
+
+          </div>
+        )}
+
         {/* Leadership Showcase Section */}
         <div id="leadership" className="bg-navy-900 text-white rounded-3xl p-8 sm:p-12 shadow-2xl border border-navy-700 space-y-8">
           <div className="text-center space-y-2 max-w-2xl mx-auto">
@@ -128,12 +243,12 @@ export default function SocietyOverview() {
 
           {/* Active Leader Details */}
           <div className="bg-navy-950/80 rounded-2xl p-6 sm:p-8 border border-gold-500/20 grid lg:grid-cols-12 gap-8 items-center">
-            
+
             <div className="lg:col-span-4 text-center lg:text-left space-y-4">
               <div className="relative inline-block w-40 h-40 sm:w-48 sm:h-48 rounded-2xl overflow-hidden border-2 border-gold-400 shadow-xl mx-auto">
-                <img 
-                  src={societyData.leadership[activeLeader].image} 
-                  alt={societyData.leadership[activeLeader].name} 
+                <img
+                  src={societyData.leadership[activeLeader].image}
+                  alt={societyData.leadership[activeLeader].name}
                   className="w-full h-full object-cover"
                 />
               </div>

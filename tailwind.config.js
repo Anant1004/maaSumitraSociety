@@ -8,7 +8,8 @@ export default {
     extend: {
       colors: {
         navy: {
-          900: '#07162c',
+          950: '#030C1B',
+          900: '#07162C',
           800: '#0B2545',
           700: '#134074',
           600: '#1D4E89',
@@ -23,6 +24,17 @@ export default {
           300: '#FBBF24',
           100: '#FEF3C7',
           50: '#FFFBEB',
+        },
+        brandRed: {
+          700: '#B91C1C',
+          600: '#DC2626',
+          500: '#EF4444',
+          100: '#FEE2E2',
+        },
+        brandYellow: {
+          500: '#EAB308',
+          400: '#FACC15',
+          300: '#FDE047',
         },
         royal: {
           900: '#1e1b4b',

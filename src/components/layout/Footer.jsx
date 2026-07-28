@@ -16,10 +16,10 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
     <footer className="bg-navy-950 text-white border-t border-navy-800 relative">
       
       {/* Top CTA Strip */}
-      <div className="bg-gradient-to-r from-navy-900 via-navy-800 to-navy-900 border-b border-navy-700/80 py-10 px-4">
+      <div className="bg-navy-900 border-b border-navy-800 py-10 px-4">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-1 text-center md:text-left">
-            <span className="bg-gold-500/20 text-gold-400 text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded border border-gold-500/30">
+            <span className="bg-yellow-500/20 text-yellow-400 text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded border border-yellow-500/30">
               Admissions Active 2026-27
             </span>
             <h3 className="font-serif font-bold text-2xl text-white">
@@ -33,15 +33,15 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
           <div className="flex flex-wrap items-center gap-3">
             <button 
               onClick={onOpenApplyModal}
-              className="bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold px-6 py-3 rounded-xl text-xs shadow-gold-glow flex items-center gap-2 transition-all"
+              className="bg-gradient-to-r from-yellow-400 to-gold-500 hover:brightness-110 text-navy-950 font-extrabold px-6 py-3 rounded-xl text-xs shadow-gold-glow flex items-center gap-2 transition-all border border-yellow-300"
             >
               <GraduationCap size={18} /> Apply Online Now
             </button>
             <button 
               onClick={onOpenPortalModal}
-              className="bg-navy-800 hover:bg-navy-700 text-slate-200 font-semibold px-5 py-3 rounded-xl text-xs border border-navy-600 flex items-center gap-2 transition-all"
+              className="bg-red-600 hover:bg-red-700 text-white font-bold px-5 py-3 rounded-xl text-xs border border-red-500 flex items-center gap-2 transition-all shadow-md"
             >
-              <ShieldCheck size={16} className="text-gold-400" /> Student Portal
+              <ShieldCheck size={16} className="text-white" /> Student Portal
             </button>
           </div>
         </div>

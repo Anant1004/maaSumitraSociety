@@ -16,6 +16,7 @@ import FacilitiesPage from './pages/FacilitiesPage';
 import NoticesPage from './pages/NoticesPage';
 import GalleryPage from './pages/GalleryPage';
 import ContactPage from './pages/ContactPage';
+import SupportUsPage from './pages/SupportUsPage';
 
 // Modals
 import AdmissionWizard from './components/admissions/AdmissionWizard';
@@ -85,6 +86,10 @@ export default function App() {
             <Route 
               path="/contact" 
               element={<ContactPage />} 
+            />
+            <Route 
+              path="/support-us" 
+              element={<SupportUsPage />} 
             />
           </Routes>
         </main>

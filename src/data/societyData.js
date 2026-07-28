@@ -9,6 +9,17 @@ export const societyData = {
   phone: "+91 (512) 289-4050 / +91 94150 12345",
   helpline: "+91 98390 67890",
   
+  manjuAryanSociety: {
+    name: "मंजू आर्यन एजुकेशनल एंड वेल्फेयर सोसाइटी",
+    registrationNo: "13",
+    registrationYear: "2007-08",
+    jurisdiction: "संपूर्ण झारखंड",
+    location: "बोकारो (झारखंड)",
+    slogan: "शिक्षित समाज, सशक्त राष्ट्र",
+    tagline: "शिक्षा, चिकित्सा और जनकल्याण को समर्पित एक नाम एवं गौरवशाली सफर",
+    domains: ["शिक्षा", "चिकित्सा", "जनकल्याण"]
+  },
+  
   mission: [
     "Provide accessible, affordable, and high-quality higher education to students across all socio-economic backgrounds.",
     "Foster a culture of scientific inquiry, critical thinking, ethical leadership, and continuous learning.",
@@ -25,20 +36,56 @@ export const societyData = {
     { title: "Integrity & Ethics", desc: "Strong focus on character building, transparency, and ethical conduct across campus.", icon: "ShieldCheck" }
   ],
 
+  presidentMessage: {
+    title: "President’s Message",
+    author: "Dr. Ashok Shahawadi",
+    designation: "President",
+    organization: "Manju Aryan Educational & Welfare Society",
+    salutation: "Dear Students, Parents, and Esteemed Members of the Community,",
+    greetings: "Greetings.",
+    paragraphs: [
+      "It gives me immense pleasure and a deep sense of pride to connect with you as the President of the 'Manju Aryan Educational & Welfare Society'. Our society was founded with a noble vision to empower every section of the community and contribute meaningfully to building a progressive nation.",
+      "We firmly believe that the foundation of a prosperous society rests upon a strong, accessible, and inclusive educational system. Guided by this core philosophy, our premier institutions—Chhotanagpur Inter College and Maa Sumitra Thakur Degree College—are constantly striving for excellence. These institutions do not just focus on academic syllabus; we are deeply committed to instilling strong moral values, discipline, and leadership qualities in our students to prepare them as responsible future citizens.",
+      "This transformative journey would not have been possible without the unwavering support of our mentors, dedicated faculty, management members, and well-wishers. I extend my heartfelt gratitude to everyone and assure you that our society will remain steadfast on this sacred path of education and social welfare.",
+      "Let us all join hands to keep the flame of knowledge burning bright."
+    ],
+    motto: "Empowered Education, Prosperous Nation.",
+    valediction: "Wishing you all a bright and successful future ahead.",
+    image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80"
+  },
+
+  secretaryMessage: {
+    title: "Secretary’s Message",
+    author: "Dhaneshwar Thakur",
+    designation: "Secretary & Managing Trustee",
+    organization: "Manju Aryan Educational & Welfare Society",
+    salutation: "Dear Friends, Well-wishers, and Respected Members of the Society,",
+    greetings: "Greetings.",
+    paragraphs: [
+      "It is a matter of immense pride and privilege for me to connect with you as the General Secretary of the 'Manju Aryan Educational & Welfare Society'. The core mission of our society is to provide quality education, accessible healthcare, and means of self-reliance to every section of society, especially the underprivileged and needy families.",
+      "We firmly believe that education is not just about learning letters, but the most powerful medium for character building and driving positive social change. Guided by this vision, through our premier institutions—Chhotanagpur Inter College and Maa Sumitra Thakur Degree College—we are empowering the youth with higher education and skill development, preparing them for future challenges. Our institutions are deeply committed to fostering a modern academic environment that ensures the holistic development of our students.",
+      "This journey would not have been possible without the selfless support and dedication of our board members, faculty, volunteers, and donors. Your trust is our greatest strength. We stand fully committed to expanding our horizons and realizing this grand educational and social vision.",
+      "Let us join hands to build an inclusive and prosperous society where every individual has an equal opportunity to thrive."
+    ],
+    motto: "Empowered Education, Prosperous Society.",
+    valediction: "With warm regards and best wishes,",
+    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80"
+  },
+
   leadership: [
     {
-      name: "Dr. Ramakant Sharma",
-      designation: "President & Founder Chairman",
-      qualification: "M.A., Ph.D. (Higher Education)",
-      message: "For over two decades, Maa Sumitra Educational Society has remained steadfast in its promise to nurture intellect, integrity, and innovation. We believe education is not merely the transmission of knowledge, but the awakening of human potential. Maa Sumitra Degree College stands as a shining beacon of this commitment, empowering thousands of graduates to lead with confidence.",
+      name: "Dr. Ashok Shahawadi",
+      designation: "President",
+      qualification: "Eminent Educationist & Social Visionary",
+      message: "We firmly believe that the foundation of a prosperous society rests upon a strong, accessible, and inclusive educational system. Guided by this core philosophy, our premier institutions—Chhotanagpur Inter College and Maa Sumitra Thakur Degree College—are constantly striving for excellence.",
       image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80"
     },
     {
-      name: "Er. Suresh Chandra Verma",
-      designation: "General Secretary & Managing Trustee",
-      qualification: "M.Tech (IIT), Philanthropist",
-      message: "Our vision is to equip our youth with modern scientific tools, digital fluency, and strong moral values. We continuously upgrade campus infrastructure, smart classrooms, research laboratories, and sports arenas to provide our students a world-class holistic environment.",
-      image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80"
+      name: "Dhaneshwar Thakur",
+      designation: "Secretary & Managing Trustee",
+      qualification: "Social Reformer & Educationist",
+      message: "Guided by our mission, through our premier institutions—Chhotanagpur Inter College and Maa Sumitra Thakur Degree College—we are empowering the youth with higher education and skill development. Let us join hands to build an inclusive and prosperous society.",
+      image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80"
     },
     {
       name: "Prof. (Dr.) Meenakshi Dwivedi",
