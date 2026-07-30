@@ -1,212 +1,297 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { 
-  GraduationCap, Phone, Mail, MapPin, Award, ShieldCheck, 
-  ChevronRight, ArrowUp, Heart, ExternalLink, BookOpen, Landmark
-} from 'lucide-react';
-import { societyData } from '../../data/societyData';
-import { collegeData } from '../../data/collegeData';
+  FaUniversity, FaGraduationCap, FaSchool, FaHeartbeat, FaPhoneAlt, FaEnvelope, 
+  FaMapMarkerAlt, FaPaperPlane, FaShieldAlt, FaChevronRight, FaArrowUp, FaFacebookF, 
+  FaTwitter, FaLinkedinIn, FaInstagram, FaYoutube, FaHeart 
+} from 'react-icons/fa';
+import { SOCIETY_INFO, INSTITUTIONS } from '../../constants/societyData';
 
 export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
+  const [email, setEmail] = useState('');
+  const [subscribed, setSubscribed] = useState(false);
+
+  const handleSubscribe = (e) => {
+    e.preventDefault();
+    if (email.trim()) {
+      setSubscribed(true);
+      setTimeout(() => setSubscribed(false), 4000);
+      setEmail('');
+    }
+  };
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <footer className="bg-navy-950 text-white border-t border-navy-800 relative">
-      
-      {/* Top CTA Strip */}
-      <div className="bg-navy-900 border-b border-navy-800 py-10 px-4">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="space-y-1 text-center md:text-left">
-            <span className="bg-yellow-500/20 text-yellow-400 text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded border border-yellow-500/30">
-              Admissions Active 2026-27
+    <footer className="bg-[#0F172A] text-white border-t border-white/10 relative overflow-hidden">
+      {/* Top Action Banner Strip */}
+      <div className="bg-gradient-to-r from-[#1E40AF] via-[#0F172A] to-[#1E40AF] py-12 px-6 border-b border-white/10">
+        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-6">
+          <div className="space-y-2 text-center lg:text-left">
+            <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-[#F59E0B]/20 text-[#F59E0B] border border-[#F59E0B]/30 uppercase tracking-wider">
+              <FaShieldAlt /> <span>Admissions Active 2026-27</span>
             </span>
-            <h3 className="font-serif font-bold text-2xl text-white">
-              Ready to begin your higher education journey?
+            <h3 className="font-heading font-bold text-2xl md:text-3xl text-white">
+              Embark on a World-Class Academic & Social Journey
             </h3>
-            <p className="text-xs text-slate-300">
-              Apply online for B.A., B.Sc., B.Com., B.Ed., M.A., M.Sc., M.Com. at Maa Sumitra Degree College.
+            <p className="text-sm text-slate-300 max-w-2xl">
+              Apply online for Degree, Paramedical, Vocational, or Schooling admissions under Manju Aryan Educational & Welfare Society.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <button 
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <button
               onClick={onOpenApplyModal}
-              className="bg-gradient-to-r from-yellow-400 to-gold-500 hover:brightness-110 text-navy-950 font-extrabold px-6 py-3 rounded-xl text-xs shadow-gold-glow flex items-center gap-2 transition-all border border-yellow-300"
+              className="btn-accent-gradient text-[#0F172A] font-extrabold px-7 py-3.5 rounded-2xl text-sm shadow-xl flex items-center space-x-2"
             >
-              <GraduationCap size={18} /> Apply Online Now
+              <FaGraduationCap className="text-lg" />
+              <span>Apply Online Now</span>
             </button>
-            <button 
+            <button
               onClick={onOpenPortalModal}
-              className="bg-red-600 hover:bg-red-700 text-white font-bold px-5 py-3 rounded-xl text-xs border border-red-500 flex items-center gap-2 transition-all shadow-md"
+              className="bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-3.5 rounded-2xl text-sm border border-white/20 flex items-center space-x-2 transition-all"
             >
-              <ShieldCheck size={16} className="text-white" /> Student Portal
+              <FaUniversity className="text-lg" />
+              <span>Student Portal Login</span>
             </button>
           </div>
         </div>
       </div>
 
-      {/* Main Multi-Column Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
+      {/* Main 4-Column Section */}
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
         
-        {/* Col 1: Branding & Accreditation */}
-        <div className="lg:col-span-2 space-y-4">
-          <Link to="/" className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-xl bg-white/95 p-1 flex items-center justify-center border border-gold-500/40 overflow-hidden shrink-0">
-              <img 
-                src="/CN-logo.png" 
-                alt="Maa Sumitra Educational Society Logo" 
-                className="w-full h-full object-contain"
-              />
+        {/* Column 1: Branding & Mission */}
+        <div className="space-y-5">
+          <Link to="/" className="flex items-center space-x-3 group">
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#1E40AF] to-[#F59E0B] p-0.5 shadow-lg">
+              <div className="w-full h-full bg-[#0F172A] rounded-[14px] flex items-center justify-center">
+                <FaUniversity className="text-[#F59E0B] text-xl" />
+              </div>
             </div>
             <div>
-              <span className="text-[10px] text-gold-400 font-bold uppercase tracking-widest block">Educational Society</span>
-              <h4 className="font-serif font-bold text-lg text-white leading-snug">
-                Maa Sumitra Educational Society
+              <span className="text-[10px] font-bold text-[#F59E0B] uppercase tracking-wider block">Educational & Welfare Society</span>
+              <h4 className="font-heading font-bold text-base text-white leading-tight">
+                {SOCIETY_INFO.name}
               </h4>
             </div>
           </Link>
 
-          <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
-            Registered educational body established in {societyData.establishedYear} dedicated to providing accessible, high-quality higher education, scientific research, and teacher training.
+          <p className="text-xs text-slate-300 leading-relaxed">
+            Registered educational and social welfare organization dedicated to providing high-quality higher education, healthcare, and rural empowerment since {SOCIETY_INFO.established}.
           </p>
 
-          {/* Affiliation Badges */}
-          <div className="pt-2 space-y-2">
-            <div className="bg-navy-900 p-3 rounded-xl border border-navy-800 text-xs text-slate-300 space-y-1">
-              <div className="flex items-center gap-1.5 text-gold-400 font-bold text-[11px]">
-                <ShieldCheck size={14} /> Flagship: {collegeData.name}
-              </div>
-              <p className="text-[11px] text-slate-400">• {collegeData.affiliation}</p>
-              <p className="text-[11px] text-slate-400">• {collegeData.ugcStatus}</p>
-              <p className="text-[11px] text-slate-400">• {collegeData.naacGrade}</p>
+          <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-1">
+            <div className="flex items-center space-x-2 text-[#F59E0B] font-semibold text-xs">
+              <FaShieldAlt /> <span>Tax Exemption Status</span>
             </div>
+            <p className="text-[11px] text-slate-300">
+              Contributions qualify for 50% tax deduction under <strong className="text-white">Section 80G</strong> of the Income Tax Act.
+            </p>
+            <p className="text-[10px] text-slate-400">Ref: {SOCIETY_INFO.taxExemptionNo}</p>
+          </div>
+
+          <div className="flex items-center space-x-3 pt-2">
+            <a href="https://facebook.com" target="_blank" rel="noreferrer" className="w-9 h-9 rounded-xl bg-white/5 hover:bg-[#1E40AF] text-slate-300 hover:text-white flex items-center justify-center transition-all border border-white/10">
+              <FaFacebookF className="text-sm" />
+            </a>
+            <a href="https://twitter.com" target="_blank" rel="noreferrer" className="w-9 h-9 rounded-xl bg-white/5 hover:bg-[#1E40AF] text-slate-300 hover:text-white flex items-center justify-center transition-all border border-white/10">
+              <FaTwitter className="text-sm" />
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="w-9 h-9 rounded-xl bg-white/5 hover:bg-[#1E40AF] text-slate-300 hover:text-white flex items-center justify-center transition-all border border-white/10">
+              <FaLinkedinIn className="text-sm" />
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noreferrer" className="w-9 h-9 rounded-xl bg-white/5 hover:bg-[#1E40AF] text-slate-300 hover:text-white flex items-center justify-center transition-all border border-white/10">
+              <FaInstagram className="text-sm" />
+            </a>
+            <a href="https://youtube.com" target="_blank" rel="noreferrer" className="w-9 h-9 rounded-xl bg-white/5 hover:bg-[#1E40AF] text-slate-300 hover:text-white flex items-center justify-center transition-all border border-white/10">
+              <FaYoutube className="text-sm" />
+            </a>
           </div>
         </div>
 
-        {/* Col 2: Degree College Page Links */}
-        <div className="space-y-3">
-          <h4 className="font-serif font-bold text-sm text-gold-400 uppercase tracking-wider border-b border-navy-800 pb-2">
-            Degree College
+        {/* Column 2: Quick Links */}
+        <div className="space-y-4">
+          <h4 className="font-heading font-bold text-sm text-[#F59E0B] uppercase tracking-wider border-b border-white/10 pb-2">
+            Quick Navigation
           </h4>
-          <ul className="space-y-2 text-xs text-slate-300">
+          <ul className="space-y-2.5 text-xs text-slate-300">
             <li>
-              <Link to="/degree-college" className="hover:text-gold-400 transition-colors flex items-center gap-1">
-                <ChevronRight size={12} className="text-gold-500" /> Principal's Message
+              <Link to="/about-society" className="hover:text-[#F59E0B] transition-colors flex items-center space-x-2">
+                <FaChevronRight className="text-[10px] text-[#F59E0B]" />
+                <span>About Society & Leadership</span>
               </Link>
             </li>
             <li>
-              <Link to="/courses" className="hover:text-gold-400 transition-colors flex items-center gap-1">
-                <ChevronRight size={12} className="text-gold-500" /> B.A., B.Sc., B.Com. Courses
+              <Link to="/degree-college" className="hover:text-[#F59E0B] transition-colors flex items-center space-x-2">
+                <FaChevronRight className="text-[10px] text-[#F59E0B]" />
+                <span>Maa Sumitra Degree College</span>
               </Link>
             </li>
             <li>
-              <Link to="/courses" className="hover:text-gold-400 transition-colors flex items-center gap-1">
-                <ChevronRight size={12} className="text-gold-500" /> B.Ed. Teacher Training
+              <Link to="/courses" className="hover:text-[#F59E0B] transition-colors flex items-center space-x-2">
+                <FaChevronRight className="text-[10px] text-[#F59E0B]" />
+                <span>Academic Degree Programs</span>
               </Link>
             </li>
             <li>
-              <Link to="/courses" className="hover:text-gold-400 transition-colors flex items-center gap-1">
-                <ChevronRight size={12} className="text-gold-500" /> M.A., M.Sc., M.Com. Masters
+              <Link to="/facilities" className="hover:text-[#F59E0B] transition-colors flex items-center space-x-2">
+                <FaChevronRight className="text-[10px] text-[#F59E0B]" />
+                <span>Campus Infrastructure & Labs</span>
               </Link>
             </li>
             <li>
-              <Link to="/admissions" className="hover:text-gold-400 transition-colors flex items-center gap-1">
-                <ChevronRight size={12} className="text-gold-500" /> Fee Structure Overview
+              <Link to="/gallery" className="hover:text-[#F59E0B] transition-colors flex items-center space-x-2">
+                <FaChevronRight className="text-[10px] text-[#F59E0B]" />
+                <span>Photo & Media Gallery</span>
+              </Link>
+            </li>
+            <li>
+              <Link to="/support-us" className="hover:text-[#F59E0B] transition-colors flex items-center space-x-2">
+                <FaChevronRight className="text-[10px] text-[#F59E0B]" />
+                <span>Support & Donation Causes</span>
+              </Link>
+            </li>
+            <li>
+              <Link to="/contact" className="hover:text-[#F59E0B] transition-colors flex items-center space-x-2">
+                <FaChevronRight className="text-[10px] text-[#F59E0B]" />
+                <span>Contact & Campus Map</span>
               </Link>
             </li>
           </ul>
         </div>
 
-        {/* Col 3: Society Network */}
-        <div className="space-y-3">
-          <h4 className="font-serif font-bold text-sm text-gold-400 uppercase tracking-wider border-b border-navy-800 pb-2">
-            Society Pages
+        {/* Column 3: Society Institutions */}
+        <div className="space-y-4">
+          <h4 className="font-heading font-bold text-sm text-[#F59E0B] uppercase tracking-wider border-b border-white/10 pb-2">
+            Our Institutions
           </h4>
-          <ul className="space-y-2 text-xs text-slate-300">
-            <li>
-              <Link to="/about-society" className="hover:text-gold-400 transition-colors flex items-center gap-1">
-                <ChevronRight size={12} className="text-gold-500" /> Governing Board
+          <div className="space-y-3">
+            {INSTITUTIONS.map((inst) => (
+              <Link
+                key={inst.id}
+                to={inst.link}
+                className="group p-2.5 rounded-xl bg-white/5 hover:bg-[#1E40AF]/30 border border-white/5 hover:border-white/20 transition-all flex items-center space-x-3"
+              >
+                <div className="w-8 h-8 rounded-lg bg-[#0F172A] border border-white/20 flex items-center justify-center shrink-0">
+                  {inst.id === 'msdc' && <FaUniversity className="text-[#F59E0B] text-xs" />}
+                  {inst.id === 'maps' && <FaSchool className="text-[#F59E0B] text-xs" />}
+                  {inst.id === 'manp' && <FaHeartbeat className="text-[#F59E0B] text-xs" />}
+                  {inst.id === 'sdvtc' && <FaGraduationCap className="text-[#F59E0B] text-xs" />}
+                </div>
+                <div>
+                  <h5 className="font-heading font-semibold text-white group-hover:text-[#F59E0B] text-xs transition-colors">
+                    {inst.name}
+                  </h5>
+                  <span className="text-[10px] text-slate-400 block">{inst.category}</span>
+                </div>
               </Link>
-            </li>
-            <li>
-              <Link to="/facilities" className="hover:text-gold-400 transition-colors flex items-center gap-1">
-                <ChevronRight size={12} className="text-gold-500" /> Science & Digital Labs
-              </Link>
-            </li>
-            <li>
-              <Link to="/facilities" className="hover:text-gold-400 transition-colors flex items-center gap-1">
-                <ChevronRight size={12} className="text-gold-500" /> Central Digital Library
-              </Link>
-            </li>
-            <li>
-              <Link to="/notices" className="hover:text-gold-400 transition-colors flex items-center gap-1">
-                <ChevronRight size={12} className="text-gold-500" /> University Notices
-              </Link>
-            </li>
-            <li>
-              <Link to="/gallery" className="hover:text-gold-400 transition-colors flex items-center gap-1">
-                <ChevronRight size={12} className="text-gold-500" /> Campus Media Gallery
-              </Link>
-            </li>
-          </ul>
+            ))}
+          </div>
         </div>
 
-        {/* Col 4: Contact & Welfare */}
-        <div className="space-y-3">
-          <h4 className="font-serif font-bold text-sm text-gold-400 uppercase tracking-wider border-b border-navy-800 pb-2">
-            Helplines & Welfare
+        {/* Column 4: Contact & Newsletter */}
+        <div className="space-y-4">
+          <h4 className="font-heading font-bold text-sm text-[#F59E0B] uppercase tracking-wider border-b border-white/10 pb-2">
+            Contact & Newsletter
           </h4>
+          
           <div className="space-y-2 text-xs text-slate-300">
-            <p className="flex items-start gap-2">
-              <MapPin size={14} className="text-gold-500 shrink-0 mt-0.5" />
-              <span>Campus Zone, District Headquarters - 284001</span>
+            <p className="flex items-start space-x-2">
+              <FaMapMarkerAlt className="text-[#F59E0B] shrink-0 mt-0.5" />
+              <span>{SOCIETY_INFO.address}</span>
             </p>
-            <p className="flex items-center gap-2">
-              <Phone size={14} className="text-gold-500 shrink-0" />
-              <span>{societyData.phone.split('/')[0]}</span>
+            <p className="flex items-center space-x-2">
+              <FaPhoneAlt className="text-[#F59E0B] shrink-0" />
+              <span>{SOCIETY_INFO.helpline}</span>
             </p>
-            <p className="flex items-center gap-2">
-              <Mail size={14} className="text-gold-500 shrink-0" />
-              <span>{societyData.email}</span>
+            <p className="flex items-center space-x-2">
+              <FaEnvelope className="text-[#F59E0B] shrink-0" />
+              <span>{SOCIETY_INFO.email}</span>
             </p>
-            <div className="pt-2">
-              <span className="bg-red-900/60 text-red-300 text-[10px] font-bold px-2 py-1 rounded border border-red-700 block text-center">
-                Anti-Ragging Helpline: 1800-180-5522
-              </span>
-            </div>
           </div>
+
+          {/* Live Status Badge */}
+          <div className="flex items-center space-x-2 text-[11px] text-emerald-400 font-semibold bg-emerald-950/60 px-3 py-1.5 rounded-xl border border-emerald-800">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span>Central Office Open • {SOCIETY_INFO.workingHours}</span>
+          </div>
+
+          {/* Newsletter Form */}
+          <form onSubmit={handleSubscribe} className="space-y-2 pt-1">
+            <label className="text-[11px] text-slate-400 block">Subscribe to Quarterly Bulletin</label>
+            <div className="flex items-center">
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Enter your email"
+                className="w-full bg-white/10 text-white placeholder-slate-400 px-3.5 py-2 rounded-l-xl text-xs focus:outline-none focus:ring-1 focus:ring-[#F59E0B] border border-white/10"
+              />
+              <button
+                type="submit"
+                className="btn-accent-gradient text-[#0F172A] px-4 py-2 rounded-r-xl text-xs font-bold shrink-0"
+              >
+                <FaPaperPlane />
+              </button>
+            </div>
+            {subscribed && (
+              <span className="text-[11px] text-[#F59E0B] font-semibold block">Thank you for subscribing!</span>
+            )}
+          </form>
         </div>
 
       </div>
 
-      {/* Bottom Bar Disclaimers */}
-      <div className="bg-navy-950 border-t border-navy-900 py-6 px-4 text-xs text-slate-400">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
-          
+      {/* Interactive Map Embed Section */}
+      <div className="max-w-7xl mx-auto px-6 pb-12">
+        <div className="rounded-3xl overflow-hidden border border-white/10 shadow-2xl relative h-64">
+          <iframe
+            title="Society Campus Location"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d114000.0!2d82.7!3d26.8!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjbCsDQ4JzAwLjAiTiA4MsKwNDInMDAuMCJF!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin"
+            width="100%"
+            height="100%"
+            style={{ border: 0, filter: "brightness(0.85) contrast(1.1)" }}
+            allowFullScreen=""
+            loading="lazy"
+          ></iframe>
+          <div className="absolute bottom-4 left-4 bg-[#0F172A]/90 backdrop-blur-md px-4 py-2 rounded-xl border border-white/20 text-xs font-semibold text-white flex items-center space-x-2 shadow-lg">
+            <FaMapMarkerAlt className="text-[#F59E0B]" />
+            <span>Manju Aryan Educational & Welfare Society Campus Enclave</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Legal Bar */}
+      <div className="bg-[#020617] py-6 px-6 border-t border-white/10 text-xs text-slate-400">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
           <div>
-            <p>© {new Date().getFullYear()} Maa Sumitra Educational Society. All Rights Reserved.</p>
-            <p className="text-[11px] text-slate-500">Managing Maa Sumitra Degree College • UGC 2(f) & 12(B) Recognized • NAAC Accredited</p>
+            <p>© {new Date().getFullYear()} Manju Aryan Educational & Welfare Society. All Rights Reserved.</p>
+            <p className="text-[11px] text-slate-500">Registered under Societies Registration Act XXI of 1860 • 80G Certified NGO</p>
           </div>
 
-          <div className="flex items-center gap-4 text-[11px]">
-            <a href="#privacy" onClick={(e) => { e.preventDefault(); alert("Maa Sumitra Educational Society Privacy & Data Protection Policy."); }} className="hover:text-gold-400">Privacy Policy</a>
+          <div className="flex items-center space-x-4">
+            <button onClick={() => alert("Society Privacy & Data Protection Policy.")} className="hover:text-[#F59E0B] transition-colors">
+              Privacy Policy
+            </button>
             <span>•</span>
-            <a href="#terms" onClick={(e) => { e.preventDefault(); alert("Institutional Terms & Academic Disclaimers."); }} className="hover:text-gold-400">Terms of Service</a>
+            <button onClick={() => alert("Institutional Terms & Academic Regulations.")} className="hover:text-[#F59E0B] transition-colors">
+              Terms of Service
+            </button>
             <span>•</span>
-            <button 
+            <button
               onClick={scrollToTop}
-              className="bg-navy-800 text-gold-400 p-2 rounded-lg hover:bg-gold-500 hover:text-navy-950 transition-all flex items-center gap-1 font-semibold"
+              className="p-2 rounded-xl bg-white/10 hover:bg-[#F59E0B] text-white hover:text-[#0F172A] transition-all flex items-center space-x-1"
               title="Back to Top"
             >
-              <ArrowUp size={14} /> Top
+              <FaArrowUp className="text-xs" />
             </button>
           </div>
-
         </div>
       </div>
-
     </footer>
   );
 }

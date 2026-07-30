@@ -14,6 +14,7 @@ export default function Navbar({
 }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
@@ -28,9 +29,10 @@ export default function Navbar({
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close mobile drawer when route changes
+  // Close mobile drawer & dropdown when route changes
   useEffect(() => {
     setMobileMenuOpen(false);
+    setDropdownOpen(false);
   }, [location.pathname]);
 
   const navLinkClass = ({ isActive }) =>
@@ -40,9 +42,9 @@ export default function Navbar({
     }`;
 
   return (
-    <header className="sticky top-0 z-50 w-full transition-all duration-300">
+    <header className="sticky top-0 z-50 w-full transition-all duration-300 bg-[#090D16]">
       {/* Top Announcement Ticker */}
-      <div className="bg-navy-900 text-slate-200 text-xs py-1.5 px-4 border-b border-navy-700/50 flex flex-wrap items-center justify-between gap-2">
+      <div className="bg-[#090D16] text-yellow-400 text-xs py-1.5 px-4 border-b border-navy-700/50 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 overflow-hidden max-w-full md:max-w-3xl">
           <span className="bg-gold-500 text-navy-900 font-bold px-2 py-0.5 rounded text-[10px] uppercase tracking-wider animate-pulse flex items-center gap-1 shrink-0">
             <Bell size={12} /> पंजीकृत संस्था • 13
@@ -66,9 +68,9 @@ export default function Navbar({
         </div>
       </div>
 
-      {/* Main Bar */}
-      <div className={`bg-navy-100 text-white shadow-xl transition-all duration-300 ${isScrolled ? 'py-2.5 bg-navy-100/95 backdrop-blur-md border-b border-navy-700' : 'py-4'}`}>
-        <div className="px-4 sm:px-6 flex items-center justify-between">
+      {/* Main Navigation Bar */}
+      <div className={`bg-white text-navy-950 shadow-md transition-all duration-300 border-b border-slate-200 ${isScrolled ? 'py-2.5 bg-white/95 backdrop-blur-md' : 'py-3.5'}`}>
+        <div className="w-full flex justify-between px-8 items-center">
 
           {/* Logo & Branding */}
           <Link to="/" className="flex items-center gap-3 cursor-pointer group">
@@ -92,15 +94,80 @@ export default function Navbar({
             </div>
           </Link>
 
-          {/* Desktop Navigation Links (Only requested items) */}
+          {/* Desktop Navigation Links */}
           <nav className="hidden lg:flex items-center gap-1 xl:gap-2 font-medium text-sm">
             <NavLink to="/" end className={navLinkClass}>
               <Home size={16} /> Home
             </NavLink>
 
-            <NavLink to="/about-society" className={navLinkClass}>
-              <Landmark size={16} /> About Us
-            </NavLink>
+            {/* About & Institutions Dropdown */}
+            <div
+              className="relative"
+              onMouseEnter={() => setDropdownOpen(true)}
+              onMouseLeave={() => setDropdownOpen(false)}
+            >
+              <button
+                onClick={() => setDropdownOpen(!dropdownOpen)}
+                className={`px-3 py-2 rounded-lg transition-colors flex items-center gap-1 font-medium ${
+                  location.pathname === '/about-society'
+                    ? 'bg-navy-100 text-navy-800 font-semibold border-b-2 border-navy-800'
+                    : 'text-slate-600 hover:text-gold-400 hover:bg-navy-100'
+                }`}
+              >
+                <Landmark size={16} />
+                <span>About & Wings</span>
+                <ChevronDown size={14} className={`transition-transform duration-200 ${dropdownOpen ? 'rotate-180 text-gold-600' : ''}`} />
+              </button>
+
+              {/* Dropdown Menu Container */}
+              {dropdownOpen && (
+                <div className="absolute top-full left-0 w-72 bg-white rounded-2xl shadow-2xl border border-slate-200 py-2 mt-1 z-50 space-y-1">
+                  <Link
+                    to="/about-society"
+                    className="flex items-center gap-2.5 px-4 py-2.5 text-xs text-navy-950 hover:bg-slate-50 font-semibold border-b border-slate-100"
+                  >
+                    <Landmark size={15} className="text-[#1E40AF]" />
+                    <div>
+                      <div className="font-bold">About Society (हमारा परिचय)</div>
+                      <div className="text-[10px] text-slate-500 font-normal">History, Registration & Governance</div>
+                    </div>
+                  </Link>
+
+                  <Link
+                    to="/about-society#institutions"
+                    className="flex items-center gap-2.5 px-4 py-2 text-xs text-slate-800 hover:bg-slate-50 font-medium"
+                  >
+                    <GraduationCap size={15} className="text-slate-700" />
+                    <div>
+                      <div className="font-bold">1. Chhotanagpur Inter College</div>
+                      <div className="text-[10px] text-slate-500">JAC Code: CNIC-BK • Intermediate 11 & 12</div>
+                    </div>
+                  </Link>
+
+                  <Link
+                    to="/degree-college"
+                    className="flex items-center gap-2.5 px-4 py-2 text-xs text-slate-800 hover:bg-slate-50 font-medium"
+                  >
+                    <Award size={15} className="text-[#F59E0B]" />
+                    <div>
+                      <div className="font-bold">2. Maa Sumitra Thakur Degree College</div>
+                      <div className="text-[10px] text-slate-500">JSOU Study Centre SCPA013 • UG Degrees</div>
+                    </div>
+                  </Link>
+
+                  <Link
+                    to="/about-society#institutions"
+                    className="flex items-center gap-2.5 px-4 py-2 text-xs text-slate-800 hover:bg-slate-50 font-medium"
+                  >
+                    <BookOpen size={15} className="text-emerald-600" />
+                    <div>
+                      <div className="font-bold">3. Maa Sumitra Ki Pathshala</div>
+                      <div className="text-[10px] text-slate-500">Digital Classes • Education at Every Doorstep</div>
+                    </div>
+                  </Link>
+                </div>
+              )}
+            </div>
 
             <NavLink to="/about-society#vision" className={navLinkClass}>
               <BookOpen size={16} /> Our Vision & Mission

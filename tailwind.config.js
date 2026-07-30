@@ -7,80 +7,66 @@ export default {
   theme: {
     extend: {
       colors: {
-        navy: {
-          950: '#030C1B',
-          900: '#07162C',
-          800: '#0B2545',
-          700: '#134074',
-          600: '#1D4E89',
-          500: '#2664A5',
-          100: '#EEF4F8',
-          50: '#F5F9FD',
+        primary: {
+          DEFAULT: '#0F172A',
+          50: '#F8FAFC',
+          100: '#F1F5F9',
+          800: '#1E293B',
+          900: '#0F172A',
+          950: '#020617',
         },
-        gold: {
-          600: '#B4831B',
-          500: '#D4AF37',
-          400: '#F59E0B',
-          300: '#FBBF24',
-          100: '#FEF3C7',
+        secondary: {
+          DEFAULT: '#1E40AF',
+          50: '#EFF6FF',
+          100: '#DBEAFE',
+          600: '#2563EB',
+          700: '#1D4ED8',
+          800: '#1E40AF',
+          900: '#1E3A8A',
+        },
+        accent: {
+          DEFAULT: '#F59E0B',
           50: '#FFFBEB',
+          100: '#FEF3C7',
+          400: '#FBBF24',
+          500: '#F59E0B',
+          600: '#D97706',
         },
-        brandRed: {
-          700: '#B91C1C',
-          600: '#DC2626',
-          500: '#EF4444',
-          100: '#FEE2E2',
-        },
-        brandYellow: {
-          500: '#EAB308',
-          400: '#FACC15',
-          300: '#FDE047',
-        },
-        royal: {
-          900: '#1e1b4b',
-          800: '#1e3a8a',
-          700: '#1d4ed8',
-          600: '#2563eb',
-        },
-        emerald: {
-          800: '#065f46',
-          700: '#047857',
-          600: '#059669',
-        }
+        slateBg: '#F8FAFC',
+        darkText: '#111827',
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-        serif: ['"Merriweather"', 'serif'],
-        display: ['"Cinzel"', 'serif'],
+        sans: ['"Inter"', 'sans-serif'],
+        heading: ['"Poppins"', 'sans-serif'],
+        poppins: ['"Poppins"', 'sans-serif'],
       },
-      animation: {
-        'ticker': 'ticker 30s linear infinite',
-        'fade-in': 'fadeIn 0.5s ease-out forwards',
-        'slide-up': 'slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-        'pulse-subtle': 'pulseSubtle 3s infinite ease-in-out',
-      },
-      keyframes: {
-        ticker: {
-          '0%': { transform: 'translateX(100%)' },
-          '100%': { transform: 'translateX(-100%)' },
-        },
-        fadeIn: {
-          '0%': { opacity: '0', transform: 'translateY(10px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-        slideUp: {
-          '0%': { opacity: '0', transform: 'translateY(20px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-        pulseSubtle: {
-          '0%, 100%': { opacity: '1' },
-          '50%': { opacity: '0.85' },
-        }
+      borderRadius: {
+        'xl': '16px',
+        '2xl': '20px',
+        '3xl': '24px',
+        '4xl': '32px',
       },
       boxShadow: {
-        'glass': '0 8px 32px 0 rgba(11, 37, 69, 0.15)',
-        'gold-glow': '0 0 20px rgba(212, 175, 55, 0.35)',
-        'navy-glow': '0 10px 30px -10px rgba(11, 37, 69, 0.3)',
+        'glass': '0 8px 32px 0 rgba(15, 23, 42, 0.08)',
+        'glass-hover': '0 20px 40px 0 rgba(15, 23, 42, 0.12)',
+        'glow-accent': '0 0 25px rgba(245, 158, 11, 0.4)',
+        'glow-secondary': '0 0 25px rgba(30, 64, 175, 0.35)',
+        'soft-lg': '0 10px 30px -5px rgba(15, 23, 42, 0.06)',
+      },
+      animation: {
+        'float': 'float 6s ease-in-out infinite',
+        'pulse-subtle': 'pulseSubtle 4s infinite ease-in-out',
+        'spin-slow': 'spin 20s linear infinite',
+      },
+      keyframes: {
+        float: {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-12px)' },
+        },
+        pulseSubtle: {
+          '0%, 100%': { opacity: '1', transform: 'scale(1)' },
+          '50%': { opacity: '0.88', transform: 'scale(1.02)' },
+        }
       }
     },
   },

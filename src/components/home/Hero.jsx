@@ -96,57 +96,53 @@ export default function Hero({ onOpenApplyModal, onScrollToSection }) {
               alt={slide.data?.name || "Society Campus"}
               className="w-full h-full object-cover object-center scale-105 transition-transform duration-10000 ease-linear"
             />
-            {/* Horizontal & Vertical Overlay Gradients */}
-            <div className="absolute inset-0 bg-gradient-to-r from-navy-950/90 via-navy-950/70 to-navy-950/40" />
-            <div className="absolute inset-0 bg-gradient-to-b from-navy-950/30 via-transparent to-navy-950/80" />
+            {/* Horizontal & Vertical Overlay Gradients for Optimal Text Contrast */}
+            <div className="absolute inset-0 bg-gradient-to-r from-navy-950/95 via-navy-950/80 to-navy-950/50" />
+            <div className="absolute inset-0 bg-gradient-to-b from-navy-950/40 via-transparent to-navy-950/90" />
           </div>
         ))}
 
         {/* Hero Dynamic Content Overlay */}
-        <div className="relative z-20 w-full h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center">
+        <div className="relative z-20 w-full h-full max-w-full mx-auto px-6 sm:px-12 lg:px-20 flex flex-col justify-center">
+
+        <div className='absolute w-full h-full top-0 left-0 bg-[#090D16] bg-cover bg-center opacity-30'/>
 
           <div key={activeSlide.id} className="lg:col-span-11 xl:col-span-10 space-y-6 text-center lg:text-left animate-fade-in">
 
-            {/* <div className="inline-flex flex-wrap items-center gap-2 px-4 py-2 rounded-full bg-gold-500/15 border border-gold-500/35 text-gold-300 text-xs sm:text-sm font-semibold tracking-wide backdrop-blur-md shadow-lg">
-              <Sparkles size={16} className="text-gold-400 shrink-0" />
-              <span>{labels.regPrefix}{data.registrationNo} • {labels.yearPrefix}{data.registrationYear} • {data.location}</span>
-            </div> */}
-
-            {/* Main Headline & Secondary Subtitle */}
             <div className="space-y-2">
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-extrabold text-white tracking-tight leading-tight drop-shadow-lg">
                 {data.name}
               </h1>
-              <p className="text-xs sm:text-sm text-gold-400/90 font-semibold tracking-widest uppercase">
+              <p className="text-xs sm:text-sm text-gold-400/95 font-semibold tracking-widest uppercase">
                 {activeSlide.subLabel}
               </p>
             </div>
 
             {/* Slogan Quote Box */}
-            <div className="inline-block bg-gradient-to-r from-gold-500/25 via-amber-500/15 to-transparent px-4 py-2.5 rounded-r-xl border-l-4 border-gold-400 text-left">
-              <p className="text-gold-300 font-serif font-bold text-base sm:text-xl italic flex items-center gap-2.5">
+            <div className="inline-block bg-gradient-to-r from-gold-500/25 via-amber-500/15 to-transparent px-4 py-2.5 rounded-r-xl border-l-4 border-red-600 text-left backdrop-blur-sm">
+              <p className="font-serif font-bold text-base sm:text-xl italic flex items-center gap-2.5">
                 <Quote size={20} className="text-gold-400 shrink-0 rotate-180" />
-                <span>"{data.slogan}"</span>
+                <span className='text-red-500'>"{data.slogan}"</span>
               </p>
             </div>
 
             {/* Tagline / Subtitle */}
-            <p className="text-base sm:text-xl text-slate-200 max-w-3xl font-light leading-relaxed drop-shadow">
+            <p className="text-base sm:text-xl text-slate-200 max-w-3xl font-light leading-relaxed drop-shadow-md">
               {data.tagline}
             </p>
 
-            {/* Information Badges / Pills */}
+            {/* Information Badges / Pills with Glass Backdrop */}
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 pt-1 text-xs sm:text-sm font-medium text-slate-200">
-              <span className="flex items-center gap-1.5 bg-navy-900/85 px-3.5 py-1.5 rounded-lg border border-navy-700/80 shadow">
+              <span className="flex items-center gap-1.5 bg-navy-950/80 backdrop-blur-md px-3.5 py-1.5 rounded-lg shadow-md">
                 <Landmark size={15} className="text-gold-400 shrink-0" /> {labels.namePrefix}{data.name}
               </span>
-              <span className="flex items-center gap-1.5 bg-navy-900/85 px-3.5 py-1.5 rounded-lg border border-navy-700/80 shadow">
+              <span className="flex items-center gap-1.5 bg-navy-950/80 backdrop-blur-md px-3.5 py-1.5 rounded-lg  shadow-md">
                 <FileText size={15} className="text-gold-400 shrink-0" /> {labels.regPrefix}{data.registrationNo} ({labels.yearPrefix}{data.registrationYear})
               </span>
-              <span className="flex items-center gap-1.5 bg-navy-900/85 px-3.5 py-1.5 rounded-lg border border-navy-700/80 shadow">
+              <span className="flex items-center gap-1.5 bg-navy-950/80 backdrop-blur-md px-3.5 py-1.5 rounded-lg shadow-md">
                 <MapPin size={15} className="text-rose-400 shrink-0" /> {data.location} • {labels.jurisdictionPrefix}{data.jurisdiction}
               </span>
-              <span className="flex items-center gap-1.5 bg-navy-900/85 px-3.5 py-1.5 rounded-lg border border-navy-700/80 shadow">
+              <span className="flex items-center gap-1.5 bg-navy-950/80 backdrop-blur-md px-3.5 py-1.5 rounded-lg  shadow-md">
                 <ShieldCheck size={15} className="text-emerald-400 shrink-0" /> {data.domains ? data.domains.join(labels.domainsJoin) : "शिक्षा • चिकित्सा • जनकल्याण"}
               </span>
             </div>

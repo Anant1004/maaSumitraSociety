@@ -1,53 +1,62 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import Hero from '../components/home/Hero';
-import SocietyOverview from '../components/home/SocietyOverview';
-import DegreeCollegeSpotlight from '../components/home/DegreeCollegeSpotlight';
-import CourseCatalog from '../components/courses/CourseCatalog';
-import AdmissionProcess from '../components/admissions/AdmissionProcess';
-import FacilitiesShowcase from '../components/facilities/FacilitiesShowcase';
-import NoticeBoard from '../components/notices/NoticeBoard';
-import PhotoGallery from '../components/gallery/PhotoGallery';
-import ContactSection from '../components/contact/ContactSection';
+import AboutSocietySection from '../components/home/AboutSocietySection';
+import VisionMissionSection from '../components/home/VisionMissionSection';
+import OurInstitutionsSection from '../components/home/OurInstitutionsSection';
+import LeadershipMessagesSection from '../components/home/LeadershipMessagesSection';
+import ProgramsSection from '../components/home/ProgramsSection';
+import EducationalInitiativesSection from '../components/home/EducationalInitiativesSection';
+import HealthcareSection from '../components/home/HealthcareSection';
+import WomenEmpowermentSection from '../components/home/WomenEmpowermentSection';
+import FutureProjectsSection from '../components/home/FutureProjectsSection';
+import GallerySection from '../components/home/GallerySection';
+import TestimonialsSection from '../components/home/TestimonialsSection';
+import DonationSection from '../components/home/DonationSection';
+import ContactSection from '../components/home/ContactSection';
 
 export default function HomePage({ onOpenApplyModal }) {
   return (
-    <div className="space-y-0">
-      {/* Hero Banner Showcase */}
-      <Hero 
-        onOpenApplyModal={onOpenApplyModal}
-        onScrollToSection={() => {}}
-      />
+    <div className="space-y-0 overflow-x-hidden">
+      {/* 1. Hero Showcase */}
+      <Hero onOpenApplyModal={onOpenApplyModal} />
 
-      {/* Society Overview */}
-      <SocietyOverview />
+      {/* 2. About Society */}
+      <AboutSocietySection />
 
-      {/* Flagship Spotlight: Maa Sumitra Degree College */}
-      <DegreeCollegeSpotlight 
-        onOpenApplyModal={onOpenApplyModal}
-        onScrollToSection={() => {}}
-      />
+      {/* 3. Vision & Mission */}
+      <VisionMissionSection />
 
-      {/* Academic Courses Explorer */}
-      <CourseCatalog 
-        onOpenApplyModal={onOpenApplyModal}
-      />
+      {/* 4. Our Institutions */}
+      <OurInstitutionsSection onOpenApplyModal={onOpenApplyModal} />
 
-      {/* Admission Process & Fees */}
-      <AdmissionProcess 
-        onOpenApplyModal={onOpenApplyModal}
-      />
+      {/* 5. Leadership Messages */}
+      <LeadershipMessagesSection />
 
-      {/* Campus Facilities */}
-      <FacilitiesShowcase />
+      {/* 6. Programs Explorer */}
+      <ProgramsSection onOpenApplyModal={onOpenApplyModal} />
 
-      {/* Official Bulletins */}
-      <NoticeBoard />
+      {/* 7. Educational Initiatives */}
+      <EducationalInitiativesSection />
 
-      {/* Media Gallery */}
-      <PhotoGallery />
+      {/* 8. Healthcare Initiatives */}
+      <HealthcareSection />
 
-      {/* Contact Section */}
+      {/* 9. Women Empowerment */}
+      <WomenEmpowermentSection />
+
+      {/* 10. Future Projects */}
+      <FutureProjectsSection />
+
+      {/* 11. Gallery with Pinterest Masonry & Lightbox */}
+      <GallerySection />
+
+      {/* 12. Testimonials Slider with Swiper.js */}
+      <TestimonialsSection />
+
+      {/* 13. Donation Hub (80G Exemption) */}
+      <DonationSection />
+
+      {/* 14. Contact Section */}
       <ContactSection />
     </div>
   );

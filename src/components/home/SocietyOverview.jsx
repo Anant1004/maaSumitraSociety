@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
 import {
   Award, Users, Zap, ShieldCheck, CheckCircle2, ChevronRight,
-  Quote, Calendar, Landmark, BookOpen
+  Quote, Calendar, Landmark, BookOpen, HeartPulse, Leaf, Home,
+  Stethoscope, Activity, Sparkles, MapPin, FileText, Heart, GraduationCap, Video, Globe
 } from 'lucide-react';
 import { societyData } from '../../data/societyData';
 
 export default function SocietyOverview() {
   const [activeLeader, setActiveLeader] = useState(0);
-  const [activeDesk, setActiveDesk] = useState('president');
+  const [activeDesk, setActiveDesk] = useState('secretary'); // Default Secretary Desk as Page 1
+  const [msgLang, setMsgLang] = useState('hi'); // 'hi' or 'en'
 
   const getIcon = (iconName) => {
     switch (iconName) {
@@ -15,279 +17,316 @@ export default function SocietyOverview() {
       case 'Users': return <Users className="text-gold-500" size={24} />;
       case 'Zap': return <Zap className="text-gold-500" size={24} />;
       case 'ShieldCheck': return <ShieldCheck className="text-gold-500" size={24} />;
+      case 'Home': return <Home className="text-amber-500" size={24} />;
+      case 'HeartPulse': return <HeartPulse className="text-rose-500" size={24} />;
+      case 'Heart': return <Heart className="text-red-500" size={24} />;
+      case 'GraduationCap': return <GraduationCap className="text-navy-700" size={24} />;
       default: return <Award className="text-gold-500" size={24} />;
     }
   };
 
-  return (
-    <section id="society" className="py-20 bg-slate-50 relative overflow-hidden">
+  const { introduction, welfareAndHealthcare } = societyData;
 
-      {/* Decorative background grid */}
+  return (
+    <section id="society" className="py-16 sm:py-20 bg-slate-50 relative overflow-hidden">
+
+      {/* Decorative background pattern */}
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#0B2545_1px,transparent_1px)] [background-size:16px_16px]" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-16">
+      <div className="max-w-full mx-auto px-4 sm:px-6 lg:px-18 relative z-10 space-y-16">
 
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-navy-100 text-navy-800 text-xs font-bold uppercase tracking-wider">
-            <Landmark size={14} className="text-gold-600" /> Registered Educational Body
+        {/* --- NGO INTRODUCTION & REGISTRATION HEADER --- */}
+        <div className="space-y-8">
+          
+          {/* Top Badges */}
+          <div className="text-center space-y-3">
+            {/* <div className="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-navy-100 text-navy-900 text-xs font-bold uppercase tracking-wider border border-navy-200 shadow-sm">
+              <Landmark size={14} className="text-gold-600 shrink-0" />
+              <span>Registered NGO (Registration No. 13 • Reg. Year: 2007–08)</span>
+              <span>•</span>
+              <MapPin size={14} className="text-rose-600 shrink-0" />
+              <span>Bokaro, Jharkhand</span>
+            </div> */}
+            
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-extrabold text-navy-950 tracking-tight">
+              Manju Aryan Educational & Welfare Society
+            </h2>
+            <p className="text-gold-600 font-serif font-bold text-lg sm:text-xl">
+              मंजू आर्यन एजुकेशनल एंड वेल्फेयर सोसाइटी — बोकारो (झारखंड)
+            </p>
+            
+            <div className="w-24 h-1.5 bg-gradient-to-r from-gold-400 via-amber-500 to-navy-800 mx-auto rounded-full" />
           </div>
-          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-navy-900 tracking-tight">
-            About Maa Sumitra Educational Society
-          </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-gold-400 to-navy-700 mx-auto rounded-full" />
-          <p className="text-slate-600 text-base leading-relaxed">
-            Established in {societyData.establishedYear}, Maa Sumitra Educational Society was born with a singular noble vision: to make quality higher education and professional skill development accessible to youth across the region.
-          </p>
-        </div>
 
-        {/* Vision & Mission Cards Grid */}
-        <div className="grid md:grid-cols-2 gap-8">
-
-          {/* Society Vision */}
-          <div className="bg-white p-8 rounded-2xl shadow-xl border border-slate-200/80 hover:shadow-2xl transition-all relative overflow-hidden group">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-gold-500/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-500" />
-            <div className="flex items-center gap-3 mb-4">
-              <div className="p-3 bg-navy-800 text-gold-400 rounded-xl shadow">
-                <Landmark size={24} />
-              </div>
-              <div>
-                <span className="text-xs text-gold-600 font-bold uppercase tracking-wider block">Core Purpose</span>
-                <h3 className="text-xl font-serif font-bold text-navy-900">Our Vision</h3>
+          {/* Featured Motto Card */}
+          <div className="bg-gradient-to-r from-navy-950 via-navy-700 to-navy-900 text-white p-6 sm:p-8 rounded-3xl shadow-2xl relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-80 h-80 bg-gold-500/10 rounded-full blur-3xl pointer-events-none" />
+            <div className="relative z-10 max-w-4xl mx-auto text-center space-y-3">
+              <span className="text-gold-400 font-serif font-bold text-xs uppercase tracking-widest block">
+                Foundational Vision & Motto • हमारा संकल्प
+              </span>
+              <p className="text-xl sm:text-2xl lg:text-3xl font-serif font-bold italic text-gold-300 leading-relaxed">
+                "{introduction?.motto || societyData.tagline}"
+              </p>
+              <div className="flex items-center justify-center gap-2 text-slate-400 text-xs font-medium pt-1">
+                <Sparkles size={14} className="text-gold-400" />
+                <span>"शिक्षित समाज, सशक्त राष्ट्र" • An Educated Society, An Empowered Nation</span>
               </div>
             </div>
-            <p className="text-slate-700 leading-relaxed font-serif text-sm italic bg-navy-50/50 p-4 rounded-xl border-l-4 border-gold-500">
-              "{societyData.vision}"
+          </div>
+
+          {/* Full Narrative Paragraphs Grid */}
+          <div className="grid lg:grid-cols-1 gap-8 items-start">
+            
+            <div className="bg-white p-6 sm:p-8  space-y-4">
+              <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
+                <div className="p-3 bg-navy-900 text-gold-400 rounded-xl shadow">
+                  <Landmark size={22} />
+                </div>
+                <div>
+                  <h3 className="font-serif font-bold text-lg text-navy-950">About the Society & Legacy</h3>
+                  <p className="text-xs text-gold-600 font-semibold uppercase tracking-wider">15+ Years of Dedicated Service</p>
+                </div>
+              </div>
+              
+              <p className="text-slate-700 text-sm leading-relaxed">
+                {introduction?.paragraphs[0]}
+              </p>
+              <p className="text-slate-700 text-sm leading-relaxed">
+                {introduction?.paragraphs[1]}
+              </p>
+            </div>
+
+            <div className="bg-white p-6 sm:p-8 space-y-4">
+              <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
+                <div className="p-3 bg-gold-500 text-navy-950 rounded-xl shadow">
+                  <HeartPulse size={22} />
+                </div>
+                <div>
+                  <h3 className="font-serif font-bold text-lg text-navy-950">Healthcare & Social Welfare</h3>
+                  <p className="text-xs text-gold-600 font-semibold uppercase tracking-wider">Holistic Community Care</p>
+                </div>
+              </div>
+
+              <p className="text-slate-700 text-sm leading-relaxed">
+                {introduction?.paragraphs[2]}
+              </p>
+              <p className="text-slate-700 text-sm leading-relaxed">
+                {introduction?.paragraphs[3]}
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        {/* --- PUBLIC HEALTHCARE & ENVIRONMENTAL CONSERVATION --- */}
+        <div className="bg-white rounded-3xl p-8 sm:p-12 shadow-xl border border-slate-200/90 space-y-10">
+          
+          <div className="text-center max-w-3xl mx-auto space-y-2">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold uppercase tracking-wider">
+              <Leaf size={14} className="text-emerald-600" /> Beyond Education • Social Welfare
+            </div>
+            <h3 className="text-2xl sm:text-3xl font-serif font-bold text-navy-950">
+              Environmental Conservation & Healthcare Campaigns
+            </h3>
+            <p className="text-slate-600 text-xs sm:text-sm">
+              We work actively towards environmental protection and public health support, organizing awareness drives and relief initiatives across critical diseases.
             </p>
           </div>
 
-          {/* Society Mission */}
-          <div className="bg-white p-8 rounded-2xl shadow-xl border border-slate-200/80 hover:shadow-2xl transition-all relative overflow-hidden group">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-navy-800/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-500" />
-            <div className="flex items-center gap-3 mb-4">
-              <div className="p-3 bg-gold-500 text-navy-950 rounded-xl shadow">
-                <BookOpen size={24} />
-              </div>
-              <div>
-                <span className="text-xs text-gold-600 font-bold uppercase tracking-wider block">Strategic Mandate</span>
-                <h3 className="text-xl font-serif font-bold text-navy-900">Our Mission</h3>
-              </div>
-            </div>
-            <ul className="space-y-2.5 text-slate-700 text-xs sm:text-sm">
-              {societyData.mission.map((item, idx) => (
-                <li key={idx} className="flex items-start gap-2.5">
-                  <CheckCircle2 size={16} className="text-gold-500 shrink-0 mt-0.5" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-        </div>
-
-        {/* Core Values Grid */}
-        <div className="space-y-6">
-          <div className="text-center space-y-2">
-            <h3 className="text-2xl font-serif font-bold text-navy-900">Core Pillars & Institutional Ethics</h3>
-            <p className="text-slate-600 text-sm">The foundational principles that guide every decision across our campuses.</p>
-          </div>
-
+          {/* Healthcare Critical Disease Support Grid */}
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {societyData.coreValues.map((val, idx) => (
-              <div key={idx} className="bg-white p-6 rounded-xl border border-slate-200 shadow-md hover:-translate-y-1 transition-all space-y-3">
-                <div className="w-12 h-12 rounded-xl bg-navy-50 flex items-center justify-center border border-navy-100">
-                  {getIcon(val.icon)}
+            {welfareAndHealthcare?.healthDiseases?.map((dis, idx) => (
+              <div key={idx} className="bg-slate-50 p-5 rounded-2xl border border-slate-200 hover:border-emerald-500/40 hover:bg-emerald-50/20 transition-all space-y-2.5 shadow-sm">
+                <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-md">
+                  <Activity size={20} />
                 </div>
-                <h4 className="font-serif font-bold text-navy-900 text-base">{val.title}</h4>
-                <p className="text-xs text-slate-600 leading-relaxed">{val.desc}</p>
+                <h4 className="font-serif font-bold text-navy-950 text-base">{dis.name}</h4>
+                <p className="text-xs text-slate-600 leading-relaxed">{dis.desc}</p>
               </div>
             ))}
           </div>
+
+          {/* Proposed Social Welfare Initiatives Sub-section */}
+          <div className="pt-6 border-t border-slate-200/80 space-y-6">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div>
+                <span className="text-xs font-bold text-gold-600 uppercase tracking-widest block">Upcoming Vision Projects</span>
+                <h4 className="text-xl font-serif font-bold text-navy-950">Proposed Social Initiatives</h4>
+              </div>
+              <span className="text-xs font-medium text-slate-500 bg-slate-100 px-3 py-1 rounded-full border border-slate-200">
+                To be dedicated soon with public support
+              </span>
+            </div>
+
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {welfareAndHealthcare?.proposedProjects?.map((proj) => (
+                <div key={proj.id} className="bg-navy-950 text-white p-6 rounded-2xl border border-navy-800 space-y-3 relative overflow-hidden group hover:border-gold-500/50 transition-all">
+                  <div className="absolute top-0 right-0 w-24 h-24 bg-gold-500/10 rounded-full blur-xl group-hover:scale-150 transition-transform" />
+                  <div className="flex items-center gap-3">
+                    <div className="p-2.5 bg-navy-800 text-gold-400 rounded-xl border border-navy-700">
+                      {getIcon(proj.icon)}
+                    </div>
+                    <h5 className="font-serif font-bold text-lg text-white">{proj.title}</h5>
+                  </div>
+                  <p className="text-xs text-slate-300 leading-relaxed relative z-10">{proj.desc}</p>
+                  <div className="pt-2 flex items-center gap-1.5 text-[11px] text-gold-400 font-semibold">
+                    <CheckCircle2 size={13} /> Proposed Welfare Project
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
         </div>
 
-        {/* Executive Messages (President & Secretary Desk) */}
-        {(societyData.presidentMessage || societyData.secretaryMessage) && (
-          <div id="executive-desk" className="bg-white rounded-3xl p-8 sm:p-12 shadow-2xl border border-slate-200/90 relative overflow-hidden space-y-8">
-            <div className="absolute top-0 right-0 w-80 h-80 bg-gold-500/10 rounded-full blur-3xl pointer-events-none" />
 
-            {/* Header & Desk Switcher Tabs */}
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200/80 pb-6">
-              <div className="space-y-1">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600 text-white text-xs font-bold uppercase tracking-wider shadow-sm">
-                  <Award size={14} className="text-yellow-400" /> Executive Desk Messages
-                </div>
-                <h3 className="text-2xl sm:text-3xl font-serif font-bold text-navy-950">
-                  {activeDesk === 'president'
-                    ? societyData.presidentMessage?.title || "President’s Message"
-                    : societyData.secretaryMessage?.title || "Secretary’s Message"}
-                </h3>
+        {/* --- EXECUTIVE MESSAGES (PRESIDENT & SECRETARY DESK BILINGUAL) --- */}
+        {/* <div id="executive-desk" className="bg-white rounded-3xl p-8 sm:p-12 shadow-2xl border border-slate-200/90 relative overflow-hidden space-y-8">
+          <div className="absolute top-0 right-0 w-80 h-80 bg-gold-500/10 rounded-full blur-3xl pointer-events-none" />
+
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200/80 pb-6">
+            <div className="space-y-1">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600 text-white text-xs font-bold uppercase tracking-wider shadow-sm">
+                <Award size={14} className="text-yellow-400" /> Executive Desk Messages
               </div>
+              <h3 className="text-2xl sm:text-3xl font-serif font-bold text-navy-950">
+                {activeDesk === 'secretary'
+                  ? (msgLang === 'hi' ? 'सचिव का संदेश (Secretary’s Message)' : 'Secretary’s Message')
+                  : (msgLang === 'hi' ? 'अध्यक्ष का संदेश (President’s Message)' : 'President’s Message')}
+              </h3>
+            </div>
 
-              {/* Desk Toggle Buttons */}
-              <div className="flex items-center gap-2 bg-slate-100 p-1.5 rounded-2xl border border-slate-200">
-                <button
-                  onClick={() => setActiveDesk('president')}
-                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${activeDesk === 'president'
-                      ? 'bg-navy-950 text-yellow-400 shadow-md border border-yellow-500/40'
-                      : 'text-slate-600 hover:text-navy-950'
-                    }`}
-                >
-                  <Award size={14} /> President's Desk
-                </button>
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="flex items-center gap-1.5 bg-slate-100 p-1.5 rounded-2xl border border-slate-200">
                 <button
                   onClick={() => setActiveDesk('secretary')}
-                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${activeDesk === 'secretary'
-                      ? 'bg-navy-950 text-yellow-400 shadow-md border border-yellow-500/40'
+                  className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${activeDesk === 'secretary'
+                      ? 'bg-navy-950 text-gold-400 shadow-md border border-gold-500/40'
                       : 'text-slate-600 hover:text-navy-950'
                     }`}
                 >
                   <Award size={14} /> Secretary's Desk
                 </button>
+                <button
+                  onClick={() => setActiveDesk('president')}
+                  className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${activeDesk === 'president'
+                      ? 'bg-navy-950 text-gold-400 shadow-md border border-gold-500/40'
+                      : 'text-slate-600 hover:text-navy-950'
+                    }`}
+                >
+                  <Award size={14} /> President's Desk
+                </button>
+              </div>
+
+              <div className="flex items-center gap-1 bg-navy-900 text-white p-1 rounded-xl border border-navy-700 text-xs font-semibold">
+                <button
+                  onClick={() => setMsgLang('hi')}
+                  className={`px-2.5 py-1 rounded-lg transition-all ${msgLang === 'hi' ? 'bg-gold-500 text-navy-950 font-bold' : 'text-slate-300 hover:text-white'}`}
+                >
+                  हिंदी
+                </button>
+                <button
+                  onClick={() => setMsgLang('en')}
+                  className={`px-2.5 py-1 rounded-lg transition-all ${msgLang === 'en' ? 'bg-gold-500 text-navy-950 font-bold' : 'text-slate-300 hover:text-white'}`}
+                >
+                  English
+                </button>
               </div>
             </div>
+          </div>
 
-            {/* Active Message Content */}
-            {(() => {
-              const currentMsg = activeDesk === 'president'
-                ? (societyData.presidentMessage || societyData.secretaryMessage)
-                : (societyData.secretaryMessage || societyData.presidentMessage);
+          {(() => {
+            const currentMsg = activeDesk === 'secretary' ? societyData.secretaryMessage : societyData.presidentMessage;
+            if (!currentMsg) return null;
 
-              if (!currentMsg) return null;
+            const isHindi = msgLang === 'hi';
+            const paragraphs = isHindi ? (currentMsg.paragraphsHindi || currentMsg.paragraphs) : (currentMsg.paragraphsEnglish || currentMsg.paragraphs);
+            const salutation = isHindi ? (currentMsg.salutationHindi || currentMsg.salutation) : currentMsg.salutation;
+            const greetings = isHindi ? (currentMsg.greetingsHindi || currentMsg.greetings) : currentMsg.greetings;
+            const motto = isHindi ? (currentMsg.mottoHindi || currentMsg.motto) : (currentMsg.mottoEnglish || currentMsg.motto);
+            const valediction = isHindi ? (currentMsg.valedictionHindi || currentMsg.valediction) : currentMsg.valediction;
+            const author = isHindi ? (currentMsg.authorHindi || currentMsg.author) : currentMsg.author;
 
-              return (
-                <div key={activeDesk} className="grid lg:grid-cols-12 gap-8 items-start animate-fade-in">
+            return (
+              <div key={`${activeDesk}-${msgLang}`} className="grid lg:grid-cols-12 gap-8 items-start animate-fade-in">
 
-                  {/* Executive Profile Sidebar */}
-                  <div className="lg:col-span-4 bg-navy-900 text-white p-6 sm:p-8 rounded-2xl border border-navy-700 space-y-5 text-center shadow-lg">
-                    <div className="relative inline-block w-40 h-40 sm:w-48 sm:h-48 rounded-2xl overflow-hidden border-2 border-gold-400 shadow-xl mx-auto">
-                      <img
-                        src={currentMsg.image}
-                        alt={currentMsg.author}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <div className="space-y-1">
-                      <h4 className="font-serif font-bold text-xl text-white">{currentMsg.author}</h4>
-                      <p className="text-gold-400 font-semibold text-xs">{currentMsg.designation}</p>
-                      <p className="text-slate-300 text-xs font-medium pt-1">{currentMsg.organization}</p>
-                    </div>
-                    <div className="pt-2 border-t border-navy-800 text-[11px] text-slate-400 flex items-center justify-center gap-1.5 font-medium">
-                      <CheckCircle2 size={14} className="text-emerald-400" /> Verified Executive Desk
-                    </div>
+                <div className="lg:col-span-4 bg-navy-950 text-white p-6 sm:p-8 rounded-2xl border border-navy-800 space-y-5 text-center shadow-lg">
+                  <div className="relative inline-block w-40 h-40 sm:w-48 sm:h-48 rounded-2xl overflow-hidden border-2 border-gold-400 shadow-xl mx-auto">
+                    <img
+                      src={currentMsg.image}
+                      alt={author}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <h4 className="font-serif font-bold text-xl text-white">{author}</h4>
+                    <p className="text-gold-400 font-semibold text-xs">{currentMsg.designation}</p>
+                    <p className="text-slate-300 text-xs font-medium pt-1">{currentMsg.organization}</p>
+                  </div>
+                  <div className="pt-2 border-t border-navy-800 text-[11px] text-slate-400 flex items-center justify-center gap-1.5 font-medium">
+                    <CheckCircle2 size={14} className="text-emerald-400" /> Verified Executive Message
+                  </div>
+                </div>
+
+                <div className="lg:col-span-8 space-y-5 relative text-slate-700">
+                  <Quote size={56} className="text-gold-500/15 absolute -top-4 -left-2 pointer-events-none" />
+
+                  <div className="space-y-1 relative z-10">
+                    <p className="font-serif font-bold text-navy-950 text-base sm:text-lg">
+                      {salutation}
+                    </p>
+                    <p className="text-xs sm:text-sm font-semibold text-gold-600 tracking-wide uppercase">
+                      {greetings}
+                    </p>
                   </div>
 
-                  {/* Message Body */}
-                  <div className="lg:col-span-8 space-y-5 relative text-slate-700">
-                    <Quote size={56} className="text-gold-500/15 absolute -top-4 -left-2 pointer-events-none" />
+                  <div className="space-y-4 text-xs sm:text-sm leading-relaxed text-slate-700 font-sans relative z-10">
+                    {paragraphs.map((paragraph, idx) => (
+                      <p key={idx}>{paragraph}</p>
+                    ))}
+                  </div>
 
-                    <div className="space-y-2 relative z-10">
-                      <p className="font-serif font-bold text-navy-950 text-base sm:text-lg">
-                        {currentMsg.salutation}
-                      </p>
-                      <p className="text-xs sm:text-sm font-semibold text-gold-600 tracking-wide uppercase">
-                        {currentMsg.greetings}
-                      </p>
+                  {motto && (
+                    <div className="bg-gradient-to-r from-gold-500/20 via-amber-500/10 to-transparent p-4 rounded-xl border-l-4 border-gold-500 text-navy-950 font-serif font-bold text-base italic flex items-center gap-3">
+                      <Quote size={20} className="text-gold-600 shrink-0 rotate-180" />
+                      <span>"{motto}"</span>
                     </div>
+                  )}
 
-                    <div className="space-y-4 text-xs sm:text-sm sm:leading-relaxed text-slate-700 font-sans relative z-10">
-                      {currentMsg.paragraphs.map((paragraph, idx) => (
-                        <p key={idx}>{paragraph}</p>
-                      ))}
-                    </div>
-
-                    {/* Motto Card Highlight */}
-                    {currentMsg.motto && (
-                      <div className="bg-gradient-to-r from-yellow-500/20 via-red-500/10 to-transparent p-4 rounded-xl border-l-4 border-red-600 text-navy-950 font-serif font-bold text-base italic flex items-center gap-3">
-                        <Quote size={20} className="text-red-600 shrink-0 rotate-180" />
-                        <span>"{currentMsg.motto}"</span>
-                      </div>
-                    )}
-
-                    {/* Valediction & Signoff */}
-                    <div className="pt-4 border-t border-slate-200/80 space-y-1">
-                      <p className="text-xs text-slate-500 italic">{currentMsg.valediction}</p>
-                      <p className="font-serif font-bold text-navy-900 text-base">{currentMsg.author}</p>
-                      <p className="text-xs text-slate-600 font-medium">{currentMsg.designation}, {currentMsg.organization}</p>
-                    </div>
-
+                  <div className="pt-4 border-t border-slate-200/80 space-y-1">
+                    <p className="text-xs text-slate-500 italic">{valediction}</p>
+                    <p className="font-serif font-bold text-navy-950 text-base">[{author}]</p>
+                    <p className="text-xs text-slate-600 font-medium">{currentMsg.designation}, {currentMsg.organization}</p>
                   </div>
 
                 </div>
-              );
-            })()}
 
-          </div>
-        )}
-
-        {/* Leadership Showcase Section */}
-        <div id="leadership" className="bg-navy-900 text-white rounded-3xl p-8 sm:p-12 shadow-2xl border border-navy-700 space-y-8">
-          <div className="text-center space-y-2 max-w-2xl mx-auto">
-            <span className="text-xs text-gold-400 font-bold uppercase tracking-widest block">Governance & Guidance</span>
-            <h3 className="text-2xl sm:text-3xl font-serif font-bold text-white">Society Leadership Messages</h3>
-            <p className="text-slate-300 text-xs sm:text-sm">Visionary guidance from our patrons shaping the future of education.</p>
-          </div>
-
-          {/* Leader Selector Tabs */}
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            {societyData.leadership.map((leader, index) => (
-              <button
-                key={index}
-                onClick={() => setActiveLeader(index)}
-                className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 ${activeLeader === index ? 'bg-gold-500 text-navy-950 shadow-gold-glow' : 'bg-navy-800 text-slate-300 hover:bg-navy-700 border border-navy-700'}`}
-              >
-                <span>{leader.name.split(' ')[0]} {leader.name.split(' ')[1]}</span>
-                <span className="text-[10px] opacity-80">({leader.designation.split('&')[0]})</span>
-              </button>
-            ))}
-          </div>
-
-          {/* Active Leader Details */}
-          <div className="bg-navy-950/80 rounded-2xl p-6 sm:p-8 border border-gold-500/20 grid lg:grid-cols-12 gap-8 items-center">
-
-            <div className="lg:col-span-4 text-center lg:text-left space-y-4">
-              <div className="relative inline-block w-40 h-40 sm:w-48 sm:h-48 rounded-2xl overflow-hidden border-2 border-gold-400 shadow-xl mx-auto">
-                <img
-                  src={societyData.leadership[activeLeader].image}
-                  alt={societyData.leadership[activeLeader].name}
-                  className="w-full h-full object-cover"
-                />
               </div>
-              <div>
-                <h4 className="font-serif font-bold text-xl text-white">{societyData.leadership[activeLeader].name}</h4>
-                <p className="text-gold-400 font-medium text-xs">{societyData.leadership[activeLeader].designation}</p>
-                <p className="text-slate-400 text-[11px] mt-1">{societyData.leadership[activeLeader].qualification}</p>
-              </div>
-            </div>
+            );
+          })()}
 
-            <div className="lg:col-span-8 space-y-4 relative">
-              <Quote size={48} className="text-gold-500/20 absolute -top-4 -left-2 pointer-events-none" />
-              <p className="text-slate-200 text-sm sm:text-base leading-relaxed font-serif italic relative z-10">
-                "{societyData.leadership[activeLeader].message}"
-              </p>
-              <div className="pt-2 flex items-center gap-2 text-xs text-gold-400 font-semibold">
-                <CheckCircle2 size={14} /> Signed by Executive Governance Council
-              </div>
-            </div>
+        </div> */}
 
-          </div>
-        </div>
 
-        {/* Milestones Timeline */}
+        {/* --- MILESTONES TIMELINE --- */}
         <div className="space-y-6">
           <div className="text-center space-y-2">
-            <span className="text-xs font-bold text-gold-600 uppercase tracking-widest">Heritage of Excellence</span>
-            <h3 className="text-2xl font-serif font-bold text-navy-900">Key Society Milestones</h3>
+            <span className="text-xs font-bold text-gold-600 uppercase tracking-widest block">Heritage of Dedicated Service</span>
+            <h3 className="text-2xl font-serif font-bold text-navy-950">Key Society Milestones</h3>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {societyData.milestones.map((m, idx) => (
-              <div key={idx} className="bg-white p-5 rounded-xl border border-slate-200 shadow hover:shadow-lg transition-all flex items-start gap-4">
-                <div className="px-3 py-2 bg-gold-500 text-navy-950 rounded-lg font-display font-extrabold text-sm shrink-0">
+              <div key={idx} className="bg-white p-5 rounded-2xl border border-slate-200 shadow hover:shadow-lg transition-all flex items-start gap-4">
+                <div className="px-3 py-2 bg-navy-950 text-gold-400 rounded-xl font-display font-extrabold text-xs shrink-0 border border-gold-500/30">
                   {m.year}
                 </div>
                 <div>
-                  <h4 className="font-serif font-bold text-navy-900 text-sm">{m.title}</h4>
-                  <p className="text-xs text-slate-600 mt-1">{m.desc}</p>
+                  <h4 className="font-serif font-bold text-navy-950 text-sm">{m.title}</h4>
+                  <p className="text-xs text-slate-600 mt-1 leading-relaxed">{m.desc}</p>
                 </div>
               </div>
             ))}

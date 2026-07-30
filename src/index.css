@@ -4,53 +4,161 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.025em;
   }
 }
 
-/* Custom Scrollbar */
+/* Custom Scrollbar - Apple / Vercel Dark Style */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
+
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #090D16;
 }
+
 ::-webkit-scrollbar-thumb {
-  background: #0B2545;
-  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 9999px;
+  border: 2px solid #090D16;
 }
+
 ::-webkit-scrollbar-thumb:hover {
-  background: #134074;
+  background: #F59E0B;
 }
 
-/* Glassmorphism helper */
-.glass-card {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
+/* Vercel & Stripe Style Noise / Dot Grid Patterns */
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
-.glass-card-dark {
-  background: rgba(11, 37, 69, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(212, 175, 55, 0.2);
+.bg-dot-grid-dark {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
-/* Gold Gradient text */
-.gold-gradient-text {
-  background: linear-gradient(135deg, #F59E0B 0%, #D4AF37 50%, #B4831B 100%);
+/* Apple & Framer Ultra-Glassmorphism Cards */
+.card-apple-glass {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 30px 60px -15px rgba(15, 23, 42, 0.05), 0 10px 25px -5px rgba(15, 23, 42, 0.03);
+}
+
+.card-vercel-dark {
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.9) 0%, rgba(10, 16, 30, 0.95) 100%);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.card-gold-glow {
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.92) 0%, rgba(13, 20, 36, 0.96) 100%);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  box-shadow: 0 30px 60px -15px rgba(245, 158, 11, 0.12), inset 0 1px 1px rgba(245, 158, 11, 0.25);
+}
+
+/* Stripe Style Glowing Buttons */
+.btn-stripe-gold {
+  background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 50%, #D97706 100%);
+  box-shadow: 0 0 25px rgba(245, 158, 11, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-stripe-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 35px rgba(245, 158, 11, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.btn-stripe-blue {
+  background: linear-gradient(135deg, #1E40AF 0%, #2563EB 50%, #1D4ED8 100%);
+  box-shadow: 0 0 25px rgba(30, 64, 175, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-stripe-blue:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 35px rgba(30, 64, 175, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* Apple & Vercel Linear Text Gradients */
+.text-gradient-apple-gold {
+  background: linear-gradient(135deg, #FFFBEB 0%, #FBBF24 40%, #F59E0B 70%, #D97706 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.navy-gradient-bg {
-  background: linear-gradient(135deg, #07162c 0%, #0B2545 40%, #134074 100%);
+.text-gradient-apple-blue {
+  background: linear-gradient(135deg, #EFF6FF 0%, #60A5FA 40%, #2563EB 70%, #1E40AF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-/* Print styles for Admission Application receipt */
+.text-gradient-dark {
+  background: linear-gradient(135deg, #0F172A 0%, #1E40AF 60%, #0F172A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.text-gradient-red {
+  background: linear-gradient(135deg, #0F172A 0%, #EF4444 60%, #0F172A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Card Hover Reflection Effect */
+.card-apple-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-apple-shine::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.15) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  transition: all 0.75s ease;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.card-apple-shine:hover::before {
+  left: 150%;
+}
+
+/* Swiper custom overrides */
+.swiper-pagination-bullet {
+  background: rgba(255, 255, 255, 0.3) !important;
+  opacity: 1 !important;
+  transition: all 0.3s ease !important;
+}
+
+.swiper-pagination-bullet-active {
+  background: #F59E0B !important;
+  width: 32px !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.6) !important;
+}
+
+/* Print styles for Admission receipt */
 @media print {
   body * {
     visibility: hidden;

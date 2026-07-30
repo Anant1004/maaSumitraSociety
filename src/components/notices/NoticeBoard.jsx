@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { 
-  Bell, Calendar, Download, FileText, Search, AlertTriangle, 
+import {
+  Bell, Calendar, Download, FileText, Search, AlertTriangle,
   ExternalLink, ChevronRight, X
 } from 'lucide-react';
 import { collegeData } from '../../data/collegeData';
@@ -13,15 +13,15 @@ export default function NoticeBoard() {
 
   const filteredNotices = collegeData.notices.filter(notice => {
     const matchesCategory = activeCategory === 'All' || notice.category === activeCategory;
-    const matchesSearch = notice.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
-                          notice.summary.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesSearch = notice.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      notice.summary.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesCategory && matchesSearch;
   });
 
   return (
     <section id="notices" className="py-20 bg-slate-50 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        
+
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-navy-800 text-gold-400 text-xs font-bold uppercase tracking-wider">
@@ -38,7 +38,7 @@ export default function NoticeBoard() {
 
         {/* Filter Bar & Search */}
         <div className="bg-white p-5 rounded-2xl shadow-md border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          
+
           {/* Category Tabs */}
           <div className="flex flex-wrap items-center gap-2">
             {categories.map((cat) => (
@@ -74,12 +74,12 @@ export default function NoticeBoard() {
         {/* Notices List */}
         <div className="space-y-4">
           {filteredNotices.map((notice) => (
-            <div 
+            <div
               key={notice.id}
               className={`bg-white p-6 rounded-2xl border transition-all duration-300 shadow-sm hover:shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4 ${notice.isUrgent ? 'border-l-4 border-l-red-500 border-slate-200' : 'border-slate-200'}`}
             >
               <div className="space-y-2 flex-1">
-                
+
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="bg-navy-100 text-navy-800 font-bold text-[10px] uppercase px-2.5 py-0.5 rounded">
                     {notice.category}
