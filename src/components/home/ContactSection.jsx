@@ -33,7 +33,7 @@ export default function ContactSection() {
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-red-500/5 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-amber-500/5 rounded-full blur-[140px] pointer-events-none" />
 
-      <div className="max-w-full mx-auto px-6 sm:px-16 lg:px-24 relative z-10 space-y-12">
+      <div className="max-w-full mx-auto px-4 sm:px-8 lg:px-16 relative z-10 space-y-12">
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3">

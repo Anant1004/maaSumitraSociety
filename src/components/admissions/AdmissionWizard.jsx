@@ -87,24 +87,27 @@ export default function AdmissionWizard({ isOpen, onClose, initialCourse = '' })
 
           {/* Step Progress Bar (Only before final receipt) */}
           {step <= 3 && (
-            <div className="mt-6 flex items-center justify-between gap-2 text-xs">
-              <div className={`flex items-center gap-1.5 font-semibold ${step >= 1 ? 'text-gold-400' : 'text-slate-500'}`}>
-                <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs ${step >= 1 ? 'bg-gold-500 text-navy-950 font-bold' : 'bg-navy-700 text-slate-400'}`}>1</span>
-                <span>Personal & Course</span>
+            <div className="mt-6 flex items-center justify-between gap-1.5 text-xs">
+              <div className={`flex items-center gap-1 font-semibold ${step >= 1 ? 'text-gold-400' : 'text-slate-500'}`}>
+                <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs shrink-0 ${step >= 1 ? 'bg-gold-500 text-navy-950 font-bold' : 'bg-navy-700 text-slate-400'}`}>1</span>
+                <span className="hidden sm:inline">Personal & Course</span>
+                <span className="sm:hidden text-[10px]">Personal</span>
               </div>
               <div className="flex-1 h-1 bg-navy-700 rounded-full overflow-hidden mx-1">
                 <div className={`h-full bg-gold-400 transition-all duration-300 ${step >= 2 ? 'w-full' : 'w-0'}`} />
               </div>
-              <div className={`flex items-center gap-1.5 font-semibold ${step >= 2 ? 'text-gold-400' : 'text-slate-500'}`}>
-                <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs ${step >= 2 ? 'bg-gold-500 text-navy-950 font-bold' : 'bg-navy-700 text-slate-400'}`}>2</span>
-                <span>Academic Record</span>
+              <div className={`flex items-center gap-1 font-semibold ${step >= 2 ? 'text-gold-400' : 'text-slate-500'}`}>
+                <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs shrink-0 ${step >= 2 ? 'bg-gold-500 text-navy-950 font-bold' : 'bg-navy-700 text-slate-400'}`}>2</span>
+                <span className="hidden sm:inline">Academic Record</span>
+                <span className="sm:hidden text-[10px]">Academic</span>
               </div>
               <div className="flex-1 h-1 bg-navy-700 rounded-full overflow-hidden mx-1">
                 <div className={`h-full bg-gold-400 transition-all duration-300 ${step >= 3 ? 'w-full' : 'w-0'}`} />
               </div>
-              <div className={`flex items-center gap-1.5 font-semibold ${step >= 3 ? 'text-gold-400' : 'text-slate-500'}`}>
-                <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs ${step >= 3 ? 'bg-gold-500 text-navy-950 font-bold' : 'bg-navy-700 text-slate-400'}`}>3</span>
-                <span>Contact & Review</span>
+              <div className={`flex items-center gap-1 font-semibold ${step >= 3 ? 'text-gold-400' : 'text-slate-500'}`}>
+                <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs shrink-0 ${step >= 3 ? 'bg-gold-500 text-navy-950 font-bold' : 'bg-navy-700 text-slate-400'}`}>3</span>
+                <span className="hidden sm:inline">Contact & Review</span>
+                <span className="sm:hidden text-[10px]">Review</span>
               </div>
             </div>
           )}

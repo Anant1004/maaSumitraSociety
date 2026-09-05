@@ -83,7 +83,7 @@ export default function Hero({ onOpenApplyModal, onScrollToSection }) {
     <section id="hero" className="relative bg-navy-950 text-white overflow-hidden">
 
       {/* Background Images & Content Slider */}
-      <div className="relative w-full h-[480px] sm:h-[500px] lg:h-[540px] flex flex-col justify-center">
+      <div className="relative w-full min-h-[580px] py-12 lg:py-16 flex flex-col justify-center">
 
         {/* Background Image Carousel */}
         {slides.map((slide, index) => (
@@ -97,20 +97,18 @@ export default function Hero({ onOpenApplyModal, onScrollToSection }) {
               className="w-full h-full object-cover object-center scale-105 transition-transform duration-10000 ease-linear"
             />
             {/* Horizontal & Vertical Overlay Gradients for Optimal Text Contrast */}
-            <div className="absolute inset-0 bg-gradient-to-r from-navy-950/95 via-navy-950/80 to-navy-950/50" />
-            <div className="absolute inset-0 bg-gradient-to-b from-navy-950/40 via-transparent to-navy-950/90" />
+            <div className="absolute inset-0 bg-gradient-to-r from-navy-950/90 via-navy-950/70 to-navy-950/40" />
+            <div className="absolute inset-0 bg-gradient-to-b from-navy-950/30 via-transparent to-navy-950/80" />
           </div>
         ))}
 
         {/* Hero Dynamic Content Overlay */}
-        <div className="relative z-20 w-full h-full max-w-full mx-auto px-6 sm:px-12 lg:px-20 flex flex-col justify-center">
+        <div className="relative z-20 w-full h-full max-w-full mx-auto px-4 sm:px-8 lg:px-12 flex flex-col justify-center">
 
-        <div className='absolute w-full h-full top-0 left-0 bg-[#090D16] bg-cover bg-center opacity-30'/>
-
-          <div key={activeSlide.id} className="lg:col-span-11 xl:col-span-10 space-y-6 text-center lg:text-left animate-fade-in">
+          <div key={activeSlide.id} className="lg:col-span-11 xl:col-span-10 space-y-5 text-center lg:text-left animate-fade-in">
 
             <div className="space-y-2">
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-extrabold text-white tracking-tight leading-tight drop-shadow-lg">
+              <h1 className="text-2xl sm:text-4xl lg:text-6xl font-serif font-extrabold text-white tracking-tight leading-tight drop-shadow-lg">
                 {data.name}
               </h1>
               <p className="text-xs sm:text-sm text-gold-400/95 font-semibold tracking-widest uppercase">

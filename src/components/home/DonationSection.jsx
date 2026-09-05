@@ -38,7 +38,7 @@ export default function DonationSection() {
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-red-500/5 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-amber-500/5 rounded-full blur-[140px] pointer-events-none" />
 
-      <div className="max-w-full mx-auto px-16 sm:px-20 lg:px-26 relative z-10 space-y-14">
+      <div className="max-w-full mx-auto px-4 sm:px-8 lg:px-16 relative z-10 space-y-14">
 
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3">

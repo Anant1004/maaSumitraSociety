@@ -32,8 +32,8 @@ export default function GallerySection() {
   };
 
   return (
-    <section className="py-24 bg-[#0F172A] text-white relative overflow-hidden">
-      <div className="max-w-full mx-auto px-26 lg:px-28 relative z-10">
+    <section className="py-16 sm:py-24 bg-[#0F172A] text-white relative overflow-hidden">
+      <div className="max-w-full mx-auto px-4 sm:px-8 lg:px-16 relative z-10">
 
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4 mb-12">

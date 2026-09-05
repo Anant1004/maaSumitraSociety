@@ -89,7 +89,7 @@ export default function SecretaryMessageSection() {
 
               <div className="space-y-4">
                 {/* Secretary Image / Avatar Container */}
-                <div className="relative mx-auto w-full h-80 rounded-2xl overflow-hidden border-4 border-[#F59E0B] shadow-xl group shrink-0">
+                <div className="relative mx-auto w-full h-64 sm:h-80 rounded-2xl overflow-hidden border-4 border-[#F59E0B] shadow-xl group shrink-0">
                   <img
                     src={secretaryMessage.image}
                     alt={secretaryMessage.author}

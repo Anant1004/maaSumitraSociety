@@ -16,7 +16,7 @@ export default function VisionMissionSection() {
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-red-500/5 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-amber-500/5 rounded-full blur-[140px] pointer-events-none" />
 
-      <div className="max-w-full mx-auto px-6 sm:px-12 lg:px-20 relative z-10 space-y-12">
+      <div className="max-w-full mx-auto px-4 sm:px-8 lg:px-16 relative z-10 space-y-12">
 
         {/* Header Block */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -267,7 +267,7 @@ export default function VisionMissionSection() {
           whileInView="visible"
           viewport={{ once: true }}
           variants={fadeUp}
-          className="bg-white border border-slate-200 rounded-3xl p-6 shadow-md grid grid-cols-2 lg:grid-cols-4 gap-6 divide-y lg:divide-y-0 lg:divide-x divide-slate-100"
+          className="bg-white border border-slate-200 rounded-3xl p-6 shadow-md grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 divide-y sm:divide-y-0 lg:divide-x divide-slate-100"
         >
           {/* Stat 1 */}
           <div className="flex items-center space-x-4 pt-2 lg:pt-0 lg:px-4">

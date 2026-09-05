@@ -47,7 +47,7 @@ export default function LeadershipMessagesPage() {
       </div>
 
       {/* Main Container */}
-      <div className="max-w-full mx-auto px-6 sm:px-10 lg:px-16 py-12 md:py-16 space-y-16">
+      <div className="max-w-full mx-auto px-4 sm:px-8 lg:px-16 py-12 md:py-16 space-y-16">
         
         {/* Language Switcher Bar */}
         <div className="flex justify-end">

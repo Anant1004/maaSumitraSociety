@@ -33,7 +33,7 @@ export default function SocietyOverview() {
       {/* Decorative background pattern */}
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#0B2545_1px,transparent_1px)] [background-size:16px_16px]" />
 
-      <div className="max-w-full mx-auto px-4 sm:px-6 lg:px-18 relative z-10 space-y-16">
+      <div className="max-w-full mx-auto px-4 sm:px-8 lg:px-12 relative z-10 space-y-16">
 
         {/* --- NGO INTRODUCTION & REGISTRATION HEADER --- */}
         <div className="space-y-8">

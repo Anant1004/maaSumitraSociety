@@ -61,7 +61,7 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
       </div>
 
       {/* Main 4-Column Section */}
-      <div className="max-w-full mx-auto px-10 lg:px-14 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+      <div className="max-w-full mx-auto px-4 sm:px-8 lg:px-12 py-12 md:py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
         
         {/* Column 1: Branding & Mission */}
         <div className="space-y-5">

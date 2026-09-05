@@ -23,7 +23,7 @@ export default function SearchModal({ isOpen, onClose, onScrollToSection, onOpen
   );
 
   return (
-    <div className="fixed inset-0 z-50 bg-navy-950/80 backdrop-blur-md flex items-start justify-center p-4 pt-20">
+    <div className="fixed inset-0 z-50 bg-navy-950/80 backdrop-blur-md flex items-start justify-center p-3 sm:p-4 pt-6 sm:pt-20">
       <div className="bg-white max-w-2xl w-full rounded-3xl shadow-2xl border border-slate-200 overflow-hidden relative animate-slide-up">
         
         {/* Search Header Input */}
