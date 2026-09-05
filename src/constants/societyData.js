@@ -81,11 +81,15 @@ export const VISION_MISSION = {
   },
   mission: {
     title: "Our Mission",
-    statement: "To impart holistic, affordable, and high-quality multi-disciplinary education while aggressively executing sustainable community welfare, healthcare, and women empowerment initiatives.",
+    statement: "Our primary objective is to provide quality and higher education to the underserved regions of Jharkhand where access to educational resources remains limited. We believe that education is not merely about literacy; it is a powerful tool for empowering young people to become self-reliant, skilled, and socially responsible citizens.",
+    paragraphs: [
+      "Our primary objective is to provide quality and higher education to the underserved regions of Jharkhand where access to educational resources remains limited. We believe that education is not merely about literacy; it is a powerful tool for empowering young people to become self-reliant, skilled, and socially responsible citizens.",
+      "Alongside our commitment to education, we are dedicated to serving the underprivileged and vulnerable sections of society, including disadvantaged communities, elderly individuals in need, orphaned children, and abandoned animals. Through our initiatives, we strive to create a compassionate, inclusive, and empowered society where every individual has the opportunity to live with dignity and hope."
+    ],
     points: [
-      "Deliver industry-relevant degree & diploma curricula affiliated with top state universities",
-      "Deploy state-of-the-art infrastructure including digital libraries, laboratories, and sports arenas",
-      "Drive impactful social projects in healthcare, adult literacy, and vocational self-reliance"
+      "Providing quality & higher education in underserved regions of Jharkhand",
+      "Empowering youth to become self-reliant, skilled, and socially responsible citizens",
+      "Support for disadvantaged communities, elderly, orphaned children & abandoned animals"
     ]
   }
 };

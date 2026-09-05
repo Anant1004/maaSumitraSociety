@@ -1,58 +1,49 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import {
-  FaBookReader, FaUsers, FaLaptopCode, FaHeartbeat, FaCheckCircle,
-  FaHistory, FaShieldAlt, FaAward, FaBuilding, FaRibbon
-} from 'react-icons/fa';
-import { ABOUT_SOCIETY, SOCIETY_INFO } from '../../constants/societyData';
-import { fadeUp, slideLeft, slideRight, staggerContainer } from '../../animations/variants';
+import { FaShieldAlt, FaHeartbeat, FaAward } from 'react-icons/fa';
+import { fadeUp, slideLeft, slideRight } from '../../animations/variants';
+import aboutImg from '../../assets/about.jpeg';
+import rightImg from '../../assets/aboutRight.jpeg';
+import { FaArrowTrendUp } from "react-icons/fa6";
+import { useNavigate } from 'react-router-dom';
 
 export default function AboutSocietySection() {
+    const navigate = useNavigate();
   return (
-    <section id="about-section" className="py-36 bg-mesh-light bg-dot-grid-dark bg-[#090D16]/5 text-[#111827] relative overflow-hidden">
+    <section id="about-section" className="py-16 md:py-24 bg-white text-[#111827] relative overflow-hidden">
       {/* Ambient Radial Spotlights */}
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#1E40AF]/6 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-[#F59E0B]/8 rounded-full blur-[140px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+      <div className="max-w-full mx-auto px-6 sm:px-10 lg:px-16 relative z-10 space-y-12">
 
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-5 mb-20">
-          {/* <motion.div 
+        <div className="text-center space-y-3">
+          <motion.div 
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
             variants={fadeUp}
+            className=""
           >
-            <span className="inline-flex items-center space-x-2.5 px-5 py-2 rounded-full text-xs font-semibold bg-[#1E40AF]/10 text-[#1E40AF] border border-[#1E40AF]/20 uppercase tracking-widest shadow-sm">
-              <FaShieldAlt className="text-xs text-[#F59E0B]" />
-              <span>About Manju Aryan Society</span>
-            </span>
-          </motion.div> */}
+            {/* <FaShieldAlt className="text-[#F59E0B]" /> */}
+            <span className='text-red-600 font-extrabold text-lg text-bold sm:text-semibold'>About Us</span>
+          </motion.div>
 
           <motion.h2
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
             variants={fadeUp}
-            className="font-heading font-extrabold text-2xl sm:text-4xl lg:text-5xl text-[#0F172A] tracking-tight leading-[1.12]"
+            className="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-[#0F172A] tracking-tight"
           >
-            A Quarter Century of <span className="text-gradient-red">Academic Leadership</span> & Welfare
+            Manju Aryan Educational & Welfare Society
           </motion.h2>
-
-          <motion.p
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-            className="text-base sm:text-xl text-slate-600 leading-relaxed font-sans font-light tracking-wide"
-          >
-            {ABOUT_SOCIETY.subtitle}
-          </motion.p>
+          <div className="w-24 h-1 bg-gradient-to-r from-red-600 via-amber-500 to-navy-800 mx-auto rounded-full" />
         </div>
 
-        {/* Asymmetrical Split Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        {/* Two-Column Grid Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
           {/* Left Column: Narrative Card */}
           <motion.div
@@ -60,101 +51,94 @@ export default function AboutSocietySection() {
             whileInView="visible"
             viewport={{ once: true }}
             variants={slideRight}
-            className="lg:col-span-7 space-y-8"
+            className="lg:col-span-7"
           >
-            <div className="p-9 md:p-12 rounded-3xl card-apple-glass border border-white shadow-2xl space-y-8 relative overflow-hidden card-apple-shine">
-              <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-bl from-[#F59E0B]/20 to-transparent rounded-bl-full pointer-events-none" />
+            <div className="">
 
-              <div className="flex items-center space-x-3.5">
-                <div className="w-12 h-12 rounded-2xl bg-red-600 text-white flex items-center justify-center text-xl font-extrabold shadow-lg">
-                  <FaRibbon />
-                </div>
-                <h3 className="font-heading font-extrabold text-2xl md:text-3xl text-[#0F172A] tracking-tight">
-                  {ABOUT_SOCIETY.title}
-                </h3>
-              </div>
 
-              <p className="text-sm md:text-base text-slate-600 leading-relaxed font-light">
-                {ABOUT_SOCIETY.description}
-              </p>
+              <div className="space-y-5 text-sm sm:text-base text-slate-700 leading-relaxed font-sans">
+                <p>
+                  <strong className="font-bold text-[#0F172A]">Manju Aryan Educational and Welfare Society</strong> (Registration No.: <strong className="font-bold text-[#0F172A]">13</strong>, Year: <strong className="font-bold text-[#0F172A]">2007–08</strong>) is a leading and reputed non-governmental organization (NGO) based in <strong className="font-bold text-[#0F172A]">Bokaro, Jharkhand</strong>. For more than one and a half decades, the Society has been working with unwavering dedication to promote higher education, empower rural youth through skill development, and improve the socio-economic conditions of underprivileged communities across both rural and urban areas of Bokaro and throughout Jharkhand. Our mission is to ensure that quality higher education is accessible to every section of society.
+                </p>
 
-              {/* Highlights Checklist */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-200/80">
-                <div className="flex items-center space-x-3 text-xs sm:text-sm font-semibold text-[#0F172A] p-3 rounded-2xl bg-slate-50 border border-slate-200/60 shadow-xs">
-                  <FaCheckCircle className="text-[#F59E0B] text-lg shrink-0" />
-                  <span>UGC & University Affiliated Degrees</span>
-                </div>
-                <div className="flex items-center space-x-3 text-xs sm:text-sm font-semibold text-[#0F172A] p-3 rounded-2xl bg-slate-50 border border-slate-200/60 shadow-xs">
-                  <FaCheckCircle className="text-[#F59E0B] text-lg shrink-0" />
-                  <span>80G Tax Exemption NGO Certified</span>
-                </div>
-                <div className="flex items-center space-x-3 text-xs sm:text-sm font-semibold text-[#0F172A] p-3 rounded-2xl bg-slate-50 border border-slate-200/60 shadow-xs">
-                  <FaCheckCircle className="text-[#F59E0B] text-lg shrink-0" />
-                  <span>50+ Adopted Rural Villages</span>
-                </div>
-                <div className="flex items-center space-x-3 text-xs sm:text-sm font-semibold text-[#0F172A] p-3 rounded-2xl bg-slate-50 border border-slate-200/60 shadow-xs">
-                  <FaCheckCircle className="text-[#F59E0B] text-lg shrink-0" />
-                  <span>100% Merit & Gender Scholarships</span>
-                </div>
-              </div>
-            </div>
+                <p>
+                  The Society is actively engaged not only in the field of education but also in environmental conservation and healthcare. It undertakes significant initiatives for awareness, prevention, and support related to HIV/AIDS, tuberculosis (TB), cancer, leprosy, and other critical diseases.
+                </p>
 
-            {/* Historical Timeline Strip */}
-            <div className="p-8 rounded-3xl bg-[#0F172A] text-white shadow-2xl space-y-5 border border-white/10">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center space-x-2 text-[#F59E0B] font-heading font-extrabold text-xs uppercase tracking-widest">
-                  <FaHistory /> <span>Historical Growth Milestones</span>
-                </div>
-                <span className="text-xs text-slate-400 font-mono">1999 – 2026</span>
-              </div>
+                <p>
+                  In addition, the Society has proposed several welfare initiatives, including the establishment of orphanages, old-age homes, gaushalas (cow shelters), healthcare centers, and educational institutions. With the continued support and cooperation of the community, these initiatives will soon be dedicated to serving the poor, helpless, backward, and underprivileged sections of society.
+                </p>
+                    <button className="px-4 py-2 flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#0F172A] via-[#1E293B] to-[#0F172A] text-white shadow-lg border-l-4 border-[#F59E0B]" onClick={() => navigate('/about-society')}>Read More <FaArrowTrendUp /></button>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs">
-                {ABOUT_SOCIETY.milestones.slice(0, 3).map((m, idx) => (
-                  <div key={idx} className="p-4 rounded-2xl bg-white/[0.04] border border-white/[0.08] hover:border-[#F59E0B]/40 transition-colors">
-                    <span className="font-heading font-extrabold text-[#F59E0B] text-lg block">{m.year}</span>
-                    <span className="text-slate-300 font-light mt-1 block">{m.event}</span>
-                  </div>
-                ))}
+                
               </div>
             </div>
           </motion.div>
 
-          {/* Right Column: Core Value Cards */}
+          {/* Right Column: Image Showcase Section */}
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            variants={staggerContainer}
-            className="lg:col-span-5 space-y-5"
+            variants={slideLeft}
+            className="lg:col-span-5 relative"
           >
-            {ABOUT_SOCIETY.coreValues.map((val, idx) => (
-              <motion.div
-                key={idx}
-                variants={fadeUp}
-                custom={idx}
-                className="p-7 rounded-3xl card-apple-glass border border-white/90 shadow-xl hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 group card-apple-shine"
-              >
-                <div className="flex items-start space-x-5">
-                  <div className="w-14 h-14 rounded-2xl bg-[#1E40AF]/10 group-hover:bg-[#1E40AF] text-[#1E40AF] group-hover:text-white flex items-center justify-center text-2xl shrink-0 transition-all duration-300 shadow-md">
-                    {val.icon === 'FaBookReader' && <FaBookReader />}
-                    {val.icon === 'FaUsers' && <FaUsers />}
-                    {val.icon === 'FaLaptopCode' && <FaLaptopCode />}
-                    {val.icon === 'FaHeartbeat' && <FaHeartbeat />}
+            <div className="relative space-y-4">
+              
+              {/* Main Primary Image */}
+              <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white relative group">
+                <img
+                  src={aboutImg}
+                  alt="Manju Aryan Educational & Welfare Society Campus & Initiatives"
+                  className="w-full h-80 sm:h-96 object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/80 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 text-white">
+                  <span className="bg-[#F59E0B] text-navy-950 font-extrabold text-[10px] uppercase px-2.5 py-1 rounded-md shadow inline-block mb-1">
+                    Education & Social Welfare
+                  </span>
+                  <h4 className="font-serif font-bold text-lg leading-snug">
+                    Transforming Lives Across Bokaro & Jharkhand
+                  </h4>
+                </div>
+              </div>
+
+              {/* Secondary Overlay Image & Floating Stats */}
+              <div className="grid grid-cols-2 gap-4">
+                <div className="rounded-2xl overflow-hidden shadow-lg border-2 border-white relative h-36">
+                  <img
+                    src={rightImg}
+                    alt="Healthcare & Social Camps"
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-navy-950/40" />
+                  <div className="absolute bottom-2 left-2 right-2 text-white text-[11px] font-semibold flex items-center gap-1.5">
+                    <FaHeartbeat className="text-[#F59E0B] text-xs shrink-0" />
+                    <span>Healthcare Missions</span>
+                  </div>
+                </div>
+
+                <div className="rounded-2xl bg-gradient-to-br from-[#0F172A] to-[#1E40AF] p-4 text-white flex flex-col justify-between shadow-lg border-2 border-white">
+                  <div className="flex items-center justify-between">
+                    <FaAward className="text-[#F59E0B] text-xl" />
+                    <span className="text-[10px] bg-white/20 text-white font-bold px-2 py-0.5 rounded-full uppercase">
+                      Est. 2007–08
+                    </span>
                   </div>
                   <div>
-                    <h4 className="font-heading font-extrabold text-xl text-[#0F172A] group-hover:text-[#1E40AF] transition-colors">
-                      {val.title}
-                    </h4>
-                    <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed font-light">
-                      {val.desc}
+                    <h5 className="font-extrabold text-xl sm:text-2xl text-[#F59E0B]">15+ Years</h5>
+                    <p className="text-[11px] text-slate-300 font-medium">
+                      Dedicated Community Service
                     </p>
                   </div>
                 </div>
-              </motion.div>
-            ))}
+              </div>
+
+            </div>
           </motion.div>
 
         </div>
+
       </div>
     </section>
   );

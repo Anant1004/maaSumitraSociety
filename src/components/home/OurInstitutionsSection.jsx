@@ -1,21 +1,21 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { 
-  FaUniversity, FaSchool, FaHeartbeat, FaRegLightbulb, 
-  FaGraduationCap, FaUserTie, FaBook, FaChevronRight, FaStar 
+import {
+  FaUniversity, FaSchool, FaHeartbeat, FaRegLightbulb,
+  FaGraduationCap, FaUserTie, FaBook, FaChevronRight, FaStar
 } from 'react-icons/fa';
 import { INSTITUTIONS } from '../../constants/societyData';
 import { fadeUp, staggerContainer } from '../../animations/variants';
 
 export default function OurInstitutionsSection({ onOpenApplyModal }) {
   return (
-    <section className="py-32 bg-mesh-light bg-grid-pattern-dark text-[#111827] relative overflow-hidden">
+    <section className="py-14 bg-mesh-light bg-grid-pattern-dark text-[#111827] relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-        
+
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-5 mb-20">
-          <motion.div 
+          {/* <motion.div 
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
@@ -24,19 +24,19 @@ export default function OurInstitutionsSection({ onOpenApplyModal }) {
             <span className="inline-flex items-center space-x-2 px-5 py-2 rounded-full text-xs font-extrabold bg-[#1E40AF]/10 text-[#1E40AF] border border-[#1E40AF]/20 uppercase tracking-wider shadow-sm">
               <FaUniversity className="text-[#F59E0B]" /> <span>Academic Wings & Campuses</span>
             </span>
-          </motion.div>
+          </motion.div> */}
 
-          <motion.h2 
+          <motion.h2
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
             variants={fadeUp}
             className="font-heading font-extrabold text-3xl sm:text-5xl lg:text-6xl text-[#0F172A] tracking-tight leading-tight"
           >
-            Our Premier <span className="text-gradient-blue">Institutions</span>
+            Our Premier <span className="text-gradient-dark">Institutions</span>
           </motion.h2>
 
-          <motion.p 
+          <motion.p
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
@@ -70,7 +70,7 @@ export default function OurInstitutionsSection({ onOpenApplyModal }) {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A] via-[#0F172A]/40 to-transparent" />
-                
+
                 {/* Badge */}
                 <span className="absolute top-4 right-4 px-4 py-1.5 rounded-full text-xs font-extrabold bg-[#F59E0B] text-[#0F172A] shadow-xl">
                   {inst.badge}

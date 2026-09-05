@@ -13,6 +13,8 @@ import GallerySection from '../components/home/GallerySection';
 import TestimonialsSection from '../components/home/TestimonialsSection';
 import DonationSection from '../components/home/DonationSection';
 import ContactSection from '../components/home/ContactSection';
+import SecretaryMessageSection from '../components/home/SecretaryMessageSection';
+import PresidentMessageSection from '../components/home/PresidentMessageSection';
 
 export default function HomePage({ onOpenApplyModal }) {
   return (
@@ -23,35 +25,41 @@ export default function HomePage({ onOpenApplyModal }) {
       {/* 2. About Society */}
       <AboutSocietySection />
 
+      {/* 2.5. Secretary Message */}
+      <SecretaryMessageSection />
+
+      {/* 2.6. President Message */}
+      <PresidentMessageSection />
+
       {/* 3. Vision & Mission */}
       <VisionMissionSection />
 
       {/* 4. Our Institutions */}
-      <OurInstitutionsSection onOpenApplyModal={onOpenApplyModal} />
+      {/* <OurInstitutionsSection onOpenApplyModal={onOpenApplyModal} /> */}
 
       {/* 5. Leadership Messages */}
-      <LeadershipMessagesSection />
+      {/* <LeadershipMessagesSection /> */}
 
       {/* 6. Programs Explorer */}
-      <ProgramsSection onOpenApplyModal={onOpenApplyModal} />
+      {/* <ProgramsSection onOpenApplyModal={onOpenApplyModal} /> */}
 
       {/* 7. Educational Initiatives */}
-      <EducationalInitiativesSection />
+      {/* <EducationalInitiativesSection /> */}
 
       {/* 8. Healthcare Initiatives */}
-      <HealthcareSection />
+      {/* <HealthcareSection /> */}
 
       {/* 9. Women Empowerment */}
-      <WomenEmpowermentSection />
+      {/* <WomenEmpowermentSection /> */}
 
       {/* 10. Future Projects */}
-      <FutureProjectsSection />
+      {/* <FutureProjectsSection /> */}
 
       {/* 11. Gallery with Pinterest Masonry & Lightbox */}
       <GallerySection />
 
       {/* 12. Testimonials Slider with Swiper.js */}
-      <TestimonialsSection />
+      {/* <TestimonialsSection /> */}
 
       {/* 13. Donation Hub (80G Exemption) */}
       <DonationSection />

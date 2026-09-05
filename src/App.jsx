@@ -17,6 +17,8 @@ import NoticesPage from './pages/NoticesPage';
 import GalleryPage from './pages/GalleryPage';
 import ContactPage from './pages/ContactPage';
 import SupportUsPage from './pages/SupportUsPage';
+import LeadershipMessagesPage from './pages/LeadershipMessagesPage';
+import VisionMissionPage from './pages/VisionMissionPage';
 
 // Modals
 import AdmissionWizard from './components/admissions/AdmissionWizard';
@@ -58,6 +60,14 @@ export default function App() {
             <Route 
               path="/about-society" 
               element={<AboutSocietyPage />} 
+            />
+            <Route 
+              path="/leadership-messages" 
+              element={<LeadershipMessagesPage />} 
+            />
+            <Route 
+              path="/vision-mission" 
+              element={<VisionMissionPage />} 
             />
             <Route 
               path="/degree-college" 

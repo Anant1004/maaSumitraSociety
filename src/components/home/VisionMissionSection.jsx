@@ -1,122 +1,319 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { FaEye, FaBullseye, FaCheckCircle, FaStar, FaShieldAlt } from 'react-icons/fa';
-import { VISION_MISSION } from '../../constants/societyData';
+import { 
+  FaUsers, FaEye, FaBullseye, FaHandsHelping, FaCheckCircle, 
+  FaArrowRight, FaGraduationCap, FaLandmark, FaHeart, FaCompass
+} from 'react-icons/fa';
 import { fadeUp, zoomIn } from '../../animations/variants';
 
 export default function VisionMissionSection() {
+  const navigate = useNavigate();
+
   return (
-    <section className="py-32 bg-[#0B1329] text-white relative overflow-hidden">
-      {/* Multi-layer glowing rings */}
-      <div className="absolute top-1/3 left-0 w-96 h-96 bg-[#1E40AF]/25 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 right-0 w-96 h-96 bg-[#F59E0B]/20 rounded-full blur-3xl pointer-events-none" />
+    <section id="vision-mission-section" className="py-14 md:py-20 bg-slate-50 text-[#111827] relative overflow-hidden">
+      {/* Background subtle watermark & radial glows */}
+      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-red-500/5 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-amber-500/5 rounded-full blur-[140px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-        
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-5 mb-20">
-          <motion.div 
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-          >
-            <span className="inline-flex items-center space-x-2 px-5 py-2 rounded-full text-xs font-extrabold bg-[#F59E0B]/20 text-[#F59E0B] border border-[#F59E0B]/30 uppercase tracking-wider shadow-lg">
-              <FaStar className="text-xs" /> <span>Strategic Compass & Mandate</span>
-            </span>
-          </motion.div>
+      <div className="max-w-full mx-auto px-6 sm:px-12 lg:px-20 relative z-10 space-y-12">
 
-          <motion.h2 
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-            className="font-heading font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-tight"
-          >
-            Our Vision & <span className="text-gradient-gold">Institutional Mission</span>
-          </motion.h2>
-
-          <motion.p 
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-            className="text-base sm:text-lg text-slate-300 font-sans font-light"
-          >
-            Guiding every student, professor, and community project towards transformational growth.
-          </motion.p>
-        </div>
-
-        {/* Dual 3D-Like Glass Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+        {/* Header Block */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           
-          {/* Card 1: Our Vision */}
+          {/* Title & Subtitle Left */}
+          <div className="space-y-3">
+            {/* Pill Badge */}
+            {/* <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeUp}
+              className="inline-flex items-center space-x-2 px-4 py-1 rounded-full text-xs font-bold bg-red-50 text-[#990000] border border-red-200 uppercase tracking-wider"
+            >
+              <FaUsers className="text-[#990000] text-xs" />
+              <span>हमारा संकल्प • OUR COMMITMENT</span>
+            </motion.div> */}
+
+            <motion.h2
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeUp}
+              className="font-serif font-extrabold text-2xl sm:text-3xl lg:text-4xl text-navy-950 tracking-tight leading-none"
+            >
+              Our Vision & Mission:
+              <span className="text-[#990000] font-sans font-bold">विज़न एवं लक्ष्य</span>
+            </motion.h2>
+
+            <motion.p
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeUp}
+              className="text-sm sm:text-base text-slate-600 font-sans max-w-xl pt-1"
+            >
+              Guiding higher education, medical expansion, and community welfare across Jharkhand.
+            </motion.p>
+          </div>
+
+          {/* Top Right Action Button */}
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            variants={zoomIn}
-            custom={0}
-            className="p-10 md:p-12 rounded-3xl glass-card-dark-premium border border-white/20 relative overflow-hidden shadow-2xl group hover:border-[#1E40AF] transition-all duration-500 card-shine"
+            variants={fadeUp}
+            className="shrink-0"
           >
-            <div className="absolute top-0 right-0 w-48 h-48 bg-[#1E40AF]/25 rounded-bl-full pointer-events-none group-hover:scale-110 transition-transform duration-700" />
-            
-            <div className="w-16 h-16 rounded-2xl bg-[#1E40AF] text-white flex items-center justify-center text-3xl shadow-xl mb-8 group-hover:rotate-6 transition-transform">
-              <FaEye />
-            </div>
-
-            <h3 className="font-heading font-extrabold text-3xl text-white mb-4">
-              {VISION_MISSION.vision.title}
-            </h3>
-
-            <p className="text-slate-200 text-base leading-relaxed mb-8 font-light">
-              "{VISION_MISSION.vision.statement}"
-            </p>
-
-            <div className="space-y-4 pt-6 border-t border-white/10">
-              {VISION_MISSION.vision.points.map((pt, idx) => (
-                <div key={idx} className="flex items-start space-x-3 text-sm text-slate-200">
-                  <FaCheckCircle className="text-[#60A5FA] text-lg shrink-0 mt-0.5" />
-                  <span className="font-light">{pt}</span>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* Card 2: Our Mission */}
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={zoomIn}
-            custom={1}
-            className="p-10 md:p-12 rounded-3xl glass-card-dark-gold border border-[#F59E0B]/40 relative overflow-hidden shadow-2xl group hover:border-[#F59E0B] transition-all duration-500 card-shine"
-          >
-            <div className="absolute top-0 right-0 w-48 h-48 bg-[#F59E0B]/25 rounded-bl-full pointer-events-none group-hover:scale-110 transition-transform duration-700" />
-            
-            <div className="w-16 h-16 rounded-2xl bg-[#F59E0B] text-[#0F172A] flex items-center justify-center text-3xl shadow-xl mb-8 group-hover:rotate-6 transition-transform">
-              <FaBullseye />
-            </div>
-
-            <h3 className="font-heading font-extrabold text-3xl text-white mb-4">
-              {VISION_MISSION.mission.title}
-            </h3>
-
-            <p className="text-slate-200 text-base leading-relaxed mb-8 font-light">
-              "{VISION_MISSION.mission.statement}"
-            </p>
-
-            <div className="space-y-4 pt-6 border-t border-white/10">
-              {VISION_MISSION.mission.points.map((pt, idx) => (
-                <div key={idx} className="flex items-start space-x-3 text-sm text-slate-200">
-                  <FaCheckCircle className="text-[#F59E0B] text-lg shrink-0 mt-0.5" />
-                  <span className="font-light">{pt}</span>
-                </div>
-              ))}
-            </div>
+            <button
+              onClick={() => navigate('/vision-mission')}
+              className="px-6 py-3.5 rounded-full bg-[#0B1727] text-white hover:bg-navy-900 font-bold text-xs shadow-xl transition-all flex items-center gap-3 border border-slate-800 group cursor-pointer"
+            >
+              <span>Read Full Details (विस्तार से पढ़ें)</span>
+              <div className="w-7 h-7 rounded-full bg-[#F59E0B] text-navy-950 flex items-center justify-center text-xs group-hover:translate-x-1 transition-transform">
+                <FaArrowRight />
+              </div>
+            </button>
           </motion.div>
 
         </div>
+
+        {/* 3 Executive Cards Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+
+          {/* CARD 1: OUR VISION (NAVY & GOLD THEME) */}
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={zoomIn}
+            className="bg-white rounded-3xl p-8 border border-slate-200 border-b-4 border-b-[#1E40AF] shadow-xl flex flex-col justify-between space-y-6 relative overflow-hidden group hover:shadow-2xl transition-all"
+          >
+            {/* Watermark Icon */}
+            <div className="absolute top-4 right-4 w-24 h-24 bg-blue-50/60 rounded-full flex items-center justify-center text-blue-200/50 pointer-events-none text-4xl">
+              <FaCompass />
+            </div>
+
+            <div className="space-y-6 relative z-10">
+              {/* Header */}
+              <div className="flex items-center space-x-4">
+                <div className="w-14 h-14 rounded-full bg-navy-950 text-white flex items-center justify-center text-2xl shadow-md border-2 border-gold-400 shrink-0">
+                  <FaEye className="text-[#F59E0B]" />
+                </div>
+                <div>
+                  <span className="text-[10px] font-bold text-[#1E40AF] uppercase tracking-widest block">
+                    01 • FUTURE ROADMAP
+                  </span>
+                  <h3 className="font-serif font-extrabold text-2xl text-navy-950">
+                    Our Vision
+                  </h3>
+                </div>
+              </div>
+
+              {/* Description */}
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans">
+                Equal opportunities in medical and technical education through establishing world-class campuses:
+              </p>
+
+              {/* Bullet Points */}
+              <ul className="space-y-3 text-xs text-slate-800 font-semibold pt-1">
+                <li className="flex items-start space-x-2.5">
+                  <FaCheckCircle className="text-[#F59E0B] text-sm shrink-0 mt-0.5" />
+                  <span>B.Sc. Nursing & ANM/GNM Colleges</span>
+                </li>
+                <li className="flex items-start space-x-2.5">
+                  <FaCheckCircle className="text-[#F59E0B] text-sm shrink-0 mt-0.5" />
+                  <span>Paramedical & Allied Health Sciences</span>
+                </li>
+                <li className="flex items-start space-x-2.5">
+                  <FaCheckCircle className="text-[#F59E0B] text-sm shrink-0 mt-0.5" />
+                  <span>Autonomous Research University</span>
+                </li>
+              </ul>
+            </div>
+
+            <button
+              onClick={() => navigate('/vision-mission#vision')}
+              className="text-xs font-bold text-[#1E40AF] hover:text-navy-950 transition-colors flex items-center gap-1.5 pt-4 border-t border-slate-100 group/link"
+            >
+              <span>Explore Vision Details</span>
+              <FaArrowRight className="text-[10px] group-hover/link:translate-x-1 transition-transform" />
+            </button>
+          </motion.div>
+
+          {/* CARD 2: OUR MISSION (CENTER HIGHLIGHT CARD - MIDNIGHT NAVY & GOLD THEME) */}
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={zoomIn}
+            className="bg-[#0B1727] text-white rounded-3xl p-8 border border-navy-800 border-b-4 border-b-[#F59E0B] shadow-2xl flex flex-col justify-between space-y-6 relative overflow-hidden group hover:scale-[1.02] transition-all"
+          >
+            {/* Ambient Accent inside Center Card */}
+            <div className="absolute top-0 right-0 w-40 h-40 bg-[#F59E0B]/10 rounded-full blur-2xl pointer-events-none" />
+
+            <div className="space-y-6 relative z-10">
+              {/* Header */}
+              <div className="flex items-center space-x-4">
+                <div className="w-14 h-14 rounded-full bg-[#F59E0B] text-navy-950 flex items-center justify-center text-2xl shadow-md border-2 border-amber-300 shrink-0">
+                  <FaBullseye className="text-[#990000]" />
+                </div>
+                <div>
+                  <span className="text-[10px] font-bold text-amber-400 uppercase tracking-widest block">
+                    02 • CORE PURPOSE
+                  </span>
+                  <h3 className="font-serif font-extrabold text-2xl text-white">
+                    Our Mission
+                  </h3>
+                </div>
+              </div>
+
+              {/* Description */}
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-sans">
+                Providing quality higher education in underserved regions of Jharkhand while empowering youth to become self-reliant, skilled, and socially responsible citizens.
+              </p>
+
+              {/* Bullet Points */}
+              <ul className="space-y-3 text-xs text-slate-200 font-semibold pt-1">
+                <li className="flex items-start space-x-2.5">
+                  <FaCheckCircle className="text-[#F59E0B] text-sm shrink-0 mt-0.5" />
+                  <span>Quality Higher & Vocational Education</span>
+                </li>
+                <li className="flex items-start space-x-2.5">
+                  <FaCheckCircle className="text-[#F59E0B] text-sm shrink-0 mt-0.5" />
+                  <span>Youth Skill & Self-Reliance Building</span>
+                </li>
+                <li className="flex items-start space-x-2.5">
+                  <FaCheckCircle className="text-[#F59E0B] text-sm shrink-0 mt-0.5" />
+                  <span>Inclusive Community Outreach</span>
+                </li>
+              </ul>
+            </div>
+
+            <button
+              onClick={() => navigate('/vision-mission#mission')}
+              className="text-xs font-bold text-amber-400 hover:text-white transition-colors flex items-center gap-1.5 pt-4 border-t border-white/10 group/link"
+            >
+              <span>Explore Mission Details</span>
+              <FaArrowRight className="text-[10px] group-hover/link:translate-x-1 transition-transform" />
+            </button>
+          </motion.div>
+
+          {/* CARD 3: SOCIAL PROJECTS (INSTITUTIONAL MAROON & GOLD THEME) */}
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={zoomIn}
+            className="bg-white rounded-3xl p-8 border border-slate-200 border-b-4 border-b-[#990000] shadow-xl flex flex-col justify-between space-y-6 relative overflow-hidden group hover:shadow-2xl transition-all"
+          >
+            {/* Watermark Icon */}
+            <div className="absolute top-4 right-4 w-24 h-24 bg-red-50/60 rounded-full flex items-center justify-center text-red-200/50 pointer-events-none text-4xl">
+              <FaHandsHelping />
+            </div>
+
+            <div className="space-y-6 relative z-10">
+              {/* Header */}
+              <div className="flex items-center space-x-4">
+                <div className="w-14 h-14 rounded-full bg-[#990000] text-white flex items-center justify-center text-2xl shadow-md border-2 border-gold-400 shrink-0">
+                  <FaHandsHelping className="text-[#F59E0B]" />
+                </div>
+                <div>
+                  <span className="text-[10px] font-bold text-[#990000] uppercase tracking-widest block">
+                    03 • SOCIAL INITIATIVES
+                  </span>
+                  <h3 className="font-serif font-extrabold text-2xl text-navy-950">
+                    Social Projects
+                  </h3>
+                </div>
+              </div>
+
+              {/* Description */}
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans">
+                Extending our compassionate mission beyond education through long-term welfare projects:
+              </p>
+
+              {/* Bullet Points */}
+              <ul className="space-y-3 text-xs text-slate-800 font-semibold pt-1">
+                <li className="flex items-start space-x-2.5">
+                  <FaCheckCircle className="text-[#990000] text-sm shrink-0 mt-0.5" />
+                  <span>Orphanage for Abandoned Children</span>
+                </li>
+                <li className="flex items-start space-x-2.5">
+                  <FaCheckCircle className="text-[#990000] text-sm shrink-0 mt-0.5" />
+                  <span>Old Age Home for Senior Citizens</span>
+                </li>
+                <li className="flex items-start space-x-2.5">
+                  <FaCheckCircle className="text-[#990000] text-sm shrink-0 mt-0.5" />
+                  <span>Gaushala (Modern Cow Shelter)</span>
+                </li>
+              </ul>
+            </div>
+
+            <button
+              onClick={() => navigate('/vision-mission#social-projects')}
+              className="text-xs font-bold text-[#990000] hover:text-navy-950 transition-colors flex items-center gap-1.5 pt-4 border-t border-slate-100 group/link"
+            >
+              <span>Explore Social Projects</span>
+              <FaArrowRight className="text-[10px] group-hover/link:translate-x-1 transition-transform" />
+            </button>
+          </motion.div>
+
+        </div>
+
+        {/* Bottom Metrics Counter Bar */}
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={fadeUp}
+          className="bg-white border border-slate-200 rounded-3xl p-6 shadow-md grid grid-cols-2 lg:grid-cols-4 gap-6 divide-y lg:divide-y-0 lg:divide-x divide-slate-100"
+        >
+          {/* Stat 1 */}
+          <div className="flex items-center space-x-4 pt-2 lg:pt-0 lg:px-4">
+            <div className="w-12 h-12 rounded-2xl bg-amber-50 text-[#D97706] flex items-center justify-center text-xl shrink-0">
+              <FaGraduationCap />
+            </div>
+            <div>
+              <div className="font-serif font-extrabold text-xl text-navy-950">15+ Years</div>
+              <div className="text-[11px] text-slate-500 font-medium">Of Dedicated Service</div>
+            </div>
+          </div>
+
+          {/* Stat 2 */}
+          <div className="flex items-center space-x-4 pt-2 lg:pt-0 lg:px-4">
+            <div className="w-12 h-12 rounded-2xl bg-amber-50 text-[#D97706] flex items-center justify-center text-xl shrink-0">
+              <FaUsers />
+            </div>
+            <div>
+              <div className="font-serif font-extrabold text-xl text-navy-950">Thousands</div>
+              <div className="text-[11px] text-slate-500 font-medium">Of Lives Impacted</div>
+            </div>
+          </div>
+
+          {/* Stat 3 */}
+          <div className="flex items-center space-x-4 pt-2 lg:pt-0 lg:px-4">
+            <div className="w-12 h-12 rounded-2xl bg-amber-50 text-[#D97706] flex items-center justify-center text-xl shrink-0">
+              <FaLandmark />
+            </div>
+            <div>
+              <div className="font-serif font-extrabold text-xl text-navy-950">World-Class</div>
+              <div className="text-[11px] text-slate-500 font-medium">Institutions in Progress</div>
+            </div>
+          </div>
+
+          {/* Stat 4 */}
+          <div className="flex items-center space-x-4 pt-2 lg:pt-0 lg:px-4">
+            <div className="w-12 h-12 rounded-2xl bg-amber-50 text-[#D97706] flex items-center justify-center text-xl shrink-0">
+              <FaHeart />
+            </div>
+            <div>
+              <div className="font-serif font-extrabold text-xl text-navy-950">Community First</div>
+              <div className="text-[11px] text-slate-500 font-medium">Always & Forever</div>
+            </div>
+          </div>
+        </motion.div>
+
       </div>
     </section>
   );

@@ -28,7 +28,7 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
     <footer className="bg-[#0F172A] text-white border-t border-white/10 relative overflow-hidden">
       {/* Top Action Banner Strip */}
       <div className="bg-gradient-to-r from-[#1E40AF] via-[#0F172A] to-[#1E40AF] py-12 px-6 border-b border-white/10">
-        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-6">
+        <div className="max-w-full mx-auto flex flex-col lg:flex-row items-center justify-between gap-6">
           <div className="space-y-2 text-center lg:text-left">
             <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-[#F59E0B]/20 text-[#F59E0B] border border-[#F59E0B]/30 uppercase tracking-wider">
               <FaShieldAlt /> <span>Admissions Active 2026-27</span>
@@ -61,21 +61,28 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
       </div>
 
       {/* Main 4-Column Section */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+      <div className="max-w-full mx-auto px-10 lg:px-14 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
         
         {/* Column 1: Branding & Mission */}
         <div className="space-y-5">
           <Link to="/" className="flex items-center space-x-3 group">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#1E40AF] to-[#F59E0B] p-0.5 shadow-lg">
-              <div className="w-full h-full bg-[#0F172A] rounded-[14px] flex items-center justify-center">
-                <FaUniversity className="text-[#F59E0B] text-xl" />
-              </div>
+            <div className="w-16 h-16 p-1 flex items-center justify-center overflow-hidden shrink-0">
+              <img
+                src="/CN-logo.png"
+                alt="Maa Sumitra Educational Society Logo"
+                className="w-full h-full object-contain"
+              />
             </div>
             <div>
-              <span className="text-[10px] font-bold text-[#F59E0B] uppercase tracking-wider block">Educational & Welfare Society</span>
-              <h4 className="font-heading font-bold text-base text-white leading-tight">
-                {SOCIETY_INFO.name}
+              <span className="text-[10px] font-semibold tracking-widest text-[#F59E0B] uppercase block">
+                Educational Society
+              </span>
+              <h4 className="font-serif font-bold text-base text-white leading-tight">
+                मंजू आर्यन एजुकेशनल एंड वेल्फेयर सोसाइटी
               </h4>
+              <p className="text-[11px] text-slate-300 font-sans mt-0.5">
+                <span className="text-red-400 font-semibold text-[10px]">शिक्षा, चिकित्सा और जनकल्याण को समर्पित एक नाम एवं गौरवशाली सफर</span>
+              </p>
             </div>
           </Link>
 
@@ -247,7 +254,7 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
       </div>
 
       {/* Interactive Map Embed Section */}
-      <div className="max-w-7xl mx-auto px-6 pb-12">
+      {/* <div className="max-w-7xl mx-auto px-6 pb-12">
         <div className="rounded-3xl overflow-hidden border border-white/10 shadow-2xl relative h-64">
           <iframe
             title="Society Campus Location"
@@ -263,7 +270,7 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
             <span>Manju Aryan Educational & Welfare Society Campus Enclave</span>
           </div>
         </div>
-      </div>
+      </div> */}
 
       {/* Bottom Legal Bar */}
       <div className="bg-[#020617] py-6 px-6 border-t border-white/10 text-xs text-slate-400">

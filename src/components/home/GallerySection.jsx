@@ -33,11 +33,11 @@ export default function GallerySection() {
 
   return (
     <section className="py-24 bg-[#0F172A] text-white relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-        
+      <div className="max-w-full mx-auto px-26 lg:px-28 relative z-10">
+
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4 mb-12">
-          <motion.div 
+          <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
@@ -48,7 +48,7 @@ export default function GallerySection() {
             </span>
           </motion.div>
 
-          <motion.h2 
+          <motion.h2
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
@@ -58,7 +58,7 @@ export default function GallerySection() {
             Campus & Welfare <span className="text-gradient-gold">Gallery</span>
           </motion.h2>
 
-          <motion.p 
+          <motion.p
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
@@ -75,11 +75,10 @@ export default function GallerySection() {
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-5 py-2.5 rounded-full text-xs md:text-sm font-heading font-bold transition-all duration-300 ${
-                selectedCategory === cat
-                  ? 'bg-[#F59E0B] text-[#0F172A] shadow-lg scale-105'
-                  : 'bg-white/10 text-slate-300 hover:bg-white/20 hover:text-white border border-white/10'
-              }`}
+              className={`px-5 py-2.5 rounded-full text-xs md:text-sm font-heading font-bold transition-all duration-300 ${selectedCategory === cat
+                ? 'bg-[#F59E0B] text-[#0F172A] shadow-lg scale-105'
+                : 'bg-white/10 text-slate-300 hover:bg-white/20 hover:text-white border border-white/10'
+                }`}
             >
               {cat}
             </button>
@@ -87,7 +86,7 @@ export default function GallerySection() {
         </div>
 
         {/* Pinterest-Style Masonry Grid */}
-        <motion.div 
+        <motion.div
           layout
           className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6"
         >

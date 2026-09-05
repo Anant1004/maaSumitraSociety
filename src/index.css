@@ -115,6 +115,10 @@
   -webkit-text-fill-color: transparent;
 }
 
+.bg-gradient-red {
+  background: linear-gradient(135deg, #0F172A 60%, #6666f9 40%);
+}
+
 /* Card Hover Reflection Effect */
 .card-apple-shine {
   position: relative;
