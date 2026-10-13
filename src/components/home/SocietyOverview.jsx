@@ -76,44 +76,48 @@ export default function SocietyOverview() {
           </div>
 
           {/* Full Narrative Paragraphs Grid */}
-          <div className="grid lg:grid-cols-1 gap-8 items-start">
+          <div className="grid lg:grid-cols-2 gap-8 items-stretch">
             
-            <div className="bg-white p-6 sm:p-8  space-y-4">
-              <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
-                <div className="p-3 bg-navy-900 text-gold-400 rounded-xl shadow">
-                  <Landmark size={22} />
+            <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/90 shadow-lg hover:shadow-xl transition-all space-y-4 flex flex-col justify-between">
+              <div className="space-y-4">
+                <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
+                  <div className="p-3 bg-navy-900 text-gold-400 rounded-xl shadow-md border border-navy-800">
+                    <Landmark size={22} />
+                  </div>
+                  <div>
+                    <h3 className="font-serif font-bold text-lg text-navy-950">About the Society & Legacy</h3>
+                    <p className="text-xs text-gold-600 font-semibold uppercase tracking-wider">15+ Years of Dedicated Service</p>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="font-serif font-bold text-lg text-navy-950">About the Society & Legacy</h3>
-                  <p className="text-xs text-gold-600 font-semibold uppercase tracking-wider">15+ Years of Dedicated Service</p>
-                </div>
+                
+                <p className="text-slate-700 text-sm leading-relaxed">
+                  {introduction?.paragraphs[0]}
+                </p>
+                <p className="text-slate-700 text-sm leading-relaxed">
+                  {introduction?.paragraphs[1]}
+                </p>
               </div>
-              
-              <p className="text-slate-700 text-sm leading-relaxed">
-                {introduction?.paragraphs[0]}
-              </p>
-              <p className="text-slate-700 text-sm leading-relaxed">
-                {introduction?.paragraphs[1]}
-              </p>
             </div>
 
-            <div className="bg-white p-6 sm:p-8 space-y-4">
-              <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
-                <div className="p-3 bg-gold-500 text-navy-950 rounded-xl shadow">
-                  <HeartPulse size={22} />
+            <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/90 shadow-lg hover:shadow-xl transition-all space-y-4 flex flex-col justify-between">
+              <div className="space-y-4">
+                <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
+                  <div className="p-3 bg-gold-500 text-navy-950 rounded-xl shadow-md">
+                    <HeartPulse size={22} />
+                  </div>
+                  <div>
+                    <h3 className="font-serif font-bold text-lg text-navy-950">Healthcare & Social Welfare</h3>
+                    <p className="text-xs text-gold-600 font-semibold uppercase tracking-wider">Holistic Community Care</p>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="font-serif font-bold text-lg text-navy-950">Healthcare & Social Welfare</h3>
-                  <p className="text-xs text-gold-600 font-semibold uppercase tracking-wider">Holistic Community Care</p>
-                </div>
-              </div>
 
-              <p className="text-slate-700 text-sm leading-relaxed">
-                {introduction?.paragraphs[2]}
-              </p>
-              <p className="text-slate-700 text-sm leading-relaxed">
-                {introduction?.paragraphs[3]}
-              </p>
+                <p className="text-slate-700 text-sm leading-relaxed">
+                  {introduction?.paragraphs[2]}
+                </p>
+                <p className="text-slate-700 text-sm leading-relaxed">
+                  {introduction?.paragraphs[3]}
+                </p>
+              </div>
             </div>
 
           </div>

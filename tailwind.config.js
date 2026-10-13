@@ -7,6 +7,32 @@ export default {
   theme: {
     extend: {
       colors: {
+        navy: {
+          50: '#F0F4F8',
+          100: '#D9E2EC',
+          200: '#BCCCDC',
+          300: '#9FB3C8',
+          400: '#627D98',
+          500: '#334E68',
+          600: '#243B53',
+          700: '#134074',
+          800: '#0B2545',
+          900: '#07162C',
+          950: '#030D1A',
+        },
+        gold: {
+          50: '#FFFDF0',
+          100: '#FEF9C3',
+          200: '#FEF08A',
+          300: '#FDE047',
+          400: '#FBBF24',
+          500: '#F59E0B',
+          600: '#D97706',
+          700: '#B45309',
+          800: '#92400E',
+          900: '#78350F',
+          950: '#451A03',
+        },
         primary: {
           DEFAULT: '#0F172A',
           50: '#F8FAFC',
@@ -37,6 +63,8 @@ export default {
       },
       fontFamily: {
         sans: ['"Inter"', 'sans-serif'],
+        serif: ['"Merriweather"', 'Georgia', 'serif'],
+        display: ['"Cinzel"', 'Georgia', 'serif'],
         heading: ['"Poppins"', 'sans-serif'],
         poppins: ['"Poppins"', 'sans-serif'],
       },
@@ -51,6 +79,8 @@ export default {
         'glass-hover': '0 20px 40px 0 rgba(15, 23, 42, 0.12)',
         'glow-accent': '0 0 25px rgba(245, 158, 11, 0.4)',
         'glow-secondary': '0 0 25px rgba(30, 64, 175, 0.35)',
+        'gold-glow': '0 0 25px rgba(245, 158, 11, 0.4)',
+        'navy-glow': '0 10px 30px -10px rgba(11, 37, 69, 0.3)',
         'soft-lg': '0 10px 30px -5px rgba(15, 23, 42, 0.06)',
       },
       animation: {

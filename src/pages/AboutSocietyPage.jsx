@@ -8,7 +8,7 @@ import SocietyOverview from '../components/home/SocietyOverview';
 import { societyData } from '../data/societyData';
 
 export default function AboutSocietyPage() {
-  const { visionAndMissionDetails, upcomingEducationalProjects, upcomingSocialProjects } = societyData;
+  const { visionAndMissionDetails, upcomingEducationalProjects, upcomingSocialProjects, governingBody } = societyData;
 
   return (
     <div className="space-y-0 bg-slate-50">
@@ -65,7 +65,7 @@ export default function AboutSocietyPage() {
               <div className="space-y-5">
                 <div className="relative h-52 rounded-2xl overflow-hidden shadow-md">
                   <img 
-                    src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80" 
+                    src="https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?auto=format&fit=crop&w=800&q=80" 
                     alt="Chhotanagpur Inter College" 
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
                   />
@@ -225,6 +225,69 @@ export default function AboutSocietyPage() {
               </div>
             </div>
 
+          </div>
+
+        </div>
+      </section>
+
+
+      {/* --- GOVERNING BODY / संस्था की कार्यकारिणी समिति --- */}
+      <section id="governing-body" className="py-20 bg-slate-50 border-t border-slate-200 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          
+          <div className="text-center max-w-3xl mx-auto space-y-3">
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gold-500/15 text-navy-950 text-xs font-bold uppercase tracking-wider border border-gold-500/30">
+              <ShieldCheck size={14} className="text-gold-600" /> Executive Leadership & Trustees
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-extrabold text-navy-950 tracking-tight">
+              Governing Body Committee
+            </h2>
+            <p className="text-gold-600 font-serif font-bold text-lg sm:text-xl">
+              संस्था की कार्यकारिणी समिति
+            </p>
+            <div className="w-24 h-1.5 bg-gradient-to-r from-gold-400 via-amber-500 to-navy-800 mx-auto rounded-full" />
+            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Guided by dedicated educationists, social reformers, and visionary trustees committed to transparent institutional governance, community upliftment, and sustainable social service.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8 items-stretch">
+            {governingBody?.map((member, idx) => (
+              <div 
+                key={idx}
+                className="bg-white rounded-3xl p-8 border border-slate-200/90 shadow-xl hover:shadow-2xl hover:border-gold-500/40 transition-all flex flex-col justify-between group"
+              >
+                <div className="space-y-5">
+                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-navy-950 to-navy-900 text-gold-400 flex items-center justify-center shadow-lg border border-gold-500/30 group-hover:scale-105 transition-transform">
+                    <Users size={28} />
+                  </div>
+                  <div className="space-y-1">
+                    <span className="text-[11px] font-extrabold text-gold-600 uppercase tracking-wider block">
+                      {member.designation}
+                    </span>
+                    <h3 className="font-serif font-bold text-2xl text-navy-950">
+                      {member.name}
+                    </h3>
+                    <p className="text-sm font-serif font-semibold text-slate-600">
+                      {member.nameHindi}
+                    </p>
+                  </div>
+                  <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed">
+                    <span className="font-bold text-navy-950 block mb-1">Key Responsibility:</span>
+                    {member.role}
+                  </div>
+                </div>
+                <div className="pt-6 border-t border-slate-100 mt-6">
+                  <Link 
+                    to="/leadership-messages"
+                    className="text-xs font-bold text-navy-950 hover:text-gold-600 flex items-center justify-between group-hover:translate-x-0.5 transition-transform"
+                  >
+                    <span>Read Leadership Vision</span>
+                    <ChevronRight size={16} className="text-gold-500" />
+                  </Link>
+                </div>
+              </div>
+            ))}
           </div>
 
         </div>
