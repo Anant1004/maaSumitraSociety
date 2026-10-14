@@ -83,7 +83,7 @@ export default function Hero({ onOpenApplyModal, onScrollToSection }) {
     <section id="hero" className="relative bg-navy-950 text-white overflow-hidden">
 
       {/* Background Images & Content Slider */}
-      <div className="relative w-full min-h-[580px] py-12 lg:py-16 flex flex-col justify-center">
+      <div className="relative w-full min-h-[580px] py-8 lg:py-10 flex flex-col justify-center">
 
         {/* Background Image Carousel */}
         {slides.map((slide, index) => (
