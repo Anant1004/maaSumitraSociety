@@ -1,6 +1,38 @@
 @import "tailwindcss";
 @config "../tailwind.config.js";
 
+@theme {
+  --color-navy-50: #f0f4f8;
+  --color-navy-100: #d9e2ec;
+  --color-navy-200: #bcccdc;
+  --color-navy-300: #9fb3c8;
+  --color-navy-400: #627d98;
+  --color-navy-500: #334e68;
+  --color-navy-600: #243b53;
+  --color-navy-700: #134074;
+  --color-navy-800: #0b2545;
+  --color-navy-900: #07162c;
+  --color-navy-950: #030d1a;
+
+  --color-gold-50: #fffdf0;
+  --color-gold-100: #fef9c3;
+  --color-gold-200: #fef08a;
+  --color-gold-300: #fde047;
+  --color-gold-400: #fbbf24;
+  --color-gold-500: #f59e0b;
+  --color-gold-600: #d97706;
+  --color-gold-700: #b45309;
+  --color-gold-800: #92400e;
+  --color-gold-900: #78350f;
+  --color-gold-950: #451a03;
+
+  --font-serif: "Merriweather", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-display: "Cinzel", Georgia, serif;
+
+  --shadow-gold-glow: 0 0 25px rgba(245, 158, 11, 0.4);
+  --shadow-navy-glow: 0 10px 30px -10px rgba(11, 37, 69, 0.3);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
