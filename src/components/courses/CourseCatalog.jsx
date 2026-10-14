@@ -1,27 +1,14 @@
 import React, { useState } from 'react';
 import { 
-  BookOpen, Clock, Users, Award, CheckCircle2, Search, 
+  BookOpen, Clock, Users, Award, CheckCircle2, 
   ChevronRight, X, GraduationCap, ArrowUpRight, DollarSign, Info
 } from 'lucide-react';
 import { collegeData } from '../../data/collegeData';
 
 export default function CourseCatalog({ onOpenApplyModal }) {
-  const [selectedCategory, setSelectedCategory] = useState('All');
-  const [selectedStream, setSelectedStream] = useState('All');
-  const [searchQuery, setSearchQuery] = useState('');
   const [selectedCourseModal, setSelectedCourseModal] = useState(null);
 
-  const categories = ['All', 'Undergraduate', 'Postgraduate', 'Professional'];
-  const streams = ['All', 'Arts', 'Science', 'Commerce', 'Education'];
-
-  const filteredCourses = collegeData.courses.filter(course => {
-    const matchesCategory = selectedCategory === 'All' || course.level === selectedCategory;
-    const matchesStream = selectedStream === 'All' || course.stream === selectedStream;
-    const matchesSearch = course.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
-                          course.subjects.some(s => s.toLowerCase().includes(searchQuery.toLowerCase())) ||
-                          course.code.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCategory && matchesStream && matchesSearch;
-  });
+  const courses = collegeData.courses;
 
   return (
     <section id="courses" className="py-20 bg-slate-100 relative">
@@ -30,10 +17,10 @@ export default function CourseCatalog({ onOpenApplyModal }) {
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-navy-800 text-gold-400 text-xs font-bold uppercase tracking-wider">
-            <BookOpen size={14} /> Academic Excellence & Curriculum
+            <BookOpen size={14} /> Academic Excellence &amp; Curriculum
           </div>
           <h2 className="text-3xl sm:text-4xl font-serif font-bold text-navy-900 tracking-tight">
-            Academic Programs & Degree Courses
+            Academic Programs &amp; Degree Courses
           </h2>
           <div className="w-20 h-1 bg-gradient-to-r from-gold-400 to-navy-700 mx-auto rounded-full" />
           <p className="text-slate-600 text-sm sm:text-base">
@@ -41,63 +28,9 @@ export default function CourseCatalog({ onOpenApplyModal }) {
           </p>
         </div>
 
-        {/* Filter Controls */}
-        <div className="bg-white p-6 rounded-2xl shadow-md border border-slate-200 space-y-4">
-          
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            
-            {/* Level Tabs */}
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-bold text-slate-500 uppercase mr-2 hidden sm:inline">Level:</span>
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${selectedCategory === cat ? 'bg-navy-800 text-gold-400 shadow' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
-
-            {/* Search Input */}
-            <div className="relative w-full md:w-72">
-              <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-              <input
-                type="text"
-                placeholder="Search by subject, title or code..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-navy-700"
-              />
-              {searchQuery && (
-                <button onClick={() => setSearchQuery('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
-                  <X size={14} />
-                </button>
-              )}
-            </div>
-
-          </div>
-
-          {/* Stream Filter Pills */}
-          <div className="flex items-center gap-2 pt-2 border-t border-slate-100 overflow-x-auto pb-1">
-            <span className="text-xs font-bold text-slate-500 uppercase shrink-0">Stream:</span>
-            {streams.map((str) => (
-              <button
-                key={str}
-                onClick={() => setSelectedStream(str)}
-                className={`px-3 py-1 rounded-lg text-xs font-medium shrink-0 transition-all ${selectedStream === str ? 'bg-gold-500 text-navy-950 font-bold' : 'text-slate-600 hover:bg-slate-100'}`}
-              >
-                {str}
-              </button>
-            ))}
-          </div>
-
-        </div>
-
         {/* Courses Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredCourses.map((course) => (
+          {courses.map((course) => (
             <div 
               key={course.id}
               className="bg-white rounded-2xl border border-slate-200/90 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden group hover:-translate-y-1"
@@ -174,20 +107,6 @@ export default function CourseCatalog({ onOpenApplyModal }) {
             </div>
           ))}
         </div>
-
-        {filteredCourses.length === 0 && (
-          <div className="bg-white p-12 text-center rounded-2xl border border-slate-200 space-y-3">
-            <BookOpen size={36} className="text-slate-400 mx-auto" />
-            <h3 className="text-lg font-bold text-navy-900">No courses match your filter</h3>
-            <p className="text-xs text-slate-500">Try adjusting your category selection or search query.</p>
-            <button 
-              onClick={() => { setSelectedCategory('All'); setSelectedStream('All'); setSearchQuery(''); }}
-              className="bg-navy-800 text-gold-400 text-xs font-bold px-4 py-2 rounded-lg"
-            >
-              Reset Filters
-            </button>
-          </div>
-        )}
 
       </div>
 

@@ -6,6 +6,13 @@ export const collegeData = {
   naacGrade: "Accredited Grade 'A' Institution",
   collegeCode: "MSDC-104",
 
+  contact: {
+    phone: "+91 94311 25482",
+    altPhone: "+91 94313 72005",
+    email: "mstdc.bokaro@gmail.com",
+    address: "Dugda, Bokaro, Jharkhand - 828404"
+  },
+
   principal: {
     name: "Prof. (Dr.) Harish Chandra Tripathi",
     designation: "Principal, Maa Sumitra Degree College",

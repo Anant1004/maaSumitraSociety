@@ -5,11 +5,14 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import ScrollToTop from './components/common/ScrollToTop';
+import FloatingActions from './components/common/FloatingActions';
 
 // Multi-page Views
 import HomePage from './pages/HomePage';
 import AboutSocietyPage from './pages/AboutSocietyPage';
 import DegreeCollegePage from './pages/DegreeCollegePage';
+import InterCollegePage from './pages/InterCollegePage';
+import PathshalaPage from './pages/PathshalaPage';
 import CoursesPage from './pages/CoursesPage';
 import AdmissionsPage from './pages/AdmissionsPage';
 import FacilitiesPage from './pages/FacilitiesPage';
@@ -74,6 +77,14 @@ export default function App() {
               element={<DegreeCollegePage onOpenApplyModal={(c) => handleOpenApplyModal(c)} />} 
             />
             <Route 
+              path="/inter-college" 
+              element={<InterCollegePage onOpenApplyModal={(c) => handleOpenApplyModal(c)} />} 
+            />
+            <Route 
+              path="/pathshala" 
+              element={<PathshalaPage onOpenApplyModal={(c) => handleOpenApplyModal(c)} />} 
+            />
+            <Route 
               path="/courses" 
               element={<CoursesPage onOpenApplyModal={(c) => handleOpenApplyModal(c)} />} 
             />
@@ -128,6 +139,9 @@ export default function App() {
           onScrollToSection={() => {}}
           onOpenApplyModal={(course) => handleOpenApplyModal(course)}
         />
+
+        {/* Global Floating Action Bar */}
+        <FloatingActions />
 
       </div>
     </Router>

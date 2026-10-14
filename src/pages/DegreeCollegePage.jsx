@@ -1,112 +1,153 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { 
   GraduationCap, Award, ShieldCheck, BookOpen, 
-  Sparkles, FileText
+  Sparkles, FileText, Phone, Mail, MapPin, ExternalLink,
+  Users, CheckCircle
 } from 'lucide-react';
-import DegreeCollegeSpotlight from '../components/home/DegreeCollegeSpotlight';
+import DegreeHero from '../components/degree-college/DegreeHero';
+import DegreeAbout from '../components/degree-college/DegreeAbout';
+import DegreePrograms from '../components/degree-college/DegreePrograms';
+import DegreeFacilities from '../components/degree-college/DegreeFacilities';
+import DegreeAdmissionsSection from '../components/degree-college/DegreeAdmissionsSection';
+import DegreeGallery from '../components/degree-college/DegreeGallery';
+import DegreeContact from '../components/degree-college/DegreeContact';
 import { collegeData } from '../data/collegeData';
 
 export default function DegreeCollegePage({ onOpenApplyModal }) {
   return (
-    <div className="space-y-0">
-      {/* Page Header Banner */}
-      <div className="bg-navy-950 text-white py-16 px-4 border-b border-navy-800 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="max-w-7xl mx-auto space-y-4 text-center relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold-500/20 text-gold-400 text-xs font-bold uppercase tracking-widest border border-gold-500/30">
-            <Sparkles size={14} /> Flagship College • Code: {collegeData.collegeCode}
-          </div>
-          <h1 className="text-3xl sm:text-5xl font-serif font-extrabold text-white tracking-tight">
-            {collegeData.name}
-          </h1>
-          <p className="text-slate-300 text-sm sm:text-base max-w-3xl mx-auto">
-            {collegeData.naacGrade} • {collegeData.ugcStatus} • {collegeData.affiliation}
-          </p>
-          <div className="flex items-center justify-center gap-2 text-xs text-slate-400 pt-2">
-            <Link to="/" className="hover:text-gold-400">Home</Link>
-            <span>/</span>
-            <span className="text-gold-400 font-semibold">Maa Sumitra Degree College</span>
-          </div>
-        </div>
-      </div>
+    <div className="space-y-0 bg-white">
+      {/* 1. Dedicated Degree College Hero Banner with Slider & Affiliation Badges */}
+      <DegreeHero onOpenApplyModal={onOpenApplyModal} />
 
-      {/* Main Spotlight Component */}
-      <DegreeCollegeSpotlight 
-        onOpenApplyModal={onOpenApplyModal}
-        onScrollToSection={() => {}}
-      />
+      {/* 2. College About, Principal's Message & Leadership */}
+      <DegreeAbout />
 
-      {/* Detailed Campus Academic Ecosystem & Governance */}
-      <section className="py-20 bg-slate-50 relative">
+      {/* 3. Comprehensive Undergraduate & Professional Degree Programs */}
+      <DegreePrograms onOpenApplyModal={onOpenApplyModal} />
+
+      {/* 4. Campus Infrastructure & Facilities */}
+      <DegreeFacilities />
+
+      {/* 5. Academic Governance & Student Support Cells */}
+      <section id="governance" className="py-16 sm:py-20 bg-slate-50 border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           
           <div className="text-center max-w-3xl mx-auto space-y-3">
-            <h2 className="text-3xl sm:text-4xl font-serif font-bold text-navy-900 tracking-tight">
-              Academic Governance & Student Support
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-[#161F4C] border border-blue-200 text-xs font-bold uppercase tracking-wider">
+              <ShieldCheck size={14} className="text-[#161F4C]" />
+              <span>Campus Governance &amp; Welfare (प्रशासन एवं प्रकोष्ठ)</span>
+            </div>
+            <h2 className="text-2xl sm:text-4xl font-serif font-extrabold text-slate-900 tracking-tight">
+              Academic Cells &amp; Student Welfare Units
             </h2>
-            <div className="w-20 h-1 bg-gradient-to-r from-gold-400 to-navy-700 mx-auto rounded-full" />
-            <p className="text-slate-600 text-sm">
-              Comprehensive academic cells ensuring rigorous evaluation, student welfare, and career mentoring.
+            <div className="w-20 h-1 bg-gradient-to-r from-amber-400 to-[#161F4C] mx-auto rounded-full" />
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Empowering students through structured mentoring, grievance redressal, competitive examination coaching, and seamless university evaluation.
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
             
-            <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-md space-y-3">
-              <div className="w-12 h-12 rounded-xl bg-navy-800 text-gold-400 flex items-center justify-center font-bold">
-                <FileText size={24} />
+            {/* Examination Cell */}
+            <div className="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg transition-all space-y-3 group">
+              <div className="w-12 h-12 rounded-xl bg-[#161F4C] text-amber-400 flex items-center justify-center font-bold group-hover:scale-105 transition-transform">
+                <FileText size={22} />
               </div>
-              <h3 className="font-serif font-bold text-lg text-navy-900">Examination & Evaluation Cell</h3>
+              <h3 className="font-serif font-bold text-lg text-slate-900">
+                Examination &amp; University Evaluation Cell
+              </h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Conducts mid-term sessional exams, internal practical tests, and manages semester university exam form submissions seamlessly via student portal.
+                Manages continuous internal assessments, mid-semester exams, university admit cards, BBMKU semester results, and degree provisional verification.
               </p>
+              <ul className="text-xs text-slate-500 space-y-1 pt-1">
+                <li className="flex items-center gap-1.5"><CheckCircle size={13} className="text-emerald-500" /> BBMKU Exam Centre coordination</li>
+                <li className="flex items-center gap-1.5"><CheckCircle size={13} className="text-emerald-500" /> Transparent marks moderation</li>
+              </ul>
             </div>
 
-            <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-md space-y-3">
-              <div className="w-12 h-12 rounded-xl bg-gold-500 text-navy-950 flex items-center justify-center font-bold">
-                <Award size={24} />
+            {/* Career Placement Cell */}
+            <div className="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg transition-all space-y-3 group">
+              <div className="w-12 h-12 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center font-bold group-hover:scale-105 transition-transform">
+                <Award size={22} />
               </div>
-              <h3 className="font-serif font-bold text-lg text-navy-900">Career Placement & Guidance Cell</h3>
+              <h3 className="font-serif font-bold text-lg text-slate-900">
+                Career Guidance &amp; Placement Cell
+              </h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Organizes resume workshops, campus interview drives, computer tally certifications, and competitive exam coaching for civil & teaching services.
+                Conducts pre-placement soft skills workshops, resume vetting, corporate internships, banking &amp; SSC competitive test mock series, and teacher recruitment drives.
               </p>
+              <ul className="text-xs text-slate-500 space-y-1 pt-1">
+                <li className="flex items-center gap-1.5"><CheckCircle size={13} className="text-emerald-500" /> 85%+ Placement support rate</li>
+                <li className="flex items-center gap-1.5"><CheckCircle size={13} className="text-emerald-500" /> Industry expert guest lectures</li>
+              </ul>
             </div>
 
-            <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-md space-y-3">
-              <div className="w-12 h-12 rounded-xl bg-navy-800 text-emerald-400 flex items-center justify-center font-bold">
-                <ShieldCheck size={24} />
+            {/* Anti-Ragging & Women Cell */}
+            <div className="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg transition-all space-y-3 group">
+              <div className="w-12 h-12 rounded-xl bg-[#161F4C] text-emerald-400 flex items-center justify-center font-bold group-hover:scale-105 transition-transform">
+                <ShieldCheck size={22} />
               </div>
-              <h3 className="font-serif font-bold text-lg text-navy-900">Anti-Ragging & Women Grievance Cell</h3>
+              <h3 className="font-serif font-bold text-lg text-slate-900">
+                Anti-Ragging &amp; Internal Grievance Cell
+              </h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Strict zero-tolerance anti-ragging policy with 24/7 security supervision, CCTV monitoring, and dedicated female counselor staff.
+                Ensures zero-tolerance towards ragging and harassment with dedicated female faculty proctors, anonymous suggestion boxes, and round-the-clock security monitoring.
               </p>
+              <ul className="text-xs text-slate-500 space-y-1 pt-1">
+                <li className="flex items-center gap-1.5"><CheckCircle size={13} className="text-emerald-500" /> 100% Ragging-Free Campus</li>
+                <li className="flex items-center gap-1.5"><CheckCircle size={13} className="text-emerald-500" /> Active Women Empowerment Cell</li>
+              </ul>
             </div>
 
           </div>
+        </div>
+      </section>
 
-          {/* Action Banner */}
-          <div className="bg-navy-900 text-white rounded-3xl p-8 text-center space-y-4 border border-gold-500/30 shadow-2xl">
-            <h3 className="font-serif font-bold text-2xl text-white">Enroll at Maa Sumitra Degree College</h3>
-            <p className="text-xs text-slate-300 max-w-xl mx-auto">
-              Admissions open for B.A., B.Sc., B.Com., B.Ed., M.A., M.Sc., M.Com. for the session 2026-27.
-            </p>
-            <div className="flex flex-wrap justify-center gap-3 pt-2">
-              <button 
+      {/* 6. Step-by-Step Admission Procedure */}
+      <DegreeAdmissionsSection onOpenApplyModal={onOpenApplyModal} />
+
+      {/* 7. Dedicated Degree College Gallery Section */}
+      <DegreeGallery />
+
+      {/* 8. Dedicated Degree College Contact & Desk Directory */}
+      <DegreeContact onOpenApplyModal={onOpenApplyModal} />
+
+      {/* 9. Quick College Contact & Inquiry Banner */}
+      <section className="bg-[#071126] text-white py-12 border-t border-slate-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-gradient-to-r from-[#0C1A38] to-[#12244E] rounded-3xl p-8 sm:p-10 border border-amber-500/30 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-2xl">
+            <div className="space-y-2 text-center lg:text-left">
+              <span className="text-amber-400 text-xs font-bold uppercase tracking-widest flex items-center gap-1.5 justify-center lg:justify-start">
+                <Sparkles size={14} /> Direct College Admission Helpdesk
+              </span>
+              <h3 className="text-2xl sm:text-3xl font-serif font-extrabold text-white">
+                Have questions about {collegeData.shortName} admissions?
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
+                Get in touch with our counselors for guidance on courses, subject combinations, scholarship eligibility, and fee concessions.
+              </p>
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2 text-xs text-slate-300">
+                <span className="flex items-center gap-1"><Phone size={13} className="text-amber-400" /> {collegeData?.contact?.phone || '+91 94311 25482'}</span>
+                <span className="flex items-center gap-1"><Mail size={13} className="text-amber-400" /> {collegeData?.contact?.email || 'mstdc.bokaro@gmail.com'}</span>
+                <span className="flex items-center gap-1"><MapPin size={13} className="text-amber-400" /> Dugda, Bokaro, Jharkhand</span>
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+              <button
                 onClick={onOpenApplyModal}
-                className="bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold px-6 py-3 rounded-xl text-xs shadow-gold-glow flex items-center gap-2"
+                className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-6 py-3.5 rounded-xl text-xs uppercase tracking-wider shadow-lg flex items-center justify-center gap-2 cursor-pointer transition-transform hover:scale-105"
               >
-                <GraduationCap size={16} /> Fill Online Admission Form
+                <GraduationCap size={16} /> Apply Online 2026-27
               </button>
-              <Link 
-                to="/courses"
-                className="bg-navy-800 hover:bg-navy-700 text-white font-semibold px-6 py-3 rounded-xl text-xs border border-navy-700 flex items-center gap-2"
+              <a
+                href={`tel:${(collegeData?.contact?.phone || '+919431125482').replace(/[^0-9+]/g, '')}`}
+                className="bg-white/10 hover:bg-white/20 text-white font-bold px-5 py-3.5 rounded-xl text-xs flex items-center justify-center gap-2 border border-white/20 transition-colors"
               >
-                <BookOpen size={16} className="text-gold-400" /> View All Courses & Fees
-              </Link>
+                <Phone size={15} /> Call Admission Cell
+              </a>
             </div>
           </div>
-
         </div>
       </section>
     </div>

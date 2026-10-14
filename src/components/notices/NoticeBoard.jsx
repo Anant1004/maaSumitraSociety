@@ -22,19 +22,7 @@ export default function NoticeBoard() {
     <section id="notices" className="py-20 bg-slate-50 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
 
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-navy-800 text-gold-400 text-xs font-bold uppercase tracking-wider">
-            <Bell size={14} /> Official Bulletins
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-navy-900 tracking-tight">
-            Notices, Circulars & Announcements
-          </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-gold-400 to-navy-700 mx-auto rounded-full" />
-          <p className="text-slate-600 text-sm sm:text-base">
-            Stay updated with official academic schedules, university examination forms, event circulars, and admission notifications.
-          </p>
-        </div>
+      
 
         {/* Filter Bar & Search */}
         <div className="bg-white p-5 rounded-2xl shadow-md border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">

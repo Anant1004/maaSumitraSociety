@@ -104,10 +104,10 @@ export default function AboutSocietyPage() {
 
               <div>
                 <Link 
-                  to="/courses"
+                  to="/inter-college"
                   className="w-full bg-navy-900 hover:bg-navy-800 text-white font-bold py-3.5 rounded-xl text-xs flex items-center justify-center gap-2 shadow-md transition-all"
                 >
-                  <span>Explore Intermediate Programs</span>
+                  <span>Explore Chhotanagpur Inter College</span>
                   <ChevronRight size={16} />
                 </Link>
               </div>
@@ -216,10 +216,10 @@ export default function AboutSocietyPage() {
 
               <div>
                 <Link 
-                  to="/courses"
-                  className="w-full bg-navy-900 hover:bg-navy-800 text-white font-bold py-3.5 rounded-xl text-xs flex items-center justify-center gap-2 shadow-md transition-all"
+                  to="/pathshala"
+                  className="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3.5 rounded-xl text-xs flex items-center justify-center gap-2 shadow-md transition-all"
                 >
-                  <span>Access Digital Learning Platform</span>
+                  <span>Explore Maa Sumitra Ki Pathshala</span>
                   <ChevronRight size={16} />
                 </Link>
               </div>

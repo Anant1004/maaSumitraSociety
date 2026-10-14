@@ -36,19 +36,7 @@ export default function FacilitiesShowcase() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-12">
         
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-navy-800 border border-gold-500/30 text-gold-400 text-xs font-bold uppercase tracking-wider">
-            <Building size={14} /> World-Class Infrastructure
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-white tracking-tight">
-            Campus Facilities & Resources
-          </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-gold-400 to-navy-600 mx-auto rounded-full" />
-          <p className="text-slate-300 text-sm sm:text-base">
-            Spread across 15 acres of lush green campus, Maa Sumitra Degree College provides cutting-edge laboratory, computing, sports, and residential facilities.
-          </p>
-        </div>
+      
 
         {/* Category Pills */}
         <div className="flex items-center justify-center flex-wrap gap-2">
