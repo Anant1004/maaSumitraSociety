@@ -34,27 +34,6 @@ export default function HomePage({ onOpenApplyModal }) {
       {/* 3. Vision & Mission */}
       <VisionMissionSection />
 
-      {/* 4. Our Institutions */}
-      {/* <OurInstitutionsSection onOpenApplyModal={onOpenApplyModal} /> */}
-
-      {/* 5. Leadership Messages */}
-      {/* <LeadershipMessagesSection /> */}
-
-      {/* 6. Programs Explorer */}
-      {/* <ProgramsSection onOpenApplyModal={onOpenApplyModal} /> */}
-
-      {/* 7. Educational Initiatives */}
-      {/* <EducationalInitiativesSection /> */}
-
-      {/* 8. Healthcare Initiatives */}
-      {/* <HealthcareSection /> */}
-
-      {/* 9. Women Empowerment */}
-      {/* <WomenEmpowermentSection /> */}
-
-      {/* 10. Future Projects */}
-      {/* <FutureProjectsSection /> */}
-
       {/* 11. Gallery with Pinterest Masonry & Lightbox */}
       <GallerySection />
 

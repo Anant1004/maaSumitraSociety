@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { 
   X, CheckCircle2, User, BookOpen, GraduationCap, Phone, 
   MapPin, FileText, Printer, ArrowRight, ArrowLeft, Award, Sparkles
@@ -30,6 +31,21 @@ export default function AdmissionWizard({ isOpen, onClose, initialCourse = '' })
 
   const [submittedRegNo, setSubmittedRegNo] = useState(null);
 
+  useEffect(() => {
+    if (isOpen) {
+      const originalOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      const handleKeyDown = (e) => {
+        if (e.key === 'Escape') onClose();
+      };
+      window.addEventListener('keydown', handleKeyDown);
+      return () => {
+        document.body.style.overflow = originalOverflow;
+        window.removeEventListener('keydown', handleKeyDown);
+      };
+    }
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const handleChange = (e) => {
@@ -56,11 +72,17 @@ export default function AdmissionWizard({ isOpen, onClose, initialCourse = '' })
     window.print();
   };
 
-  return (
-    <div className="fixed inset-0 z-50 bg-navy-950/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+  return createPortal(
+    <div 
+      className="fixed inset-0 z-[99999] bg-navy-950/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto"
+      onClick={onClose}
+    >
       
       {/* Modal Container */}
-      <div className="bg-white max-w-3xl w-full rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-6 relative animate-slide-up">
+      <div 
+        className="bg-white max-w-3xl w-full rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-6 relative animate-slide-up z-10"
+        onClick={(e) => e.stopPropagation()}
+      >
         
         {/* Close Button */}
         <button 
@@ -533,6 +555,7 @@ export default function AdmissionWizard({ isOpen, onClose, initialCourse = '' })
 
       </div>
 
-    </div>
+    </div>,
+    document.body
   );
 }

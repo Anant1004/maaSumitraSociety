@@ -97,7 +97,7 @@ export default function DegreeAdmissionsSection({ onOpenApplyModal }) {
             <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3">
               <button
                 onClick={() => onOpenApplyModal && onOpenApplyModal()}
-                className="w-full py-3.5 bg-[#FF4500] hover:bg-[#E03D00] text-white font-extrabold text-xs sm:text-sm rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 uppercase tracking-wider cursor-pointer"
+                className="w-full py-3.5 bg-[#B91C1C] hover:bg-[#991B1B] text-white font-extrabold text-xs sm:text-sm rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 uppercase tracking-wider cursor-pointer"
               >
                 <GraduationCap size={18} />
                 <span>Fill Online Admission Form</span>

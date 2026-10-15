@@ -59,14 +59,14 @@ export default function InterHero({ onOpenApplyModal }) {
         ))}
 
         {/* Content Container */}
-        <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 w-full">
-          <div className="max-w-3xl space-y-5">
+        <div className="relative z-20 max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 w-full">
+          <div className="max-w-5xl space-y-5">
             
             {/* Top Tag */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-bold uppercase tracking-widest backdrop-blur-sm animate-fadeIn">
+            {/* <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-bold uppercase tracking-widest backdrop-blur-sm animate-fadeIn">
               <Sparkles size={14} className="text-amber-400" />
               <span>{active.tag}</span>
-            </div>
+            </div> */}
 
             {/* Title */}
             <div className="space-y-2">

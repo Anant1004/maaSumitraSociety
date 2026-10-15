@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  GraduationCap, BookOpen, Award, CheckCircle, 
+import {
+  GraduationCap, BookOpen, Award, CheckCircle,
   ChevronRight, ChevronLeft, Sparkles, Download, PhoneCall
 } from 'lucide-react';
 import { collegeData } from '../../data/collegeData';
@@ -45,9 +45,8 @@ export default function DegreeHero({ onOpenApplyModal }) {
         {heroSlides.map((slide, idx) => (
           <div
             key={slide.id}
-            className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out ${
-              idx === currentSlide ? 'opacity-100 z-10' : 'opacity-0 z-0'
-            }`}
+            className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out ${idx === currentSlide ? 'opacity-100 z-10' : 'opacity-0 z-0'
+              }`}
           >
             <img
               src={slide.image}
@@ -60,17 +59,17 @@ export default function DegreeHero({ onOpenApplyModal }) {
         ))}
 
         {/* Content Container */}
-        <div className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-          <div className="max-w-3xl space-y-4 animate-fade-in text-left">
-            
+        <div className="relative z-20 w-full max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+          <div className="max-w-6xl space-y-4 animate-fade-in text-left">
+
             {/* Accreditation Badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 text-xs font-bold tracking-wider uppercase">
+            {/* <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 text-xs font-bold tracking-wider uppercase">
               <Sparkles size={14} className="text-amber-400" />
               <span>{active.tag}</span>
-            </div>
+            </div> */}
 
             {/* Main Title */}
-            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-extrabold text-white tracking-tight leading-tight drop-shadow-md break-words">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-6xl font-serif font-extrabold text-white tracking-tight leading-tight drop-shadow-md break-words">
               {active.title}
             </h1>
 
@@ -88,7 +87,7 @@ export default function DegreeHero({ onOpenApplyModal }) {
             <div className="flex flex-wrap items-center gap-3 pt-3">
               <button
                 onClick={() => onOpenApplyModal()}
-                className="px-6 py-3 bg-[#FF4500] hover:bg-[#E03D00] text-white font-extrabold text-xs sm:text-sm rounded shadow-lg hover:shadow-xl transition-all flex items-center gap-2 uppercase tracking-wider cursor-pointer"
+                className="px-6 py-3 bg-[#B91C1C] hover:bg-[#991B1B] text-white font-extrabold text-xs sm:text-sm rounded shadow-lg hover:shadow-xl transition-all flex items-center gap-2 uppercase tracking-wider cursor-pointer"
               >
                 <GraduationCap size={18} />
                 <span>Apply for Admission 2026-27</span>

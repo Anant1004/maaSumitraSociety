@@ -74,6 +74,10 @@ export default {
         '3xl': '24px',
         '4xl': '32px',
       },
+      maxWidth: {
+        '8xl': '90rem',
+        '9xl': '96rem',
+      },
       boxShadow: {
         'glass': '0 8px 32px 0 rgba(15, 23, 42, 0.08)',
         'glass-hover': '0 20px 40px 0 rgba(15, 23, 42, 0.12)',

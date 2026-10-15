@@ -124,7 +124,7 @@ export default function DegreePrograms({ onOpenApplyModal }) {
                 </span>
                 <button
                   onClick={() => onOpenApplyModal && onOpenApplyModal(course.title)}
-                  className="px-4 py-2 bg-[#FF4500] hover:bg-[#E03D00] text-white text-xs font-bold rounded-lg shadow transition-all flex items-center gap-1.5 cursor-pointer uppercase tracking-wider"
+                  className="px-4 py-2 bg-[#B91C1C] hover:bg-[#991B1B] text-white text-xs font-bold rounded-lg shadow transition-all flex items-center gap-1.5 cursor-pointer uppercase tracking-wider"
                 >
                   <span>Apply Now</span>
                   <ArrowRight size={14} />

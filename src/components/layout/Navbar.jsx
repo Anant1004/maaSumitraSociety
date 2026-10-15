@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
   Phone, Mail, Award, BookOpen, GraduationCap, Menu, X,
-  Search, UserCheck, ChevronDown, Bell, Landmark, Home, Image, User, Info, Target, ShieldCheck, HeartHandshake, Atom
+  Search, UserCheck, ChevronDown, Bell, Landmark, Home, Image, User, Info, Target, ShieldCheck, HeartHandshake, Atom, LogIn
 } from 'lucide-react';
 import { societyData } from '../../data/societyData';
 import { collegeData } from '../../data/collegeData';
@@ -110,7 +110,7 @@ export default function Navbar({
   }, []);
 
   const navLinkClass = ({ isActive }) =>
-    `px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1 whitespace-nowrap ${isActive
+    `px-4 xl:px-4.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1 whitespace-nowrap ${isActive
       ? 'bg-[#2B3A8C] text-white shadow-sm'
       : 'text-white/90 hover:text-white hover:bg-[#202B6D]'
     }`;
@@ -220,14 +220,14 @@ export default function Navbar({
 
       {/* 2. Main Institutional Branding Header (White Background) */}
       <div className="w-full bg-white relative z-30 border-b border-slate-100 shadow-sm">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 sm:py-2.5">
+        <div className="max-w-8xl mx-auto px-3 sm:px-6 lg:px-8 py-2 sm:py-2.5">
           <div className="flex items-center justify-between gap-2 sm:gap-4">
             
             {/* Dynamic Branding Header: Degree College vs Inter College vs Pathshala vs Society */}
             {isDegreeCollege ? (
               <Link to="/degree-college" className="flex items-center gap-2.5 sm:gap-4 min-w-0 flex-1 group">
                 <img
-                  src="/CN-logo.png"
+                  src="/degree-clg.png"
                   alt="Maa Sumitra Thakur Degree College"
                   className="w-11 h-11 sm:w-14 sm:h-14 lg:w-16 lg:h-16 shrink-0 object-contain transition-transform group-hover:scale-105"
                 />
@@ -259,7 +259,7 @@ export default function Navbar({
             ) : isPathshala ? (
               <Link to="/pathshala" className="flex items-center gap-2.5 sm:gap-4 min-w-0 flex-1 group">
                 <img
-                  src="/CN-logo.png"
+                  src="/paathshala.jpg"
                   alt="Maa Sumitra Ki Pathshala"
                   className="w-11 h-11 sm:w-14 sm:h-14 lg:w-16 lg:h-16 shrink-0 object-contain transition-transform group-hover:scale-105"
                 />
@@ -334,7 +334,7 @@ export default function Navbar({
             : 'max-h-0 -translate-y-full overflow-hidden pointer-events-none'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-8xl mx-auto px-3 sm:px-6 lg:px-8">
           <nav className="flex items-center justify-between text-xs xl:text-sm w-full">
             
             {/* A. Degree College Navigation */}
@@ -406,7 +406,7 @@ export default function Navbar({
 
                   <button
                     onClick={onOpenApplyModal}
-                    className="px-3.5 py-1.5 rounded bg-[#FF4500] hover:bg-[#E03D00] text-white font-extrabold text-xs uppercase tracking-wider transition-colors shadow-sm flex items-center gap-1 cursor-pointer"
+                    className="px-3.5 py-1.5 rounded bg-[#B91C1C] hover:bg-[#991B1B] text-white font-extrabold text-xs uppercase tracking-wider transition-colors shadow-sm flex items-center gap-1 cursor-pointer"
                   >
                     <GraduationCap size={14} />
                     <span>Apply Online</span>
@@ -418,6 +418,15 @@ export default function Navbar({
                     title="Search Portal"
                   >
                     <Search size={16} />
+                  </button>
+
+                  <button
+                    onClick={onOpenPortalModal}
+                    className="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition-all shadow-sm cursor-pointer whitespace-nowrap"
+                    title="Applicant & Student Login"
+                  >
+                    <LogIn size={14} />
+                    <span>Applicant Login</span>
                   </button>
                 </div>
               </>
@@ -483,7 +492,7 @@ export default function Navbar({
 
                   <button
                     onClick={onOpenApplyModal}
-                    className="px-3.5 py-1.5 rounded bg-[#FF4500] hover:bg-[#E03D00] text-white font-extrabold text-xs uppercase tracking-wider transition-colors shadow-sm flex items-center gap-1 cursor-pointer"
+                    className="px-3.5 py-1.5 rounded bg-[#B91C1C] hover:bg-[#991B1B] text-white font-extrabold text-xs uppercase tracking-wider transition-colors shadow-sm flex items-center gap-1 cursor-pointer"
                   >
                     <GraduationCap size={14} />
                     <span>Apply Class 11</span>
@@ -495,6 +504,15 @@ export default function Navbar({
                     title="Search Portal"
                   >
                     <Search size={16} />
+                  </button>
+
+                  <button
+                    onClick={onOpenPortalModal}
+                    className="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition-all shadow-sm cursor-pointer whitespace-nowrap"
+                    title="Applicant & Student Login"
+                  >
+                    <LogIn size={14} />
+                    <span>Applicant Login</span>
                   </button>
                 </div>
               </>
@@ -566,6 +584,15 @@ export default function Navbar({
                   >
                     <Search size={16} />
                   </button>
+
+                  <button
+                    onClick={onOpenPortalModal}
+                    className="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition-all shadow-sm cursor-pointer whitespace-nowrap"
+                    title="Applicant & Student Login"
+                  >
+                    <LogIn size={14} />
+                    <span>Applicant Login</span>
+                  </button>
                 </div>
               </>
             ) : (
@@ -588,7 +615,7 @@ export default function Navbar({
                   <div className="relative" ref={institutionsRef}>
                     <button
                       onClick={() => setInstitutionsOpen(!institutionsOpen)}
-                      className={`px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1 whitespace-nowrap cursor-pointer ${institutionsOpen || isInstitutionsActive
+                      className={`px-4 xl:px-4.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${institutionsOpen || isInstitutionsActive
                           ? 'bg-[#2B3A8C] text-white'
                           : 'text-white/90 hover:text-white hover:bg-[#202B6D]'
                         }`}
@@ -597,21 +624,24 @@ export default function Navbar({
                     </button>
 
                     {institutionsOpen && (
-                      <div className="absolute top-full left-0 w-72 bg-white rounded-xl shadow-2xl border border-slate-200 py-2 mt-0.5 z-50 text-slate-800 space-y-1">
-                        <div className="px-4 py-1 text-[11px] font-extrabold uppercase tracking-wider text-amber-600 bg-slate-50 border-b border-slate-100">
-                          Institutions (संस्थान)
+                      <div className="absolute top-full left-0 w-84 sm:w-96 bg-white rounded-xl shadow-2xl border border-slate-200 py-2.5 mt-0.5 z-50 text-slate-800 space-y-1">
+                        <div className="px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-amber-600 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
+                          <span>Institutions (संस्थान)</span>
+                          <span className="text-[10px] text-slate-500 font-normal">3 Campuses</span>
                         </div>
 
                         {/* 1. Degree College */}
                         <Link
                           to="/degree-college"
                           onClick={() => setInstitutionsOpen(false)}
-                          className="flex items-center gap-3 px-4 py-2 text-xs text-slate-800 hover:bg-slate-50 font-medium transition-colors border-b border-slate-100"
+                          className="flex items-center gap-3.5 px-4 py-2.5 text-xs text-slate-800 hover:bg-slate-50 font-medium transition-colors border-b border-slate-100 group"
                         >
-                          <Award size={16} className="text-[#F59E0B] shrink-0" />
+                          <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                            <Award size={18} className="text-[#F59E0B]" />
+                          </div>
                           <div>
-                            <div className="font-bold text-slate-900 text-xs">Degree College</div>
-                            <div className="text-[10px] text-slate-500">Maa Sumitra Thakur Degree College</div>
+                            <div className="font-bold text-slate-900 text-xs sm:text-[13px] group-hover:text-amber-600 transition-colors">Degree College</div>
+                            <div className="text-[11px] text-slate-500">Maa Sumitra Thakur Degree College • BBMKU</div>
                           </div>
                         </Link>
 
@@ -619,12 +649,14 @@ export default function Navbar({
                         <Link
                           to="/inter-college"
                           onClick={() => setInstitutionsOpen(false)}
-                          className="flex items-center gap-3 px-4 py-2 text-xs text-slate-800 hover:bg-slate-50 font-medium transition-colors border-b border-slate-100"
+                          className="flex items-center gap-3.5 px-4 py-2.5 text-xs text-slate-800 hover:bg-slate-50 font-medium transition-colors border-b border-slate-100 group"
                         >
-                          <GraduationCap size={16} className="text-[#161F4C] shrink-0" />
+                          <div className="w-8 h-8 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                            <GraduationCap size={18} className="text-[#161F4C]" />
+                          </div>
                           <div>
-                            <div className="font-bold text-slate-900 text-xs">Chhotanagpur Inter College</div>
-                            <div className="text-[10px] text-slate-500">JAC Code: CNIC-BK • Intermediate</div>
+                            <div className="font-bold text-slate-900 text-xs sm:text-[13px] group-hover:text-blue-600 transition-colors">Chhotanagpur Inter College</div>
+                            <div className="text-[11px] text-slate-500">JAC Code: CNIC-BK • Intermediate (+2)</div>
                           </div>
                         </Link>
 
@@ -632,12 +664,14 @@ export default function Navbar({
                         <Link
                           to="/pathshala"
                           onClick={() => setInstitutionsOpen(false)}
-                          className="flex items-center gap-3 px-4 py-2 text-xs text-slate-800 hover:bg-slate-50 font-medium transition-colors"
+                          className="flex items-center gap-3.5 px-4 py-2.5 text-xs text-slate-800 hover:bg-slate-50 font-medium transition-colors group"
                         >
-                          <BookOpen size={16} className="text-[#047857] shrink-0" />
+                          <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                            <BookOpen size={18} className="text-[#047857]" />
+                          </div>
                           <div>
-                            <div className="font-bold text-slate-900 text-xs">Maa Sumitra Ki Pathshala</div>
-                            <div className="text-[10px] text-slate-500">Code: MSKP • Primary School</div>
+                            <div className="font-bold text-slate-900 text-xs sm:text-[13px] group-hover:text-emerald-600 transition-colors">Maa Sumitra Ki Pathshala</div>
+                            <div className="text-[11px] text-slate-500">Code: MSKP-DIGI • Primary Smart School</div>
                           </div>
                         </Link>
                       </div>
@@ -676,6 +710,15 @@ export default function Navbar({
                     title="Search Portal"
                   >
                     <Search size={16} />
+                  </button>
+
+                  <button
+                    onClick={onOpenPortalModal}
+                    className="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition-all shadow-sm cursor-pointer whitespace-nowrap"
+                    title="Applicant & Student Login"
+                  >
+                    <LogIn size={14} />
+                    <span>Applicant Login</span>
                   </button>
                 </div>
               </>
@@ -1036,7 +1079,7 @@ export default function Navbar({
                 setMobileMenuOpen(false);
                 onOpenApplyModal();
               }}
-              className="w-full py-3 bg-[#FF4500] hover:bg-[#E03D00] text-white font-extrabold text-xs rounded-xl shadow flex items-center justify-center gap-2 cursor-pointer uppercase tracking-wider"
+              className="w-full py-3 bg-[#B91C1C] hover:bg-[#991B1B] text-white font-extrabold text-xs rounded-xl shadow flex items-center justify-center gap-2 cursor-pointer uppercase tracking-wider"
             >
               <GraduationCap size={16} /> Apply Online
             </button>
@@ -1047,7 +1090,7 @@ export default function Navbar({
               }}
               className="w-full py-2.5 bg-[#0A1128] text-slate-200 font-bold text-xs rounded-xl flex items-center justify-center gap-2 border border-slate-700 cursor-pointer"
             >
-              <UserCheck size={16} /> Student Portal Login
+              <UserCheck size={16} /> Applicant / Student Login
             </button>
           </div>
         </div>

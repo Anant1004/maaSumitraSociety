@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { Image, X, ZoomIn, Camera, Landmark, Award, GraduationCap, BookOpen, Layers } from 'lucide-react';
 import { collegeData } from '../../data/collegeData';
 import { interCollegeData } from '../../data/interCollegeData';
@@ -8,6 +9,21 @@ export default function PhotoGallery() {
   const [activeInstitution, setActiveInstitution] = useState('all');
   const [activeCategory, setActiveCategory] = useState('All');
   const [lightboxImage, setLightboxImage] = useState(null);
+
+  useEffect(() => {
+    if (lightboxImage) {
+      const originalOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      const handleKeyDown = (e) => {
+        if (e.key === 'Escape') setLightboxImage(null);
+      };
+      window.addEventListener('keydown', handleKeyDown);
+      return () => {
+        document.body.style.overflow = originalOverflow;
+        window.removeEventListener('keydown', handleKeyDown);
+      };
+    }
+  }, [lightboxImage]);
 
   // Combine gallery items from all 3 institutions with clear branding metadata
   const degreeItems = (collegeData.gallery || []).map(item => ({
@@ -177,18 +193,19 @@ export default function PhotoGallery() {
       </div>
 
       {/* Lightbox Modal */}
-      {lightboxImage && (
+      {lightboxImage && createPortal(
         <div 
-          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4"
+          className="fixed inset-0 z-[99999] bg-black/95 backdrop-blur-xl flex items-center justify-center p-3 sm:p-6"
           onClick={() => setLightboxImage(null)}
         >
           <div 
-            className="max-w-4xl w-full bg-slate-900 rounded-3xl overflow-hidden border border-slate-700 shadow-2xl relative"
+            className="max-w-4xl w-full bg-slate-900 rounded-3xl overflow-hidden border border-white/15 shadow-2xl relative z-10"
             onClick={(e) => e.stopPropagation()}
           >
             <button 
               onClick={() => setLightboxImage(null)}
               className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+              aria-label="Close dialog"
             >
               <X size={20} />
             </button>
@@ -196,10 +213,10 @@ export default function PhotoGallery() {
             <img 
               src={lightboxImage.image} 
               alt={lightboxImage.title} 
-              className="w-full max-h-[72vh] object-contain bg-black"
+              className="w-full max-h-[72vh] object-contain bg-black/60 select-none"
             />
 
-            <div className="p-6 bg-slate-900 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="p-5 sm:p-6 bg-slate-900 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-t border-white/10">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
                   <span className={`text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${lightboxImage.badgeColor}`}>
@@ -207,7 +224,7 @@ export default function PhotoGallery() {
                   </span>
                   <span className="text-xs text-amber-400 font-bold uppercase">{lightboxImage.category}</span>
                 </div>
-                <h3 className="font-serif font-bold text-lg text-white">{lightboxImage.title}</h3>
+                <h3 className="font-serif font-bold text-base sm:text-lg text-white">{lightboxImage.title}</h3>
               </div>
               <button 
                 onClick={() => setLightboxImage(null)}
@@ -217,7 +234,8 @@ export default function PhotoGallery() {
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </section>
   );

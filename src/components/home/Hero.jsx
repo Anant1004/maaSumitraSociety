@@ -63,11 +63,11 @@ export default function Hero({ onOpenApplyModal, onScrollToSection }) {
         ))}
 
         {/* Clean, Simple Hero Content matching reference image */}
-        <div className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-16 py-8 sm:py-10 lg:py-14">
-          <div key={activeSlide.id} className="max-w-3xl xl:max-w-4xl space-y-3 animate-fade-in text-left">
+        <div className="relative z-20 w-full max-w-8xl mx-auto px-4 sm:px-8 lg:px-16 py-8 sm:py-10 lg:py-14">
+          <div key={activeSlide.id} className="max-w-4xl xl:max-w-5xl space-y-3 animate-fade-in text-left">
 
             {/* Main Title - Clean responsive wrap */}
-            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-sans py-2 sm:py-3 font-extrabold text-white tracking-tight leading-tight drop-shadow-md break-words">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-6xl font-sans py-2 sm:py-3 font-extrabold text-white tracking-tight leading-tight drop-shadow-md break-words">
               {activeSlide.name}
             </h1>
 
@@ -83,7 +83,7 @@ export default function Hero({ onOpenApplyModal, onScrollToSection }) {
               {/* Primary Vibrant Orange-Red Button matching Chhotanagpur image */}
               <Link
                 to="/about-society"
-                className="px-6 py-2.5 bg-[#FF4500] hover:bg-[#E03D00] text-white font-extrabold text-xs sm:text-sm rounded shadow hover:shadow-lg transition-all flex items-center gap-1.5 cursor-pointer uppercase tracking-wider"
+                className="px-6 py-2.5 bg-[#B91C1C] hover:bg-[#991B1B] text-white font-extrabold text-xs sm:text-sm rounded shadow hover:shadow-lg transition-all flex items-center gap-1.5 cursor-pointer uppercase tracking-wider"
               >
                 About Us
               </Link>

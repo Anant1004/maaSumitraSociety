@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Sparkles, HeartHandshake, BookOpen, Monitor, 
+import {
+  Sparkles, HeartHandshake, BookOpen, Monitor,
   ChevronRight, ChevronLeft, PhoneCall, CheckCircle, Smile
 } from 'lucide-react';
 import { pathshalaData } from '../../data/pathshalaData';
@@ -44,9 +44,8 @@ export default function PathshalaHero({ onOpenApplyModal }) {
         {heroSlides.map((slide, idx) => (
           <div
             key={slide.id}
-            className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out ${
-              idx === currentSlide ? 'opacity-100 z-10' : 'opacity-0 z-0'
-            }`}
+            className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out ${idx === currentSlide ? 'opacity-100 z-10' : 'opacity-0 z-0'
+              }`}
           >
             <img
               src={slide.image}
@@ -58,13 +57,13 @@ export default function PathshalaHero({ onOpenApplyModal }) {
           </div>
         ))}
 
-        <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 w-full">
+        <div className="relative z-20 max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 w-full">
           <div className="max-w-3xl space-y-5">
-            
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold uppercase tracking-widest backdrop-blur-sm animate-fadeIn">
+
+            {/* <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold uppercase tracking-widest backdrop-blur-sm animate-fadeIn">
               <Sparkles size={14} className="text-emerald-400" />
               <span>{active.tag}</span>
-            </div>
+            </div> */}
 
             <div className="space-y-2">
               <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif font-extrabold text-white tracking-tight leading-tight drop-shadow-md break-words">

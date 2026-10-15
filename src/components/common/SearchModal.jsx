@@ -1,9 +1,25 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { Search, X, BookOpen, Bell, Building, ArrowRight } from 'lucide-react';
 import { collegeData } from '../../data/collegeData';
 
 export default function SearchModal({ isOpen, onClose, onScrollToSection, onOpenApplyModal }) {
   const [query, setQuery] = useState('');
+
+  useEffect(() => {
+    if (isOpen) {
+      const originalOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      const handleKeyDown = (e) => {
+        if (e.key === 'Escape') onClose();
+      };
+      window.addEventListener('keydown', handleKeyDown);
+      return () => {
+        document.body.style.overflow = originalOverflow;
+        window.removeEventListener('keydown', handleKeyDown);
+      };
+    }
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -22,9 +38,15 @@ export default function SearchModal({ isOpen, onClose, onScrollToSection, onOpen
     f.description.toLowerCase().includes(query.toLowerCase())
   );
 
-  return (
-    <div className="fixed inset-0 z-50 bg-navy-950/80 backdrop-blur-md flex items-start justify-center p-3 sm:p-4 pt-6 sm:pt-20">
-      <div className="bg-white max-w-2xl w-full rounded-3xl shadow-2xl border border-slate-200 overflow-hidden relative animate-slide-up">
+  return createPortal(
+    <div 
+      className="fixed inset-0 z-[99999] bg-navy-950/85 backdrop-blur-md flex items-start justify-center p-3 sm:p-4 pt-6 sm:pt-20"
+      onClick={onClose}
+    >
+      <div 
+        className="bg-white max-w-2xl w-full rounded-3xl shadow-2xl border border-slate-200 overflow-hidden relative animate-slide-up z-10"
+        onClick={(e) => e.stopPropagation()}
+      >
         
         {/* Search Header Input */}
         <div className="p-4 bg-navy-900 border-b border-navy-700 flex items-center gap-3">
@@ -143,6 +165,7 @@ export default function SearchModal({ isOpen, onClose, onScrollToSection, onOpen
         </div>
 
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

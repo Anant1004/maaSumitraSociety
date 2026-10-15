@@ -131,6 +131,7 @@ export default function App() {
         <StudentPortalModal 
           isOpen={isPortalModalOpen}
           onClose={() => setIsPortalModalOpen(false)}
+          onOpenApplyModal={(course) => handleOpenApplyModal(course)}
         />
 
         <SearchModal 
