@@ -186,13 +186,7 @@ export default function Navbar({
             <span>{currentPhone}</span>
           </a>
 
-          <a
-            href={`mailto:${currentEmail}`}
-            className="hidden lg:flex items-center gap-1.5 text-xs text-slate-300 hover:text-amber-300 transition-colors"
-          >
-            <Mail size={13} className="text-white/80" />
-            <span>{currentEmail}</span>
-          </a>
+          
         </div>
 
         {/* Right: Admin / Student Portal Login & Society Portal Link */}
@@ -208,13 +202,21 @@ export default function Navbar({
             </Link>
           )}
 
-          <button
+          <a
+            href={`mailto:${currentEmail}`}
+            className="hidden lg:flex items-center gap-1.5 text-xs text-slate-300 hover:text-amber-300 transition-colors"
+          >
+            <Mail size={13} className="text-white/80" />
+            <span>{currentEmail}</span>
+          </a>
+
+          {/* <button
             onClick={onOpenPortalModal}
             className="flex items-center gap-1.5 text-slate-200 hover:text-white transition-colors text-xs sm:text-[13px] font-medium cursor-pointer"
           >
             <User size={13} className="text-white/80" />
             <span>Admin Login</span>
-          </button>
+          </button> */}
         </div>
       </div>
 
