@@ -515,7 +515,7 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
                   href="https://facebook.com" 
                   target="_blank" 
                   rel="noreferrer" 
-                  className="w-8 h-8 rounded-full bg-white/5 hover:bg-amber-500 hover:text-slate-950 text-slate-300 flex items-center justify-center transition-all border border-white/10"
+                  className="w-8 h-8 rounded-full bg-white/5 hover:bg-[#B91C1C] hover:text-white text-slate-300 flex items-center justify-center transition-all border border-white/10"
                   aria-label="Facebook"
                 >
                   <FaFacebookF className="text-xs" />
@@ -524,7 +524,7 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
                   href="https://twitter.com" 
                   target="_blank" 
                   rel="noreferrer" 
-                  className="w-8 h-8 rounded-full bg-white/5 hover:bg-amber-500 hover:text-slate-950 text-slate-300 flex items-center justify-center transition-all border border-white/10"
+                  className="w-8 h-8 rounded-full bg-white/5 hover:bg-[#B91C1C] hover:text-white text-slate-300 flex items-center justify-center transition-all border border-white/10"
                   aria-label="Twitter"
                 >
                   <FaTwitter className="text-xs" />
@@ -533,7 +533,7 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
                   href="https://linkedin.com" 
                   target="_blank" 
                   rel="noreferrer" 
-                  className="w-8 h-8 rounded-full bg-white/5 hover:bg-amber-500 hover:text-slate-950 text-slate-300 flex items-center justify-center transition-all border border-white/10"
+                  className="w-8 h-8 rounded-full bg-white/5 hover:bg-[#B91C1C] hover:text-white text-slate-300 flex items-center justify-center transition-all border border-white/10"
                   aria-label="LinkedIn"
                 >
                   <FaLinkedinIn className="text-xs" />
@@ -542,7 +542,7 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
                   href="https://instagram.com" 
                   target="_blank" 
                   rel="noreferrer" 
-                  className="w-8 h-8 rounded-full bg-white/5 hover:bg-amber-500 hover:text-slate-950 text-slate-300 flex items-center justify-center transition-all border border-white/10"
+                  className="w-8 h-8 rounded-full bg-white/5 hover:bg-[#B91C1C] hover:text-white text-slate-300 flex items-center justify-center transition-all border border-white/10"
                   aria-label="Instagram"
                 >
                   <FaInstagram className="text-xs" />
@@ -551,7 +551,7 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
                   href="https://youtube.com" 
                   target="_blank" 
                   rel="noreferrer" 
-                  className="w-8 h-8 rounded-full bg-white/5 hover:bg-amber-500 hover:text-slate-950 text-slate-300 flex items-center justify-center transition-all border border-white/10"
+                  className="w-8 h-8 rounded-full bg-white/5 hover:bg-[#B91C1C] hover:text-white text-slate-300 flex items-center justify-center transition-all border border-white/10"
                   aria-label="YouTube"
                 >
                   <FaYoutube className="text-xs" />
@@ -570,37 +570,37 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
 
               <ul className="space-y-2.5 text-xs text-slate-300">
                 <li>
-                  <Link to="/about-society" className="hover:text-amber-400 hover:translate-x-1 inline-block transition-all">
+                  <Link to="/about-society" className="hover:text-red-500 hover:translate-x-1 inline-block transition-all">
                     About Us
                   </Link>
                 </li>
                 <li>
-                  <Link to="/vision-mission" className="hover:text-amber-400 hover:translate-x-1 inline-block transition-all">
+                  <Link to="/vision-mission" className="hover:text-red-500 hover:translate-x-1 inline-block transition-all">
                     Vision &amp; Mission
                   </Link>
                 </li>
                 <li>
-                  <Link to="/leadership-messages" className="hover:text-amber-400 hover:translate-x-1 inline-block transition-all">
+                  <Link to="/leadership-messages" className="hover:text-red-500 hover:translate-x-1 inline-block transition-all">
                     Leadership Messages
                   </Link>
                 </li>
                 {/* <li>
-                  <Link to="/courses" className="hover:text-amber-400 hover:translate-x-1 inline-block transition-all">
+                  <Link to="/courses" className="hover:text-red-500 hover:translate-x-1 inline-block transition-all">
                     Courses &amp; Programs
                   </Link>
                 </li> */}
                 {/* <li>
-                  <Link to="/admissions" className="hover:text-amber-400 hover:translate-x-1 inline-block transition-all">
+                  <Link to="/admissions" className="hover:text-red-500 hover:translate-x-1 inline-block transition-all">
                     Admissions 2026-27
                   </Link>
                 </li> */}
                 <li>
-                  <Link to="/facilities" className="hover:text-amber-400 hover:translate-x-1 inline-block transition-all">
+                  <Link to="/facilities" className="hover:text-red-500 hover:translate-x-1 inline-block transition-all">
                     Facilities &amp; Campus
                   </Link>
                 </li>
                 <li>
-                  <Link to="/gallery" className="hover:text-amber-400 hover:translate-x-1 inline-block transition-all">
+                  <Link to="/gallery" className="hover:text-red-500 hover:translate-x-1 inline-block transition-all">
                     Gallery
                   </Link>
                 </li>
@@ -620,28 +620,28 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
                 <li>
                   <button 
                     onClick={onOpenPortalModal} 
-                    className="hover:text-amber-400 hover:translate-x-1 inline-block transition-all text-left cursor-pointer"
+                    className="hover:text-red-500 hover:translate-x-1 inline-block transition-all text-left cursor-pointer"
                   >
                     Student &amp; Applicant Login
                   </button>
                 </li>
                 <li>
-                  <Link to="/degree-college" className="hover:text-amber-400 hover:translate-x-1 inline-block transition-all">
+                  <Link to="/degree-college" className="hover:text-red-500 hover:translate-x-1 inline-block transition-all">
                     MSTD Degree College (BBMKU)
                   </Link>
                 </li>
                 <li>
-                  <Link to="/inter-college" className="hover:text-amber-400 hover:translate-x-1 inline-block transition-all">
+                  <Link to="/inter-college" className="hover:text-red-500 hover:translate-x-1 inline-block transition-all">
                     Chhotanagpur Inter College (+2)
                   </Link>
                 </li>
                 <li>
-                  <Link to="/pathshala" className="hover:text-amber-400 hover:translate-x-1 inline-block transition-all">
+                  <Link to="/pathshala" className="hover:text-red-500 hover:translate-x-1 inline-block transition-all">
                     Maa Sumitra Ki Pathshala
                   </Link>
                 </li>
                 <li>
-                  <Link to="/notices" className="hover:text-amber-400 hover:translate-x-1 inline-block transition-all">
+                  <Link to="/notices" className="hover:text-red-500 hover:translate-x-1 inline-block transition-all">
                     Exam Results &amp; Notices
                   </Link>
                 </li>
@@ -649,13 +649,13 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
                   <a 
                     href="#anti-ragging" 
                     onClick={(e) => { e.preventDefault(); alert("Zero-tolerance anti-ragging policy strictly implemented across all campuses."); }} 
-                    className="hover:text-amber-400 hover:translate-x-1 inline-block transition-all"
+                    className="hover:text-red-500 hover:translate-x-1 inline-block transition-all"
                   >
                     Anti-Ragging &amp; Grievance
                   </a>
                 </li>
                 <li>
-                  <Link to="/contact" className="hover:text-amber-400 hover:translate-x-1 inline-block transition-all">
+                  <Link to="/contact" className="hover:text-red-500 hover:translate-x-1 inline-block transition-all">
                     Contact Us
                   </Link>
                 </li>
@@ -673,23 +673,23 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
 
               <div className="space-y-3 text-xs text-slate-300">
                 <p className="flex items-start gap-2.5">
-                  <MapPin size={15} className="text-amber-400 shrink-0 mt-0.5" />
+                  <MapPin size={15} className="text-[#B91C1C] shrink-0 mt-0.5" />
                   <span className="leading-relaxed">Administrative Campus, Dugda, Bokaro, Jharkhand - 828404</span>
                 </p>
                 <p className="flex items-center gap-2.5">
-                  <Phone size={14} className="text-amber-400 shrink-0" />
-                  <a href="tel:+919415012345" className="hover:text-white transition-colors">
+                  <Phone size={14} className="text-[#B91C1C] shrink-0" />
+                  <a href="tel:+919415012345" className="hover:text-red-400 transition-colors">
                     +91 94150 12345 / +91 94311 25482
                   </a>
                 </p>
                 <p className="flex items-center gap-2.5">
-                  <Mail size={14} className="text-amber-400 shrink-0" />
-                  <a href="mailto:info@maasumitrasociety.edu.in" className="hover:text-white transition-colors">
+                  <Mail size={14} className="text-[#B91C1C] shrink-0" />
+                  <a href="mailto:info@maasumitrasociety.edu.in" className="hover:text-red-400 transition-colors">
                     info@maasumitrasociety.edu.in
                   </a>
                 </p>
                 <p className="flex items-center gap-2.5 text-slate-400">
-                  <Clock size={14} className="text-amber-400 shrink-0" />
+                  <Clock size={14} className="text-[#B91C1C] shrink-0" />
                   <span>Mon - Sat: 10:00 AM - 5:00 PM</span>
                 </p>
               </div>
@@ -726,7 +726,7 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
             <span>•</span>
             <button
               onClick={scrollToTop}
-              className="p-1.5 rounded-lg bg-white/10 hover:bg-amber-500 text-slate-300 hover:text-slate-950 transition-all flex items-center justify-center cursor-pointer"
+              className="p-1.5 rounded-lg bg-white/10 hover:bg-[#B91C1C] text-slate-300 hover:text-white transition-all flex items-center justify-center cursor-pointer"
               title="Back to Top"
               aria-label="Back to Top"
             >
