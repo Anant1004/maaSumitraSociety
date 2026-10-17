@@ -1,132 +1,254 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
-  GraduationCap, ChevronRight, ChevronLeft
+  GraduationCap,
+  Sparkles,
+  ChevronLeft,
+  ChevronRight,
+  ArrowRight
 } from 'lucide-react';
-import { societyData } from '../../data/societyData';
 
 export default function Hero({ onOpenApplyModal, onScrollToSection }) {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const touchStartX = useRef(null);
 
+  // 3 Society-focused slides featuring Society mandate, healthcare, and women empowerment
   const slides = [
     {
       id: 1,
-      name: "Welcome to Chhotanagpur Inter College, Dugda",
-      subTitle: "Dugda, Bokaro (Jharkhand)",
-      slogan: "Affiliated to JAC, Ranchi • Code: 25014",
-      tagline: "Chhotanagpur Inter College, Dugda, Bokaro is established & managed by Manju Aryan Educational and Welfare Society, Bokaro (Jharkhand).",
+      name: "Manju Aryan Educational & Welfare Society",
+      subTitle: "Bokaro, Jharkhand",
+      slogan: "Registered NGO • Reg. No. 13 (2007–08)",
+      tagline: "A premier educational and social welfare society advancing quality school & higher education, student scholarships, and healthcare initiatives across Jharkhand.",
       badge: "पंजीकरण संख्या: 13 (वर्ष: 2007-08) • बोकारो, झारखंड",
-      image: "https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?auto=format&fit=crop&w=1600&q=80"
+      image: "/profileHero1.jpg",
+      cardTitle: "Manju Aryan Educational & Welfare Society",
+      cardSubtitle: "Registered NGO • Bokaro, Jharkhand"
     },
     {
       id: 2,
-      name: "Welcome to Maa Sumitra Thakur Degree College",
+      name: "Healthcare, Medical Camps & Disease Awareness",
+      subTitle: "Bokaro & Across Jharkhand",
+      slogan: "Public Health Relief • Preventive Care",
+      tagline: "Dedicated to holistic public health through free medical checkups, diagnostic camps, and active awareness drives for TB, Cancer, and Leprosy.",
+      badge: "जन-स्वास्थ्य एवं चिकित्सा सेवा अभियान • झारखंड",
+      image: "/profileHero4.jpg",
+      cardTitle: "Healthcare & Medical Camps",
+      cardSubtitle: "Free Health Checkups & Community Relief"
+    },
+    {
+      id: 3,
+      name: "Women Empowerment & Skill Development",
       subTitle: "Bokaro, Jharkhand",
-      slogan: "Affiliated to BBMKU Dhanbad • UG Degrees",
-      tagline: "Maa Sumitra Thakur Degree College is established & managed by Manju Aryan Educational and Welfare Society, dedicated to academic excellence across Jharkhand.",
-      badge: "Reg. No. 13 (Year: 2007-08) • Bokaro, Jharkhand",
-      image: "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1600&q=80"
+      slogan: "Self-Reliance • Inclusive Growth",
+      tagline: "Empowering rural women and youth through vocational training programs, digital literacy, and self-help initiatives for lasting economic self-reliance.",
+      badge: "महिला सशक्तिकरण एवं स्वावलंबन • बोकारो",
+      image: "/profileHero3.jpg",
+      cardTitle: "Women Empowerment & Skills",
+      cardSubtitle: "Vocational Training & Self-Reliance"
     }
   ];
 
+  // Auto-advance slides every 7 seconds unless hovered
   useEffect(() => {
+    if (isPaused) return;
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % slides.length);
-    }, 8000);
+    }, 7000);
     return () => clearInterval(timer);
-  }, [slides.length]);
+  }, [isPaused, slides.length]);
 
   const nextSlide = () => setCurrentSlide((prev) => (prev + 1) % slides.length);
   const prevSlide = () => setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
 
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (e) => {
+    if (!touchStartX.current) return;
+    const diffX = touchStartX.current - e.changedTouches[0].clientX;
+    if (diffX > 50) nextSlide();
+    if (diffX < -50) prevSlide();
+    touchStartX.current = null;
+  };
+
   const activeSlide = slides[currentSlide] || slides[0];
 
   return (
-    <section id="hero" className="relative bg-[#0A1128] text-white overflow-hidden">
-      {/* Background Images Slider */}
-      <div className="relative w-full min-h-[350px] sm:min-h-[390px] lg:min-h-[430px] flex items-center">
-        {slides.map((slide, index) => (
-          <div
-            key={slide.id}
-            className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out ${index === currentSlide ? 'opacity-100 z-10' : 'opacity-0 z-0'
-              }`}
-          >
-            <img
-              src={slide.image}
-              alt={slide.name}
-              className="w-full h-full object-cover object-center"
-            />
-            {/* Elegant dark overlay for contrast like reference */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#070D1E]/90 via-[#0A1430]/75 to-black/40" />
-            <div className="absolute inset-0 bg-black/20" />
-          </div>
-        ))}
+    <section
+      id="hero"
+      aria-label="Hero Section"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+      className="relative bg-[#091122] text-white overflow-hidden select-none min-h-[580px] sm:min-h-[620px] lg:min-h-[660px] flex items-center"
+    >
+      {/* Background Gradient & Ambient Warm Lighting Matching Reference Website */}
+      <div className="absolute inset-0 bg-gradient-to-br from-[#081020] via-[#0A1326] to-[#070D1B] pointer-events-none" />
 
-        {/* Clean, Simple Hero Content matching reference image */}
-        <div className="relative z-20 w-full max-w-8xl mx-auto px-4 sm:px-8 lg:px-16 py-8 sm:py-10 lg:py-14">
-          <div key={activeSlide.id} className="max-w-4xl xl:max-w-5xl space-y-3 animate-fade-in text-left">
+      {/* Subtle warm orange / amber radial glow on bottom-left, matching reference UI */}
+      <div
+        className="absolute -bottom-24 -left-24 w-[520px] h-[520px] rounded-full pointer-events-none blur-[140px] opacity-25"
+        style={{
+          background: 'radial-gradient(circle, #ea580c 0%, #f97316 40%, transparent 75%)'
+        }}
+      />
 
-            {/* Main Title - Clean responsive wrap */}
-            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-6xl font-sans py-2 sm:py-3 font-extrabold text-white tracking-tight leading-tight drop-shadow-md break-words">
-              {activeSlide.name}
-            </h1>
+      {/* Subtle blue ambient glow behind the right card */}
+      <div
+        className="absolute top-1/4 right-0 w-[480px] h-[480px] rounded-full pointer-events-none blur-[160px] opacity-15"
+        style={{
+          background: 'radial-gradient(circle, #38bdf8 0%, #1e40af 50%, transparent 80%)'
+        }}
+      />
 
-            {/* Subtext matching reference image */}
-            <div className="space-y-1 max-w-2xl sm:max-w-3xl">
-              <p className="text-xs sm:text-sm md:text-base text-white/95 leading-relaxed font-normal drop-shadow-sm">
+      {/* Main Container */}
+      <div className="relative z-10 w-full max-w-8xl mx-auto px-4 sm:px-8 lg:px-12 py-10 sm:py-14 lg:py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+          {/* Left Column: Original Text Content with Reference UI Style */}
+          <div className="lg:col-span-7 xl:col-span-7 space-y-4 sm:space-y-5 text-left">
+
+            {/* Top Badge: Sparkles + Original Badge Content */}
+            <div>
+              <div className="inline-flex items-center gap-2 rounded-full text-xs sm:text-sm font-medium text-amber-400 shadow-sm">
+                {/* <Sparkles size={14} className="text-amber-400 shrink-0" /> */}
+                <span>{activeSlide.badge}</span>
+              </div>
+            </div>
+
+            {/* Slogan / Location Sub-kicker in warm orange */}
+            <div>
+              <p className="text-[#8e0604] font-bold text-sm sm:text-base md:text-lg tracking-wide">
+                {activeSlide.slogan} • {activeSlide.subTitle}
+              </p>
+            </div>
+
+            {/* Main Title - Original Name */}
+            <div>
+              <h1 className="text-white font-extrabold text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-tight leading-[1.18] drop-shadow-sm">
+                {activeSlide.name}
+              </h1>
+            </div>
+
+            {/* Description Paragraph - Original Tagline */}
+            <div className="max-w-2xl">
+              <p className="text-slate-300/90 text-sm sm:text-base leading-relaxed font-normal">
                 {activeSlide.tagline}
               </p>
             </div>
 
-            {/* Action Buttons matching reference styling */}
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              {/* Primary Vibrant Orange-Red Button matching Chhotanagpur image */}
+            {/* Action Buttons with Reference UI Colors & Original Labels */}
+            <div className="flex flex-wrap items-center gap-3.5 sm:gap-4 pt-2">
+              {/* Primary Orange Button: About Us */}
               <Link
                 to="/about-society"
-                className="px-6 py-2.5 bg-[#B91C1C] hover:bg-[#991B1B] text-white font-extrabold text-xs sm:text-sm rounded shadow hover:shadow-lg transition-all flex items-center gap-1.5 cursor-pointer uppercase tracking-wider"
+                className="px-6 py-3 sm:py-3.5 bg-[#8e0604] hover:bg-[#e90f0b] active:scale-[0.98] text-white font-bold text-sm sm:text-base rounded-xl shadow-lg shadow-orange-600/25 hover:shadow-orange-600/40 transition-all duration-200 flex items-center gap-2 cursor-pointer border border-orange-400/20 uppercase tracking-wider"
               >
-                About Us
+                <span>About Us</span>
+                <ArrowRight size={16} />
               </Link>
 
-              <button
-                onClick={onOpenApplyModal}
-                className="px-5 py-2.5 bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm rounded border border-white/30 backdrop-blur-sm transition-all flex items-center gap-1.5 cursor-pointer uppercase tracking-wider"
+              {/* Secondary Dark Outline Button: Support Us */}
+              <Link
+                to="/support-us"
+                className="px-5 sm:px-6 py-3 sm:py-3.5 bg-[#142137]/80 hover:bg-[#1C2C48] active:scale-[0.98] text-slate-100 font-semibold text-sm sm:text-base rounded-xl border border-slate-700/80 hover:border-slate-500 backdrop-blur-sm transition-all duration-200 flex items-center gap-2 cursor-pointer shadow-md uppercase tracking-wider"
               >
-                <GraduationCap size={16} />
-                <span>Apply Online</span>
-              </button>
+                {/* <Sparkles size={18} className="text-amber-400" /> */}
+                <span>Support Us</span>
+              </Link>
+            </div>
+
+            {/* Carousel Indicators at Bottom Left */}
+            <div className="pt-4 sm:pt-6 flex items-center gap-2.5">
+              {slides.map((_, index) => {
+                const isActive = index === currentSlide;
+                return (
+                  <button
+                    key={index}
+                    type="button"
+                    onClick={() => setCurrentSlide(index)}
+                    aria-label={`Switch to slide ${index + 1}`}
+                    className={`transition-all duration-300 rounded-full cursor-pointer ${isActive
+                        ? 'w-7 sm:w-8 h-2 bg-[#8e0604] shadow-sm shadow-orange-500/50'
+                        : 'w-2 h-2 bg-slate-600 hover:bg-slate-400'
+                      }`}
+                  />
+                );
+              })}
             </div>
           </div>
-        </div>
 
-        {/* Slider Navigation Controls matching dark circular buttons in reference */}
-        <button
-          onClick={prevSlide}
-          className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#07132B]/85 hover:bg-[#07132B] text-white transition-all flex items-center justify-center border border-white/20 shadow-xl cursor-pointer"
-          aria-label="Previous Slide"
-        >
-          <ChevronLeft size={22} />
-        </button>
+          {/* Right Column: Leader / Feature Portrait Card in Reference Style */}
+          <div className="lg:col-span-5 xl:col-span-5 flex justify-center lg:justify-end">
+            <div className="relative w-full max-w-[360px] sm:max-w-[390px] lg:max-w-[420px]">
 
-        <button
-          onClick={nextSlide}
-          className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#07132B]/85 hover:bg-[#07132B] text-white transition-all flex items-center justify-center border border-white/20 shadow-xl cursor-pointer"
-          aria-label="Next Slide"
-        >
-          <ChevronRight size={22} />
-        </button>
+              {/* Outer Framed Card Container with dark navy tone, smooth border, and rounded corners */}
+              <div className="rounded-[26px] bg-[#0C162A]/90 border border-slate-700/70 p-3 sm:p-3.5 shadow-2xl shadow-black/80 backdrop-blur-md overflow-hidden transition-all duration-300 hover:border-slate-600/90">
 
-        {/* Slide Indicators */}
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2">
-          {slides.map((_, i) => (
-            <button
-              key={i}
-              onClick={() => setCurrentSlide(i)}
-              className={`h-1.5 rounded-full transition-all cursor-pointer ${i === currentSlide ? 'w-7 bg-white' : 'w-2 bg-white/40 hover:bg-white/70'
-                }`}
-              aria-label={`Go to slide ${i + 1}`}
-            />
-          ))}
+                {/* Inner Image Container with smooth rounded corners */}
+                <div className="relative w-full h-[330px] sm:h-[380px] lg:h-[410px] rounded-[20px] overflow-hidden bg-slate-900">
+                  <AnimatePresence mode="wait">
+                    <motion.img
+                      key={activeSlide.id}
+                      src={activeSlide.image}
+                      alt={activeSlide.name}
+                      initial={{ opacity: 0, scale: 0.98 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 1.02 }}
+                      transition={{ duration: 0.45, ease: 'easeOut' }}
+                      className="w-full h-full object-cover object-[50%_25%]"
+                      onError={(e) => {
+                        // Fallback in case of extension difference
+                        if (e.target.src.endsWith('.jpg')) {
+                          e.target.src = e.target.src.replace('.jpg', '.jpeg');
+                        }
+                      }}
+                    />
+                  </AnimatePresence>
+
+                  {/* Subtle inner dark gradient at the bottom edge of image */}
+                  <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0C162A]/90 to-transparent pointer-events-none" />
+                </div>
+
+                {/* Card Footer: Slide Title & Subtitle matching reference layout */}
+                <div className="pt-3.5 pb-2 px-2.5 space-y-0.5 text-left">
+                  <h3 className="text-white font-bold text-base sm:text-lg tracking-tight leading-snug">
+                    {activeSlide.cardTitle}
+                  </h3>
+                  <p className="text-[#8e0604] text-xs sm:text-sm font-medium tracking-wide">
+                    {activeSlide.cardSubtitle}
+                  </p>
+                </div>
+              </div>
+
+              {/* Slide Navigation Arrows on desktop */}
+              <div className="hidden sm:flex items-center justify-between absolute -bottom-12 right-2 gap-2">
+                <button
+                  type="button"
+                  onClick={prevSlide}
+                  className="w-8 h-8 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center border border-slate-700 transition-all cursor-pointer"
+                  aria-label="Previous Slide"
+                >
+                  <ChevronLeft size={16} />
+                </button>
+                <button
+                  type="button"
+                  onClick={nextSlide}
+                  className="w-8 h-8 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center border border-slate-700 transition-all cursor-pointer"
+                  aria-label="Next Slide"
+                >
+                  <ChevronRight size={16} />
+                </button>
+              </div>
+
+            </div>
+          </div>
+
         </div>
       </div>
     </section>

@@ -70,7 +70,7 @@ export default function VisionMissionSection() {
               className="px-6 py-3.5 rounded-full bg-[#0B1727] text-white hover:bg-navy-900 font-bold text-xs shadow-xl transition-all flex items-center gap-3 border border-slate-800 group cursor-pointer"
             >
               <span>Read Full Details (विस्तार से पढ़ें)</span>
-              <div className="w-7 h-7 rounded-full bg-[#F59E0B] text-navy-950 flex items-center justify-center text-xs group-hover:translate-x-1 transition-transform">
+              <div className="w-7 h-7 rounded-full bg-[#B91C1C] text-white flex items-center justify-center text-xs group-hover:translate-x-1 transition-transform">
                 <FaArrowRight />
               </div>
             </button>
@@ -271,7 +271,7 @@ export default function VisionMissionSection() {
         >
           {/* Stat 1 */}
           <div className="flex items-center space-x-4 pt-2 lg:pt-0 lg:px-4">
-            <div className="w-12 h-12 rounded-2xl bg-amber-50 text-[#D97706] flex items-center justify-center text-xl shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-red-50 text-[#B91C1C] flex items-center justify-center text-xl shrink-0">
               <FaGraduationCap />
             </div>
             <div>
@@ -282,7 +282,7 @@ export default function VisionMissionSection() {
 
           {/* Stat 2 */}
           <div className="flex items-center space-x-4 pt-2 lg:pt-0 lg:px-4">
-            <div className="w-12 h-12 rounded-2xl bg-amber-50 text-[#D97706] flex items-center justify-center text-xl shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-red-50 text-[#B91C1C] flex items-center justify-center text-xl shrink-0">
               <FaUsers />
             </div>
             <div>
@@ -293,7 +293,7 @@ export default function VisionMissionSection() {
 
           {/* Stat 3 */}
           <div className="flex items-center space-x-4 pt-2 lg:pt-0 lg:px-4">
-            <div className="w-12 h-12 rounded-2xl bg-amber-50 text-[#D97706] flex items-center justify-center text-xl shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-red-50 text-[#B91C1C] flex items-center justify-center text-xl shrink-0">
               <FaLandmark />
             </div>
             <div>
@@ -304,7 +304,7 @@ export default function VisionMissionSection() {
 
           {/* Stat 4 */}
           <div className="flex items-center space-x-4 pt-2 lg:pt-0 lg:px-4">
-            <div className="w-12 h-12 rounded-2xl bg-amber-50 text-[#D97706] flex items-center justify-center text-xl shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-red-50 text-[#B91C1C] flex items-center justify-center text-xl shrink-0">
               <FaHeart />
             </div>
             <div>

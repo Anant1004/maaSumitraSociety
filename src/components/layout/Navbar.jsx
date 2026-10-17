@@ -344,8 +344,76 @@ export default function Navbar({
               <>
                 <div className="flex items-center">
                   <NavLink to="/degree-college" end className={navLinkClass}>
-                    College Home
+                    Home
                   </NavLink>
+
+                  {/* Institutions Dropdown (All 3 items) */}
+                  <div className="relative" ref={institutionsRef}>
+                    <button
+                      onClick={() => setInstitutionsOpen(!institutionsOpen)}
+                      className={`px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
+                        institutionsOpen
+                          ? 'bg-[#2B3A8C] text-white'
+                          : 'text-white/90 hover:text-white hover:bg-[#202B6D]'
+                      }`}
+                    >
+                      Institutions <ChevronDown size={14} className={institutionsOpen ? 'rotate-180 transition-transform' : 'transition-transform'} />
+                    </button>
+
+                    {institutionsOpen && (
+                      <div className="absolute top-full left-0 w-84 sm:w-96 bg-white rounded-xl shadow-2xl border border-slate-200 py-2.5 mt-0.5 z-50 text-slate-800 space-y-1">
+                        <div className="px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-amber-600 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
+                          <span>Institutions (संस्थान)</span>
+                          <span className="text-[10px] text-slate-500 font-normal">3 Campuses</span>
+                        </div>
+
+                        {/* 1. Welfare Society */}
+                        <Link
+                          to="/"
+                          onClick={() => setInstitutionsOpen(false)}
+                          className="flex items-center gap-3.5 px-4 py-2.5 text-xs text-slate-800 hover:bg-slate-50 font-medium transition-colors border-b border-slate-100 group"
+                        >
+                          <div className="w-8 h-8 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                            <Landmark size={18} className="text-[#990000]" />
+                          </div>
+                          <div>
+                            <div className="font-bold text-slate-900 text-xs sm:text-[13px] group-hover:text-red-700 transition-colors">Welfare Society</div>
+                            <div className="text-[11px] text-slate-500">Manju Aryan Educational &amp; Welfare Society</div>
+                          </div>
+                        </Link>
+
+                        {/* 2. Chhotanagpur Inter College */}
+                        <Link
+                          to="/inter-college"
+                          onClick={() => setInstitutionsOpen(false)}
+                          className="flex items-center gap-3.5 px-4 py-2.5 text-xs text-slate-800 hover:bg-slate-50 font-medium transition-colors border-b border-slate-100 group"
+                        >
+                          <div className="w-8 h-8 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                            <GraduationCap size={18} className="text-[#161F4C]" />
+                          </div>
+                          <div>
+                            <div className="font-bold text-slate-900 text-xs sm:text-[13px] group-hover:text-blue-600 transition-colors">Chhotanagpur Inter College</div>
+                            <div className="text-[11px] text-slate-500">JAC Code: CNIC-BK • Intermediate (+2)</div>
+                          </div>
+                        </Link>
+
+                        {/* 3. Maa Sumitra Ki Pathshala */}
+                        <Link
+                          to="/pathshala"
+                          onClick={() => setInstitutionsOpen(false)}
+                          className="flex items-center gap-3.5 px-4 py-2.5 text-xs text-slate-800 hover:bg-slate-50 font-medium transition-colors group"
+                        >
+                          <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                            <BookOpen size={18} className="text-[#047857]" />
+                          </div>
+                          <div>
+                            <div className="font-bold text-slate-900 text-xs sm:text-[13px] group-hover:text-emerald-600 transition-colors">Maa Sumitra Ki Pathshala</div>
+                            <div className="text-[11px] text-slate-500">Code: MSKP-DIGI • Primary Smart School</div>
+                          </div>
+                        </Link>
+                      </div>
+                    )}
+                  </div>
 
                   <a
                     href="#principal"
@@ -379,7 +447,7 @@ export default function Navbar({
                     href="#governance"
                     className="px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
                   >
-                    Academic Cells
+                    Academic
                   </a>
 
                   <a
@@ -393,18 +461,18 @@ export default function Navbar({
                     href="#contact"
                     className="px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
                   >
-                    Contact College
+                    Contact 
                   </a>
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <Link
+                  {/* <Link
                     to="/"
                     className="px-3 py-1.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition-colors shadow-sm"
                   >
                     <Landmark size={13} />
                     <span>Society Portal</span>
-                  </Link>
+                  </Link> */}
 
                   <button
                     onClick={onOpenApplyModal}
@@ -437,21 +505,89 @@ export default function Navbar({
               <>
                 <div className="flex items-center">
                   <NavLink to="/inter-college" end className={navLinkClass}>
-                    Inter Home
+                    Home
                   </NavLink>
+
+                  {/* Institutions Dropdown (Excludes Inter College, Includes Welfare Society + Degree College + Pathshala) */}
+                  <div className="relative" ref={institutionsRef}>
+                    <button
+                      onClick={() => setInstitutionsOpen(!institutionsOpen)}
+                      className={`px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
+                        institutionsOpen
+                          ? 'bg-[#2B3A8C] text-white'
+                          : 'text-white/90 hover:text-white hover:bg-[#202B6D]'
+                      }`}
+                    >
+                      Institutions <ChevronDown size={14} className={institutionsOpen ? 'rotate-180 transition-transform' : 'transition-transform'} />
+                    </button>
+
+                    {institutionsOpen && (
+                      <div className="absolute top-full left-0 w-84 sm:w-96 bg-white rounded-xl shadow-2xl border border-slate-200 py-2.5 mt-0.5 z-50 text-slate-800 space-y-1">
+                        <div className="px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-amber-600 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
+                          <span>Institutions (संस्थान)</span>
+                          <span className="text-[10px] text-slate-500 font-normal">3 Campuses</span>
+                        </div>
+
+                        {/* 1. Welfare Society */}
+                        <Link
+                          to="/"
+                          onClick={() => setInstitutionsOpen(false)}
+                          className="flex items-center gap-3.5 px-4 py-2.5 text-xs text-slate-800 hover:bg-slate-50 font-medium transition-colors border-b border-slate-100 group"
+                        >
+                          <div className="w-8 h-8 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                            <Landmark size={18} className="text-[#990000]" />
+                          </div>
+                          <div>
+                            <div className="font-bold text-slate-900 text-xs sm:text-[13px] group-hover:text-red-700 transition-colors">Welfare Society</div>
+                            <div className="text-[11px] text-slate-500">Manju Aryan Educational &amp; Welfare Society</div>
+                          </div>
+                        </Link>
+
+                        {/* 2. Degree College */}
+                        <Link
+                          to="/degree-college"
+                          onClick={() => setInstitutionsOpen(false)}
+                          className="flex items-center gap-3.5 px-4 py-2.5 text-xs text-slate-800 hover:bg-slate-50 font-medium transition-colors border-b border-slate-100 group"
+                        >
+                          <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                            <Award size={18} className="text-[#F59E0B]" />
+                          </div>
+                          <div>
+                            <div className="font-bold text-slate-900 text-xs sm:text-[13px] group-hover:text-amber-600 transition-colors">Degree College</div>
+                            <div className="text-[11px] text-slate-500">Maa Sumitra Thakur Degree College • BBMKU</div>
+                          </div>
+                        </Link>
+
+                        {/* 3. Maa Sumitra Ki Pathshala */}
+                        <Link
+                          to="/pathshala"
+                          onClick={() => setInstitutionsOpen(false)}
+                          className="flex items-center gap-3.5 px-4 py-2.5 text-xs text-slate-800 hover:bg-slate-50 font-medium transition-colors group"
+                        >
+                          <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                            <BookOpen size={18} className="text-[#047857]" />
+                          </div>
+                          <div>
+                            <div className="font-bold text-slate-900 text-xs sm:text-[13px] group-hover:text-emerald-600 transition-colors">Maa Sumitra Ki Pathshala</div>
+                            <div className="text-[11px] text-slate-500">Code: MSKP-DIGI • Primary Smart School</div>
+                          </div>
+                        </Link>
+                      </div>
+                    )}
+                  </div>
 
                   <a
                     href="#principal"
                     className="px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
                   >
-                    About College
+                    About
                   </a>
 
                   <a
                     href="#streams"
                     className="px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
                   >
-                    Streams (I.Sc / I.Com / I.A)
+                    Streams
                   </a>
 
                   <a
@@ -479,18 +615,18 @@ export default function Navbar({
                     href="#contact"
                     className="px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
                   >
-                    Contact College
+                    Contact 
                   </a>
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <Link
+                  {/* <Link
                     to="/"
                     className="px-3 py-1.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition-colors shadow-sm"
                   >
                     <Landmark size={13} />
                     <span>Society Portal</span>
-                  </Link>
+                  </Link> */}
 
                   <button
                     onClick={onOpenApplyModal}
@@ -523,8 +659,76 @@ export default function Navbar({
               <>
                 <div className="flex items-center">
                   <NavLink to="/pathshala" end className={navLinkClass}>
-                    Pathshala Home
+                  Home
                   </NavLink>
+
+                  {/* Institutions Dropdown (Excludes Pathshala, Includes Welfare Society + Degree College + Inter College) */}
+                  <div className="relative" ref={institutionsRef}>
+                    <button
+                      onClick={() => setInstitutionsOpen(!institutionsOpen)}
+                      className={`px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
+                        institutionsOpen
+                          ? 'bg-[#2B3A8C] text-white'
+                          : 'text-white/90 hover:text-white hover:bg-[#202B6D]'
+                      }`}
+                    >
+                      Institutions <ChevronDown size={14} className={institutionsOpen ? 'rotate-180 transition-transform' : 'transition-transform'} />
+                    </button>
+
+                    {institutionsOpen && (
+                      <div className="absolute top-full left-0 w-84 sm:w-96 bg-white rounded-xl shadow-2xl border border-slate-200 py-2.5 mt-0.5 z-50 text-slate-800 space-y-1">
+                        <div className="px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-amber-600 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
+                          <span>Institutions (संस्थान)</span>
+                          <span className="text-[10px] text-slate-500 font-normal">3 Campuses</span>
+                        </div>
+
+                        {/* 1. Welfare Society */}
+                        <Link
+                          to="/"
+                          onClick={() => setInstitutionsOpen(false)}
+                          className="flex items-center gap-3.5 px-4 py-2.5 text-xs text-slate-800 hover:bg-slate-50 font-medium transition-colors border-b border-slate-100 group"
+                        >
+                          <div className="w-8 h-8 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                            <Landmark size={18} className="text-[#990000]" />
+                          </div>
+                          <div>
+                            <div className="font-bold text-slate-900 text-xs sm:text-[13px] group-hover:text-red-700 transition-colors">Welfare Society</div>
+                            <div className="text-[11px] text-slate-500">Manju Aryan Educational &amp; Welfare Society</div>
+                          </div>
+                        </Link>
+
+                        {/* 2. Degree College */}
+                        <Link
+                          to="/degree-college"
+                          onClick={() => setInstitutionsOpen(false)}
+                          className="flex items-center gap-3.5 px-4 py-2.5 text-xs text-slate-800 hover:bg-slate-50 font-medium transition-colors border-b border-slate-100 group"
+                        >
+                          <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                            <Award size={18} className="text-[#F59E0B]" />
+                          </div>
+                          <div>
+                            <div className="font-bold text-slate-900 text-xs sm:text-[13px] group-hover:text-amber-600 transition-colors">Degree College</div>
+                            <div className="text-[11px] text-slate-500">Maa Sumitra Thakur Degree College • BBMKU</div>
+                          </div>
+                        </Link>
+
+                        {/* 3. Chhotanagpur Inter College */}
+                        <Link
+                          to="/inter-college"
+                          onClick={() => setInstitutionsOpen(false)}
+                          className="flex items-center gap-3.5 px-4 py-2.5 text-xs text-slate-800 hover:bg-slate-50 font-medium transition-colors group"
+                        >
+                          <div className="w-8 h-8 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                            <GraduationCap size={18} className="text-[#161F4C]" />
+                          </div>
+                          <div>
+                            <div className="font-bold text-slate-900 text-xs sm:text-[13px] group-hover:text-blue-600 transition-colors">Chhotanagpur Inter College</div>
+                            <div className="text-[11px] text-slate-500">JAC Code: CNIC-BK • Intermediate (+2)</div>
+                          </div>
+                        </Link>
+                      </div>
+                    )}
+                  </div>
 
                   <a
                     href="#mission"
@@ -537,14 +741,14 @@ export default function Navbar({
                     href="#programs"
                     className="px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
                   >
-                    Learning Modules
+                    Modules
                   </a>
 
                   <a
                     href="#enrollment"
                     className="px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
                   >
-                    Free Child Enrollment
+                    Enrollment
                   </a>
 
                   <a
@@ -558,18 +762,18 @@ export default function Navbar({
                     href="#contact"
                     className="px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
                   >
-                    Contact Pathshala
+                    Contact 
                   </a>
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <Link
+                  {/* <Link
                     to="/"
                     className="px-3 py-1.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition-colors shadow-sm"
                   >
                     <Landmark size={13} />
                     <span>Society Portal</span>
-                  </Link>
+                  </Link> */}
 
                   <button
                     onClick={onOpenApplyModal}
@@ -680,13 +884,13 @@ export default function Navbar({
                     )}
                   </div>
 
-                  <NavLink to="/courses" className={navLinkClass}>
+                  {/* <NavLink to="/courses" className={navLinkClass}>
                     Courses
-                  </NavLink>
+                  </NavLink> */}
 
-                  <NavLink to="/admissions" className={navLinkClass}>
+                  {/* <NavLink to="/admissions" className={navLinkClass}>
                     Admissions
-                  </NavLink>
+                  </NavLink> */}
 
                   <NavLink to="/facilities" className={navLinkClass}>
                     Facilities
@@ -705,7 +909,7 @@ export default function Navbar({
                   </NavLink>
                 </div>
 
-                <div className="flex items-center gap-2">
+                {/* <div className="flex items-center gap-2">
                   <button
                     onClick={onOpenSearchModal}
                     className="p-2 text-white/80 hover:text-white hover:bg-[#202B6D] transition-colors rounded cursor-pointer"
@@ -722,7 +926,7 @@ export default function Navbar({
                     <LogIn size={14} />
                     <span>Applicant Login</span>
                   </button>
-                </div>
+                </div> */}
               </>
             )}
           </nav>
@@ -752,6 +956,43 @@ export default function Navbar({
               >
                 <Home size={18} className="text-[#161F4C]" /> College Home
               </Link>
+
+              {/* Institutions in Degree College Mobile Drawer */}
+              <div className="border-y border-slate-100 my-1 py-2 space-y-1">
+                <span className="px-4 text-[11px] font-extrabold uppercase tracking-wider text-amber-600 block">
+                  Institutions (संस्थान)
+                </span>
+                
+                {/* 1. Welfare Society */}
+                <Link
+                  to="/"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-800 hover:bg-slate-50 flex items-center gap-2"
+                >
+                  <Landmark size={16} className="text-[#990000]" />
+                  <span className="font-bold text-slate-900">Welfare Society (MAEWS Main Portal)</span>
+                </Link>
+
+                {/* 2. Chhotanagpur Inter College */}
+                <Link
+                  to="/inter-college"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-800 hover:bg-slate-50 flex items-center gap-2"
+                >
+                  <GraduationCap size={16} className="text-[#161F4C]" />
+                  <span className="font-bold text-slate-900">Chhotanagpur Inter College (JAC Intermediate)</span>
+                </Link>
+
+                {/* 3. Maa Sumitra Ki Pathshala */}
+                <Link
+                  to="/pathshala"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-800 hover:bg-slate-50 flex items-center gap-2"
+                >
+                  <BookOpen size={16} className="text-[#047857]" />
+                  <span className="font-bold text-slate-900">Maa Sumitra Ki Pathshala (Primary &amp; Digital)</span>
+                </Link>
+              </div>
 
               <a
                 href="#principal"
@@ -840,6 +1081,43 @@ export default function Navbar({
                 <Home size={18} className="text-[#161F4C]" /> Inter Home
               </Link>
 
+              {/* Institutions in Inter College Mobile Drawer */}
+              <div className="border-y border-slate-100 my-1 py-2 space-y-1">
+                <span className="px-4 text-[11px] font-extrabold uppercase tracking-wider text-amber-600 block">
+                  Institutions (संस्थान)
+                </span>
+                
+                {/* 1. Welfare Society */}
+                <Link
+                  to="/"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-800 hover:bg-slate-50 flex items-center gap-2"
+                >
+                  <Landmark size={16} className="text-[#990000]" />
+                  <span className="font-bold text-slate-900">Welfare Society (MAEWS Main Portal)</span>
+                </Link>
+
+                {/* 2. Degree College */}
+                <Link
+                  to="/degree-college"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-800 hover:bg-slate-50 flex items-center gap-2"
+                >
+                  <Award size={16} className="text-[#F59E0B]" />
+                  <span className="font-bold text-slate-900">Degree College (Maa Sumitra Thakur Degree College)</span>
+                </Link>
+
+                {/* 3. Maa Sumitra Ki Pathshala */}
+                <Link
+                  to="/pathshala"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-800 hover:bg-slate-50 flex items-center gap-2"
+                >
+                  <BookOpen size={16} className="text-[#047857]" />
+                  <span className="font-bold text-slate-900">Maa Sumitra Ki Pathshala (Primary &amp; Digital)</span>
+                </Link>
+              </div>
+
               <a
                 href="#principal"
                 onClick={() => setMobileMenuOpen(false)}
@@ -918,6 +1196,43 @@ export default function Navbar({
               >
                 <Home size={18} className="text-[#047857]" /> Pathshala Home
               </Link>
+
+              {/* Institutions in Pathshala Mobile Drawer */}
+              <div className="border-y border-slate-100 my-1 py-2 space-y-1">
+                <span className="px-4 text-[11px] font-extrabold uppercase tracking-wider text-amber-600 block">
+                  Institutions (संस्थान)
+                </span>
+                
+                {/* 1. Welfare Society */}
+                <Link
+                  to="/"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-800 hover:bg-slate-50 flex items-center gap-2"
+                >
+                  <Landmark size={16} className="text-[#990000]" />
+                  <span className="font-bold text-slate-900">Welfare Society (MAEWS Main Portal)</span>
+                </Link>
+
+                {/* 2. Degree College */}
+                <Link
+                  to="/degree-college"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-800 hover:bg-slate-50 flex items-center gap-2"
+                >
+                  <Award size={16} className="text-[#F59E0B]" />
+                  <span className="font-bold text-slate-900">Degree College (Maa Sumitra Thakur Degree College)</span>
+                </Link>
+
+                {/* 3. Chhotanagpur Inter College */}
+                <Link
+                  to="/inter-college"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-800 hover:bg-slate-50 flex items-center gap-2"
+                >
+                  <GraduationCap size={16} className="text-[#161F4C]" />
+                  <span className="font-bold text-slate-900">Chhotanagpur Inter College (JAC Intermediate)</span>
+                </Link>
+              </div>
 
               <a
                 href="#mission"
@@ -1033,7 +1348,7 @@ export default function Navbar({
                 </Link>
               </div>
 
-              <NavLink
+              {/* <NavLink
                 to="/courses"
                 onClick={() => setMobileMenuOpen(false)}
                 className="px-4 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-[#161F4C] hover:text-white flex items-center gap-2"
@@ -1047,7 +1362,7 @@ export default function Navbar({
                 className="px-4 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-[#161F4C] hover:text-white flex items-center gap-2"
               >
                 <GraduationCap size={18} className="text-[#161F4C]" /> Admissions
-              </NavLink>
+              </NavLink> */}
 
               <NavLink
                 to="/facilities"

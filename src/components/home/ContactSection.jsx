@@ -56,7 +56,7 @@ export default function ContactSection() {
             variants={fadeUp}
             className="text-xs sm:text-sm text-slate-600 font-sans leading-relaxed"
           >
-            Have questions regarding admissions, society affiliations, or community welfare programs?
+            Have questions regarding society initiatives, community welfare programs, or donations?
           </motion.p>
         </div>
 
@@ -72,7 +72,7 @@ export default function ContactSection() {
             className="lg:col-span-5 space-y-6"
           >
             <div className="p-8 md:p-10 rounded-3xl bg-[#0B1727] text-white shadow-2xl space-y-8 relative overflow-hidden border border-navy-800">
-              <div className="absolute top-0 right-0 w-36 h-36 bg-[#F59E0B]/10 rounded-bl-full pointer-events-none" />
+              <div className="absolute top-0 right-0 w-36 h-36 bg-[#B91C1C]/10 rounded-bl-full pointer-events-none" />
 
               <h3 className="font-serif font-extrabold text-2xl md:text-3xl text-white">
                 Central Society Office
@@ -80,7 +80,7 @@ export default function ContactSection() {
 
               <div className="space-y-6 text-sm text-slate-300">
                 <div className="flex items-start space-x-4">
-                  <div className="w-12 h-12 rounded-2xl bg-white/10 text-gold-400 flex items-center justify-center text-xl shrink-0 shadow-inner">
+                  <div className="w-12 h-12 rounded-2xl bg-white/10 text-[#B91C1C] flex items-center justify-center text-xl shrink-0 shadow-inner">
                     <FaMapMarkerAlt />
                   </div>
                   <div>
@@ -90,17 +90,17 @@ export default function ContactSection() {
                 </div>
 
                 <div className="flex items-start space-x-4">
-                  <div className="w-12 h-12 rounded-2xl bg-white/10 text-gold-400 flex items-center justify-center text-xl shrink-0 shadow-inner">
+                  <div className="w-12 h-12 rounded-2xl bg-white/10 text-[#B91C1C] flex items-center justify-center text-xl shrink-0 shadow-inner">
                     <FaPhoneAlt />
                   </div>
                   <div>
-                    <h5 className="font-serif font-bold text-white text-xs uppercase tracking-wider">Helpline & Admissions</h5>
+                    <h5 className="font-serif font-bold text-white text-xs uppercase tracking-wider">Helpline &amp; Central Desk</h5>
                     <p className="text-xs sm:text-sm text-slate-300 mt-1 font-light">{SOCIETY_INFO.helpline}</p>
                   </div>
                 </div>
 
                 <div className="flex items-start space-x-4">
-                  <div className="w-12 h-12 rounded-2xl bg-white/10 text-gold-400 flex items-center justify-center text-xl shrink-0 shadow-inner">
+                  <div className="w-12 h-12 rounded-2xl bg-white/10 text-[#B91C1C] flex items-center justify-center text-xl shrink-0 shadow-inner">
                     <FaEnvelope />
                   </div>
                   <div>
@@ -110,7 +110,7 @@ export default function ContactSection() {
                 </div>
 
                 <div className="flex items-start space-x-4">
-                  <div className="w-12 h-12 rounded-2xl bg-white/10 text-gold-400 flex items-center justify-center text-xl shrink-0 shadow-inner">
+                  <div className="w-12 h-12 rounded-2xl bg-white/10 text-[#B91C1C] flex items-center justify-center text-xl shrink-0 shadow-inner">
                     <FaClock />
                   </div>
                   <div>
@@ -196,10 +196,11 @@ export default function ContactSection() {
                         className="w-full bg-slate-50 text-slate-900 border border-slate-200 px-4 py-3.5 rounded-2xl text-xs focus:outline-none focus:ring-2 focus:ring-[#990000]"
                       >
                         <option value="General Inquiry">General Inquiry</option>
-                        <option value="Maa Sumitra Degree College Admission">Maa Sumitra Degree College Admission</option>
-                        <option value="Paramedical & Nursing Admission">Paramedical & Nursing Admission</option>
-                        <option value="School Admissions">School Admissions</option>
-                        <option value="Donations & 80G Receipts">Donations & 80G Receipts</option>
+                        <option value="Healthcare & Medical Relief">Healthcare &amp; Free Medical Relief</option>
+                        <option value="Educational Aid & Scholarships">Educational Aid &amp; Scholarships</option>
+                        <option value="Women Empowerment & Welfare">Women Empowerment &amp; Welfare</option>
+                        <option value="Donations & 80G Receipts">Donations &amp; 80G Receipts</option>
+                        <option value="Volunteering & Partnerships">Volunteering &amp; Partnerships</option>
                       </select>
                     </div>
                   </div>
@@ -211,7 +212,7 @@ export default function ContactSection() {
                       required
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      placeholder="Write your message or admission questions here..."
+                      placeholder="Write your message or inquiry here..."
                       className="w-full bg-slate-50 text-slate-900 border border-slate-200 px-4 py-3.5 rounded-2xl text-xs focus:outline-none focus:ring-2 focus:ring-[#990000]"
                     ></textarea>
                   </div>

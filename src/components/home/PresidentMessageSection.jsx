@@ -52,9 +52,9 @@ export default function PresidentMessageSection() {
           >
             <button
               onClick={() => setLang('hi')}
-              className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all flex items-center gap-1.5 ${
+              className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all flex items-center gap-1.5 cursor-pointer ${
                 lang === 'hi'
-                  ? 'bg-navy-950 text-gold-400 shadow-md'
+                  ? 'bg-navy-950 text-red-700 shadow-md'
                   : 'text-slate-700 hover:text-navy-950 font-semibold'
               }`}
             >
@@ -62,9 +62,9 @@ export default function PresidentMessageSection() {
             </button>
             <button
               onClick={() => setLang('en')}
-              className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all flex items-center gap-1.5 ${
+              className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all flex items-center gap-1.5 cursor-pointer ${
                 lang === 'en'
-                  ? 'bg-navy-950 text-gold-400 shadow-md'
+                  ? 'bg-navy-950 text-red-700 shadow-md'
                   : 'text-slate-700 hover:text-navy-950 font-semibold'
               }`}
             >
@@ -85,11 +85,11 @@ export default function PresidentMessageSection() {
             className="lg:col-span-4 flex flex-col"
           >
             <div className="p-6 md:p-7 rounded-3xl bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#0F172A] text-white shadow-xl border border-white/10 relative overflow-hidden flex flex-col justify-between h-full space-y-5">
-              <div className="absolute -top-10 -right-10 w-40 h-40 bg-[#F59E0B]/15 rounded-full blur-2xl pointer-events-none" />
+              <div className="absolute -top-10 -right-10 w-40 h-40 bg-[#B91C1C]/15 rounded-full blur-2xl pointer-events-none" />
 
               <div className="space-y-4">
                 {/* President Image / Avatar Container */}
-                <div className="relative mx-auto w-full h-64 sm:h-80 rounded-2xl overflow-hidden border-4 border-[#F59E0B] shadow-xl group shrink-0">
+                <div className="relative mx-auto w-full h-64 sm:h-80 rounded-2xl overflow-hidden border-4 border-[#B91C1C] shadow-xl group shrink-0">
                   <img
                     src={presidentMessage.image}
                     alt={presidentMessage.author}
@@ -99,13 +99,13 @@ export default function PresidentMessageSection() {
                 </div>
 
                 <div className="text-center space-y-1.5">
-                  <span className="inline-block px-3 py-0.5 rounded-full text-[10px] font-extrabold bg-[#F59E0B] text-navy-950 uppercase tracking-wider shadow">
+                  {/* <span className="inline-block px-3 py-0.5 rounded-full text-[10px] font-extrabold bg-[#B91C1C] text-white uppercase tracking-wider shadow">
                     {lang === 'hi' ? presidentMessage.designation : 'President'}
-                  </span>
+                  </span> */}
                   <h3 className="font-serif font-extrabold text-xl sm:text-2xl text-white">
                     {lang === 'hi' ? presidentMessage.authorHindi : presidentMessage.author}
                   </h3>
-                  <p className="text-[11px] text-gold-400 font-semibold uppercase tracking-wider">
+                  <p className="text-[11px] text-red-700 font-semibold uppercase tracking-wider">
                     {presidentMessage.organization}
                   </p>
                   <p className="text-[11px] text-slate-300 font-sans pt-0.5">
@@ -116,7 +116,7 @@ export default function PresidentMessageSection() {
 
               {/* Motto Badge at bottom of profile */}
               <div className="p-3 rounded-xl bg-white/10 border border-white/15 text-center space-y-0.5">
-                <span className="text-[9px] text-gold-400 uppercase font-bold tracking-widest block">Core Philosophy</span>
+                <span className="text-[9px] text-red-700 uppercase font-bold tracking-widest block">Core Philosophy</span>
                 <p className="text-xs text-white font-serif font-bold italic">
                   "{lang === 'hi' ? presidentMessage.mottoHindi : presidentMessage.mottoEnglish}"
                 </p>
@@ -137,7 +137,7 @@ export default function PresidentMessageSection() {
               <div className="space-y-4">
                 {/* Salutation & Quote Header */}
                 <div className="flex items-start space-x-3 border-b border-slate-100 pb-3">
-                  <div className="w-10 h-10 rounded-xl bg-gold-500/20 text-[#D97706] flex items-center justify-center text-lg shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-gold-500/20 text-[#B91C1C] flex items-center justify-center text-lg shrink-0">
                     <FaQuoteLeft />
                   </div>
                   <div>
@@ -164,7 +164,7 @@ export default function PresidentMessageSection() {
                   {currentParagraphs.length > 2 && (
                     <button
                       onClick={() => setIsExpanded(!isExpanded)}
-                      className="inline-flex items-center gap-1.5 text-xs font-extrabold text-navy-900 hover:text-gold-600 transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs font-extrabold text-navy-900 hover:text-red-700 transition-colors cursor-pointer"
                     >
                       <span>{isExpanded ? (lang === 'hi' ? 'संक्षिप्त करें' : 'Show Less') : (lang === 'hi' ? 'विस्तार से देखें' : 'Expand')}</span>
                       {isExpanded ? <FaChevronUp className="text-[10px]" /> : <FaChevronDown className="text-[10px]" />}
@@ -173,7 +173,7 @@ export default function PresidentMessageSection() {
                   <span className="text-slate-300 hidden sm:inline">•</span>
                   <button
                     onClick={() => navigate('/leadership-messages#president-message')}
-                    className="inline-flex items-center gap-1.5 text-xs font-extrabold text-gold-600 hover:text-navy-950 transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs font-extrabold text-navy-900 hover:text-red-700 transition-colors cursor-pointer"
                   >
                     <span>{lang === 'hi' ? 'पूरा संदेश पढ़ें (नये पेज पर)' : 'Read Full Message Page'}</span>
                     <FaArrowTrendUp className="text-[10px]" />
@@ -190,7 +190,7 @@ export default function PresidentMessageSection() {
                   <p className="font-serif font-bold text-base text-navy-950 mt-0.5">
                     [{lang === 'hi' ? presidentMessage.authorHindi : presidentMessage.author}]
                   </p>
-                  <p className="text-xs text-gold-600 font-semibold">
+                  <p className="text-xs text-red-700 font-semibold">
                     {lang === 'hi' ? presidentMessage.designation : 'President'}, Manju Aryan Educational & Welfare Society
                   </p>
                 </div>

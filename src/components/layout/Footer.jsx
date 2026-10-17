@@ -26,7 +26,7 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
     <footer className="bg-[#0B1028] text-slate-200 border-t border-white/10 relative overflow-hidden font-sans">
       
       {/* 1. Top Call-to-Action Banner */}
-      <div className="bg-[#0E1638] py-8 px-4 sm:px-8 border-b border-white/5 relative">
+      <div className="bg-[#0e163856] py-8 px-4 sm:px-8 border-b border-white/5 relative">
         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-6 relative z-10">
           
           <div className="space-y-1.5 text-center lg:text-left">
@@ -47,7 +47,7 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
                   ? 'JAC Recognized • Class 11 Admissions Open 2026-27'
                   : isPathshala
                   ? '100% Free Child Literacy • Smart Digital Primary School'
-                  : 'Admissions Active 2026-27'}
+                  : 'Social Welfare & Education • Bokaro, Jharkhand'}
               </span>
             </span>
             <h3 className="font-serif font-bold text-xl sm:text-2xl text-white tracking-tight">
@@ -57,7 +57,7 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
                 ? 'Shape Your Career with Premier Intermediate (+2) Education'
                 : isPathshala
                 ? 'Empowering Young Minds at Maa Sumitra Ki Pathshala'
-                : 'Begin Your Educational Journey with Our Institutions'}
+                : 'Empowering Society Through Education & Welfare'}
             </h3>
             <p className="text-xs text-slate-300 max-w-2xl">
               {isDegreeCollege 
@@ -66,7 +66,7 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
                 ? 'Apply for Intermediate in Science (I.Sc.), Commerce (I.Com.), and Arts (I.A.) under Jharkhand Academic Council (JAC).'
                 : isPathshala
                 ? 'Providing completely free primary schooling, smart audio-visual digital classrooms, books, uniform kits, and daily nutrition in Bokaro.'
-                : 'Apply online for Degree College, Intermediate (+2) JAC Board, or Primary Smart Digital Education under Manju Aryan Educational & Welfare Society.'}
+                : 'Join hands with Manju Aryan Educational & Welfare Society in our mission to promote quality education, healthcare relief, and community welfare.'}
             </p>
           </div>
 
@@ -91,7 +91,7 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
                   ? 'Apply Class 11' 
                   : isPathshala 
                   ? 'Free Child Admission' 
-                  : 'Apply Online Now'}
+                  : 'Support Society'}
               </span>
             </button>
             <button
@@ -584,16 +584,16 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
                     Leadership Messages
                   </Link>
                 </li>
-                <li>
+                {/* <li>
                   <Link to="/courses" className="hover:text-amber-400 hover:translate-x-1 inline-block transition-all">
                     Courses &amp; Programs
                   </Link>
-                </li>
-                <li>
+                </li> */}
+                {/* <li>
                   <Link to="/admissions" className="hover:text-amber-400 hover:translate-x-1 inline-block transition-all">
                     Admissions 2026-27
                   </Link>
-                </li>
+                </li> */}
                 <li>
                   <Link to="/facilities" className="hover:text-amber-400 hover:translate-x-1 inline-block transition-all">
                     Facilities &amp; Campus

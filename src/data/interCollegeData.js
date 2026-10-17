@@ -20,7 +20,7 @@ export const interCollegeData = {
     designation: "Principal-in-Charge, Chhotanagpur Inter College",
     qualification: "M.Sc., M.Ed., Ph.D.",
     experience: "22+ Years in Intermediate Education & Board Examination Moderation",
-    image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
+    image: "/assets/teacher-t1.jpeg",
     welcomeText: "At Chhotanagpur Inter College, we bridge the crucial transition between school and university. Our focused guidance in Arts, Science, and Commerce prepares students not just to top the JAC state board exams, but also to excel in JEE, NEET, CUET, and NDA competitive tests."
   },
 
@@ -100,11 +100,11 @@ export const interCollegeData = {
   ],
 
   gallery: [
-    { id: 101, title: "Physics Practical Laboratory Session", category: "Labs", image: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80" },
-    { id: 102, title: "Class 11 Science & Maths Classroom", category: "Campus", image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80" },
-    { id: 103, title: "Annual Sports Meet Volleyball Match", category: "Sports", image: "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=800&q=80" },
-    { id: 104, title: "JAC Board Solved Question Reference Bank", category: "Library", image: "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=80" },
-    { id: 105, title: "Science Exhibition & Model Competition", category: "Events", image: "https://images.unsplash.com/photo-1581093458791-9f3c3900df4b?auto=format&fit=crop&w=800&q=80" },
-    { id: 106, title: "Independence Day Cultural Program", category: "Events", image: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80" }
+    { id: 101, title: "Physics Practical Laboratory Session", category: "Labs", image: "/assets/gallery-15.jpeg" },
+    { id: 102, title: "Class 11 Science & Maths Classroom", category: "Campus", image: "/assets/campus-class-1.jpeg" },
+    { id: 103, title: "Annual Sports Meet Volleyball Match", category: "Sports", image: "/assets/gallery-04.jpeg" },
+    { id: 104, title: "JAC Board Solved Question Reference Bank", category: "Library", image: "/assets/campus-class-2.jpeg" },
+    { id: 105, title: "Science Exhibition & Model Competition", category: "Events", image: "/assets/seminar.jpeg" },
+    { id: 106, title: "Independence Day Cultural Program", category: "Events", image: "/assets/programme-2.jpeg" }
   ]
 };

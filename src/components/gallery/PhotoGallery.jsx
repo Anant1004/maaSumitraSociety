@@ -1,12 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { Image, X, ZoomIn, Camera, Landmark, Award, GraduationCap, BookOpen, Layers } from 'lucide-react';
-import { collegeData } from '../../data/collegeData';
-import { interCollegeData } from '../../data/interCollegeData';
-import { pathshalaData } from '../../data/pathshalaData';
+import { 
+  X, ZoomIn, Camera, BookOpen, Layers, Users, HeartPulse, HeartHandshake, Award 
+} from 'lucide-react';
 
 export default function PhotoGallery() {
-  const [activeInstitution, setActiveInstitution] = useState('all');
   const [activeCategory, setActiveCategory] = useState('All');
   const [lightboxImage, setLightboxImage] = useState(null);
 
@@ -25,96 +23,226 @@ export default function PhotoGallery() {
     }
   }, [lightboxImage]);
 
-  // Combine gallery items from all 3 institutions with clear branding metadata
-  const degreeItems = (collegeData.gallery || []).map(item => ({
-    ...item,
-    institution: 'degree',
-    institutionName: 'Maa Sumitra Thakur Degree College',
-    shortInst: 'Degree College',
-    badgeColor: 'bg-amber-500 text-slate-950',
-    borderHover: 'hover:border-amber-400'
-  }));
-
-  const interItems = (interCollegeData.gallery || []).map(item => ({
-    ...item,
-    institution: 'inter',
-    institutionName: 'Chhotanagpur Inter College',
-    shortInst: 'Inter College (+2)',
-    badgeColor: 'bg-blue-600 text-white',
-    borderHover: 'hover:border-blue-400'
-  }));
-
-  const pathshalaItems = (pathshalaData.gallery || []).map(item => ({
-    ...item,
-    institution: 'pathshala',
-    institutionName: 'Maa Sumitra Ki Pathshala',
-    shortInst: 'Pathshala (Primary)',
-    badgeColor: 'bg-emerald-600 text-white',
-    borderHover: 'hover:border-emerald-400'
-  }));
-
-  const allGalleryItems = [...degreeItems, ...interItems, ...pathshalaItems];
-
-  // Filter based on selected institution
-  const institutionFiltered = activeInstitution === 'all'
-    ? allGalleryItems
-    : allGalleryItems.filter(item => item.institution === activeInstitution);
-
-  // Available categories for the currently active institution
-  const availableCategories = ['All', ...new Set(institutionFiltered.map(item => item.category))];
-
-  // Final filtered list
-  const finalFiltered = institutionFiltered.filter(item => 
-    activeCategory === 'All' || item.category === activeCategory
-  );
-
-  const institutionTabs = [
-    { id: 'all', label: 'All Campuses & Society', icon: Landmark, count: allGalleryItems.length },
-    { id: 'degree', label: 'Degree College', icon: Award, count: degreeItems.length },
-    { id: 'inter', label: 'Chhotanagpur Inter College', icon: GraduationCap, count: interItems.length },
-    { id: 'pathshala', label: 'Maa Sumitra Ki Pathshala', icon: BookOpen, count: pathshalaItems.length },
+  // Curated Society Gallery Items - Completely dedicated to Manju Aryan Educational & Welfare Society initiatives
+  const societyGalleryItems = [
+    {
+      id: 1,
+      title: "Interactive Science & Practical Laboratory Session",
+      category: "Education",
+      subCategory: "Labs",
+      image: "/assets/gallery-15.jpeg",
+      badgeColor: "bg-blue-600 text-white",
+      borderHover: "hover:border-blue-400"
+    },
+    {
+      id: 2,
+      title: "Smart Digital Classroom & Academic Session",
+      category: "Education",
+      subCategory: "Campus",
+      image: "/assets/campus-class-1.jpeg",
+      badgeColor: "bg-blue-600 text-white",
+      borderHover: "hover:border-blue-400"
+    },
+    {
+      id: 3,
+      title: "Annual Sports Meet & Volleyball Championship",
+      category: "Events",
+      subCategory: "Sports",
+      image: "/assets/gallery-04.jpeg",
+      badgeColor: "bg-amber-600 text-white",
+      borderHover: "hover:border-amber-400"
+    },
+    {
+      id: 4,
+      title: "Academic Reference Library & Knowledge Resource Center",
+      category: "Education",
+      subCategory: "Library",
+      image: "/assets/campus-class-2.jpeg",
+      badgeColor: "bg-blue-600 text-white",
+      borderHover: "hover:border-blue-400"
+    },
+    {
+      id: 5,
+      title: "Science Exhibition & Innovative Model Display",
+      category: "Education",
+      subCategory: "Academics",
+      image: "/assets/seminar.jpeg",
+      badgeColor: "bg-blue-600 text-white",
+      borderHover: "hover:border-blue-400"
+    },
+    {
+      id: 6,
+      title: "Independence Day Cultural Festival Performance",
+      category: "Events",
+      subCategory: "Cultural",
+      image: "/assets/programme-2.jpeg",
+      badgeColor: "bg-amber-600 text-white",
+      borderHover: "hover:border-amber-400"
+    },
+    {
+      id: 7,
+      title: "Society Annual Academic Felicitation & Convocation",
+      category: "Events",
+      subCategory: "Convocation",
+      image: "/assets/programme.jpg",
+      badgeColor: "bg-amber-600 text-white",
+      borderHover: "hover:border-amber-400"
+    },
+    {
+      id: 8,
+      title: "Environmental Conservation & Green Tree Plantation Drive",
+      category: "Welfare",
+      subCategory: "Environment",
+      image: "/assets/gallery-11.jpeg",
+      badgeColor: "bg-emerald-600 text-white",
+      borderHover: "hover:border-emerald-400"
+    },
+    {
+      id: 9,
+      title: "Free Rural Health Checkup & Medical Diagnostic Camp",
+      category: "Healthcare",
+      subCategory: "Health Camp",
+      image: "/assets/gallery-08.jpeg",
+      badgeColor: "bg-rose-600 text-white",
+      borderHover: "hover:border-rose-400"
+    },
+    {
+      id: 10,
+      title: "Interactive Smart Digital Learning Class",
+      category: "Education",
+      subCategory: "Digital",
+      image: "/assets/gallery-01.jpeg",
+      badgeColor: "bg-blue-600 text-white",
+      borderHover: "hover:border-blue-400"
+    },
+    {
+      id: 11,
+      title: "Joyful Phonics & Foundational Literacy Drive",
+      category: "Education",
+      subCategory: "Literacy",
+      image: "/assets/gallery-02.jpeg",
+      badgeColor: "bg-blue-600 text-white",
+      borderHover: "hover:border-blue-400"
+    },
+    {
+      id: 12,
+      title: "Free School Bags & Book Kit Distribution for Underprivileged Children",
+      category: "Welfare",
+      subCategory: "Child Welfare",
+      image: "/assets/gallery-07.jpeg",
+      badgeColor: "bg-emerald-600 text-white",
+      borderHover: "hover:border-emerald-400"
+    },
+    {
+      id: 13,
+      title: "Daily Nutrition & Healthy Meal Distribution",
+      category: "Welfare",
+      subCategory: "Nutrition",
+      image: "/assets/gallery-12.jpeg",
+      badgeColor: "bg-emerald-600 text-white",
+      borderHover: "hover:border-emerald-400"
+    },
+    {
+      id: 14,
+      title: "Women Skill Development & Handicrafts Training Workshop",
+      category: "Empowerment",
+      subCategory: "Skill Training",
+      image: "/assets/gallery-17.jpeg",
+      badgeColor: "bg-purple-600 text-white",
+      borderHover: "hover:border-purple-400"
+    },
+    {
+      id: 15,
+      title: "Republic Day Patriotic Cultural Gathering",
+      category: "Events",
+      subCategory: "Patriotic",
+      image: "/assets/gallery-18.jpeg",
+      badgeColor: "bg-amber-600 text-white",
+      borderHover: "hover:border-amber-400"
+    },
+    {
+      id: 16,
+      title: "Rural Health Awareness Drive for Disease Prevention",
+      category: "Healthcare",
+      subCategory: "Prevention",
+      image: "/assets/about.jpeg",
+      badgeColor: "bg-rose-600 text-white",
+      borderHover: "hover:border-rose-400"
+    },
+    {
+      id: 17,
+      title: "Community Outreach & Social Welfare Planning Meeting",
+      category: "Welfare",
+      subCategory: "Community",
+      image: "/assets/aboutRight.jpeg",
+      badgeColor: "bg-emerald-600 text-white",
+      borderHover: "hover:border-emerald-400"
+    },
+    {
+      id: 18,
+      title: "Women Self-Help Group Leadership & Empowerment Forum",
+      category: "Empowerment",
+      subCategory: "Self Help",
+      image: "/assets/meeting.jpeg",
+      badgeColor: "bg-purple-600 text-white",
+      borderHover: "hover:border-purple-400"
+    }
   ];
+
+  // Thematic Society Categories
+  const categoryTabs = [
+    { id: 'All', label: 'All Photos', labelHindi: 'सभी छायाचित्र', icon: Layers, count: societyGalleryItems.length },
+    { id: 'Education', label: 'Education', labelHindi: 'शिक्षा एवं शिक्षण', icon: BookOpen, count: societyGalleryItems.filter(i => i.category === 'Education').length },
+    { id: 'Healthcare', label: 'Healthcare Camps', labelHindi: 'चिकित्सा शिविर', icon: HeartPulse, count: societyGalleryItems.filter(i => i.category === 'Healthcare').length },
+    { id: 'Welfare', label: 'Social Welfare', labelHindi: 'जनकल्याण एवं सेवा', icon: HeartHandshake, count: societyGalleryItems.filter(i => i.category === 'Welfare').length },
+    { id: 'Empowerment', label: 'Women Empowerment', labelHindi: 'महिला सशक्तिकरण', icon: Users, count: societyGalleryItems.filter(i => i.category === 'Empowerment').length },
+    { id: 'Events', label: 'Events & Sports', labelHindi: 'कार्यक्रम व खेलकूद', icon: Award, count: societyGalleryItems.filter(i => i.category === 'Events').length }
+  ];
+
+  // Filter items based on active category
+  const filteredItems = activeCategory === 'All'
+    ? societyGalleryItems
+    : societyGalleryItems.filter(item => item.category === activeCategory);
 
   return (
     <section id="gallery" className="py-16 sm:py-20 bg-slate-50 relative min-h-[70vh]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         
-        {/* Header */}
+        {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-[#161F4C] border border-blue-200 text-xs font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 text-[#161F4C] border border-blue-200 text-xs font-bold uppercase tracking-wider">
             <Camera size={14} className="text-[#161F4C]" />
-            <span>Institution Photo Archives (छायाचित्र दीर्घा)</span>
+            <span>Society Photo Archives • छायाचित्र दीर्घा</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-extrabold text-slate-900 tracking-tight">
-            Campus Galleries of All Institutions
-          </h1>
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Browse through distinct photographic archives for Maa Sumitra Thakur Degree College, Chhotanagpur Inter College, and Maa Sumitra Ki Pathshala.
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-extrabold text-slate-900 tracking-tight">
+            Moments &amp; Initiatives Gallery
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans">
+            Capturing the journey of Manju Aryan Educational &amp; Welfare Society across education, healthcare relief, women self-reliance, and community welfare programs.
           </p>
         </div>
 
-        {/* --- 1. Top Level Institution Selector Tabs --- */}
-        <div className="bg-white p-2 rounded-2xl border border-slate-200 shadow-sm max-w-4xl mx-auto">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-            {institutionTabs.map((tab) => {
+        {/* Thematic Category Filter Tabs */}
+        <div className="bg-white p-2.5 rounded-2xl border border-slate-200 shadow-sm max-w-5xl mx-auto">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+            {categoryTabs.map((tab) => {
               const Icon = tab.icon;
-              const isActive = activeInstitution === tab.id;
+              const isActive = activeCategory === tab.id;
               return (
                 <button
                   key={tab.id}
-                  onClick={() => {
-                    setActiveInstitution(tab.id);
-                    setActiveCategory('All');
-                  }}
-                  className={`px-3 py-3 rounded-xl text-xs font-bold transition-all flex flex-col sm:flex-row items-center justify-center gap-2 text-center cursor-pointer ${
+                  onClick={() => setActiveCategory(tab.id)}
+                  className={`px-3 py-2.5 rounded-xl text-xs font-bold transition-all flex flex-col items-center justify-center gap-1.5 text-center cursor-pointer ${
                     isActive
                       ? 'bg-[#161F4C] text-white shadow-md'
                       : 'bg-transparent text-slate-700 hover:bg-slate-100'
                   }`}
                 >
-                  <Icon size={16} className={isActive ? 'text-amber-400' : 'text-slate-500'} />
-                  <span className="truncate">{tab.label}</span>
-                  <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${
+                  <div className="flex items-center gap-1.5">
+                    <Icon size={14} className={isActive ? 'text-amber-400' : 'text-slate-500'} />
+                    <span className="truncate">{tab.label}</span>
+                  </div>
+                  <span className={`text-[10px] px-2 py-0.2 rounded-full ${
                     isActive ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-600'
                   }`}>
                     {tab.count}
@@ -125,35 +253,18 @@ export default function PhotoGallery() {
           </div>
         </div>
 
-        {/* --- 2. Category Filter Pills --- */}
-        <div className="flex items-center justify-center flex-wrap gap-2">
-          {availableCategories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                activeCategory === cat
-                  ? 'bg-amber-500 text-slate-950 font-bold shadow'
-                  : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-
-        {/* --- 3. Gallery Grid --- */}
-        {finalFiltered.length === 0 ? (
+        {/* Gallery Grid */}
+        {filteredItems.length === 0 ? (
           <div className="text-center py-16 bg-white rounded-3xl border border-slate-200 space-y-3">
             <Camera size={40} className="text-slate-400 mx-auto" />
-            <h3 className="text-lg font-bold text-slate-800 font-serif">No Photos Available in this category</h3>
-            <p className="text-xs text-slate-500">Please select "All" or choose another institution above.</p>
+            <h3 className="text-lg font-bold text-slate-800 font-serif">No Photos Available</h3>
+            <p className="text-xs text-slate-500">Please select "All Photos" to view all images.</p>
           </div>
         ) : (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {finalFiltered.map((item) => (
+            {filteredItems.map((item) => (
               <div
-                key={`${item.institution}-${item.id}`}
+                key={item.id}
                 onClick={() => setLightboxImage(item)}
                 className={`group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-xl cursor-pointer aspect-square bg-slate-900 border border-slate-200 transition-all ${item.borderHover}`}
               >
@@ -169,10 +280,10 @@ export default function PhotoGallery() {
                 {/* Top Badges */}
                 <div className="absolute top-3 inset-x-3 flex items-center justify-between gap-2">
                   <span className={`text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow-xs ${item.badgeColor}`}>
-                    {item.shortInst}
+                    {item.category}
                   </span>
                   <span className="bg-black/60 backdrop-blur-xs text-white text-[10px] font-semibold px-2 py-0.5 rounded-md">
-                    {item.category}
+                    {item.subCategory}
                   </span>
                 </div>
 
@@ -220,9 +331,9 @@ export default function PhotoGallery() {
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
                   <span className={`text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${lightboxImage.badgeColor}`}>
-                    {lightboxImage.institutionName}
+                    {lightboxImage.category}
                   </span>
-                  <span className="text-xs text-amber-400 font-bold uppercase">{lightboxImage.category}</span>
+                  <span className="text-xs text-amber-400 font-bold uppercase">{lightboxImage.subCategory}</span>
                 </div>
                 <h3 className="font-serif font-bold text-base sm:text-lg text-white">{lightboxImage.title}</h3>
               </div>

@@ -13,8 +13,8 @@ import AboutSocietyPage from './pages/AboutSocietyPage';
 import DegreeCollegePage from './pages/DegreeCollegePage';
 import InterCollegePage from './pages/InterCollegePage';
 import PathshalaPage from './pages/PathshalaPage';
-import CoursesPage from './pages/CoursesPage';
-import AdmissionsPage from './pages/AdmissionsPage';
+// import CoursesPage from './pages/CoursesPage';
+// import AdmissionsPage from './pages/AdmissionsPage';
 import FacilitiesPage from './pages/FacilitiesPage';
 import NoticesPage from './pages/NoticesPage';
 import GalleryPage from './pages/GalleryPage';
@@ -84,14 +84,14 @@ export default function App() {
               path="/pathshala" 
               element={<PathshalaPage onOpenApplyModal={(c) => handleOpenApplyModal(c)} />} 
             />
-            <Route 
+            {/* <Route 
               path="/courses" 
               element={<CoursesPage onOpenApplyModal={(c) => handleOpenApplyModal(c)} />} 
-            />
-            <Route 
+            /> */}
+            {/* <Route 
               path="/admissions" 
               element={<AdmissionsPage onOpenApplyModal={(c) => handleOpenApplyModal(c)} />} 
-            />
+            /> */}
             <Route 
               path="/facilities" 
               element={<FacilitiesPage />} 

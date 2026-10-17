@@ -18,7 +18,7 @@ export const collegeData = {
     designation: "Principal, Maa Sumitra Degree College",
     qualification: "M.Sc., Ph.D., Post-Doc (CSIR Fellow)",
     experience: "26+ Years in Higher Education & Academic Governance",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80",
+    image: "/assets/teacher-t1.jpeg",
     welcomeText: "Welcome to Maa Sumitra Degree College. Our goal is to provide a transformative educational experience that combines rigorous academic learning, state-of-the-art laboratory practice, and vibrant co-curricular growth. We nurture our students to become confident professionals, ethical thinkers, and dynamic global citizens."
   },
 
@@ -166,7 +166,7 @@ export const collegeData = {
       title: "State-of-the-Art Laboratories",
       category: "Academic",
       icon: "Microscope",
-      image: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80",
+      image: "/assets/gallery-15.jpeg",
       description: "Fully equipped Physics, Chemistry, Botany, Zoology, and Language laboratories adhering to international safety and experimental standards. Features high-resolution optical microscopes, spectrophotometers, and digital measuring devices."
     },
     {
@@ -174,7 +174,7 @@ export const collegeData = {
       title: "Hi-Tech Digital Computer Center",
       category: "Technology",
       icon: "Laptop",
-      image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80",
+      image: "/assets/campus-class-1.jpeg",
       description: "Over 60 high-performance computer systems with Intel i5 processors, high-speed fiber-optic Wi-Fi, licensed software packages, computer programming environments, and digital skills workstations."
     },
     {
@@ -182,7 +182,7 @@ export const collegeData = {
       title: "Central Digital Library & Reading Hall",
       category: "Academic",
       icon: "BookOpen",
-      image: "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=80",
+      image: "/assets/campus-class-2.jpeg",
       description: "Home to over 25,000 reference books, text books, national/international research journals, e-journals subscription via N-LIST & DELNET, fully automated library management system, and quiet study reading rooms."
     },
     {
@@ -190,7 +190,7 @@ export const collegeData = {
       title: "Interactive Smart Classrooms",
       category: "Infrastructure",
       icon: "Tv",
-      image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80",
+      image: "/assets/seminar.jpeg",
       description: "Spacious, well-ventilated classrooms fitted with interactive smart boards, HD digital projectors, surround audio systems, and ergonomic seating furniture to enable dynamic multimedia learning."
     },
     {
@@ -198,7 +198,7 @@ export const collegeData = {
       title: "Sports Ground & Gymnasium",
       category: "Sports",
       icon: "Trophy",
-      image: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=800&q=80",
+      image: "/assets/gallery-04.jpeg",
       description: "Extensive outdoor sports grounds for Cricket, Football, Track & Field Athletics, Volleyball, plus indoor facilities for Badminton, Table Tennis, Chess, and a dedicated fitness gymnasium."
     },
     {
@@ -206,7 +206,7 @@ export const collegeData = {
       title: "Grand Auditorium & Seminar Hall",
       category: "Infrastructure",
       icon: "Building",
-      image: "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=800&q=80",
+      image: "/assets/programme.jpg",
       description: "Air-conditioned 350-seater multi-purpose auditorium equipped with modern acoustic panels, stage lighting, high-definition projection, and video conferencing capabilities for national seminars & cultural events."
     },
     {
@@ -214,7 +214,7 @@ export const collegeData = {
       title: "Institutional Transport Fleet",
       category: "Facility",
       icon: "Bus",
-      image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80",
+      image: "/assets/gallery-10.jpeg",
       description: "Dedicated fleet of 12 safety-inspected college buses covering major city routes and surrounding rural corridors within a 45 km radius with GPS tracking and female conductor staff."
     },
     {
@@ -222,7 +222,7 @@ export const collegeData = {
       title: "Hostel Residence (Boys & Girls)",
       category: "Facility",
       icon: "Home",
-      image: "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=800&q=80",
+      image: "/assets/campus-main.jpg",
       description: "Secure, home-like residential accommodations with 24/7 CCTV surveillance, nutritious hygienic dining mess, Wi-Fi connectivity, hot water facility, study lounge, and resident warden supervision."
     }
   ],
@@ -276,14 +276,14 @@ export const collegeData = {
   ],
 
   gallery: [
-    { id: 1, title: "Main Academic Block Building", category: "Campus", image: "https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?auto=format&fit=crop&w=800&q=80" },
-    { id: 2, title: "Chemistry Research Laboratory", category: "Labs", image: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80" },
-    { id: 3, title: "Annual Convocation Ceremony", category: "Events", image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80" },
-    { id: 4, title: "Central Library Quiet Reading Zone", category: "Campus", image: "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=80" },
-    { id: 5, title: "Inter-College Cricket Tournament Final", category: "Sports", image: "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=800&q=80" },
-    { id: 6, title: "NSS Green Campus Tree Plantation Drive", category: "Activities", image: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80" },
-    { id: 7, title: "Cultural Festival Dance Performance", category: "Events", image: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80" },
-    { id: 8, title: "Computer Science Programming Lab", category: "Labs", image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80" }
+    { id: 1, title: "Main Academic Block Building", category: "Campus", image: "/degree-clg.png" },
+    { id: 2, title: "Chemistry Research Laboratory", category: "Labs", image: "/assets/gallery-15.jpeg" },
+    { id: 3, title: "Annual Convocation Ceremony", category: "Events", image: "/assets/programme.jpg" },
+    { id: 4, title: "Central Library Quiet Reading Zone", category: "Campus", image: "/assets/campus-class-2.jpeg" },
+    { id: 5, title: "Inter-College Cricket Tournament Final", category: "Sports", image: "/assets/gallery-04.jpeg" },
+    { id: 6, title: "NSS Green Campus Tree Plantation Drive", category: "Activities", image: "/assets/gallery-11.jpeg" },
+    { id: 7, title: "Cultural Festival Dance Performance", category: "Events", image: "/assets/programme-2.jpeg" },
+    { id: 8, title: "Computer Science Programming Lab", category: "Labs", image: "/assets/campus-class-1.jpeg" }
   ],
 
   testimonials: [
@@ -292,21 +292,21 @@ export const collegeData = {
       course: "B.Sc. (Physics & Maths), Batch 2024",
       role: "M.Sc. Scholar & ISRO Project Intern",
       quote: "Maa Sumitra Degree College provided me a solid foundation in scientific reasoning. The professors in the Physics department guided me through extra lab work and competitive exams, helping me secure admission to a premier central university.",
-      image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80"
+      image: "/assets/teacher-t1.jpeg"
     },
     {
       name: "Vikramaditya Singh",
       course: "B.Ed., Batch 2023",
       role: "Government Secondary School Teacher",
       quote: "The teacher training environment at MSDC is second to none. Micro-teaching sessions, school internships, and regular personality grooming gave me the confidence to crack the State Teacher Eligibility Test in my first attempt.",
-      image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80"
+      image: "/profileHero2.jpg"
     },
     {
       name: "Rohit Agarwal",
       course: "B.Com. (Hons), Batch 2025",
       role: "Tax Analyst at Top Consultancy",
       quote: "The Tally and GST practical workshops conducted by the Commerce department gave me a competitive edge during campus recruitment. The infrastructure and faculty support are truly top-notch.",
-      image: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=400&q=80"
+      image: "/profileHero3.jpg"
     }
   ],
 

@@ -68,7 +68,7 @@ export default function AboutSocietySection() {
                 <p>
                   In addition, the Society has proposed several welfare initiatives, including the establishment of orphanages, old-age homes, gaushalas (cow shelters), healthcare centers, and educational institutions. With the continued support and cooperation of the community, these initiatives will soon be dedicated to serving the poor, helpless, backward, and underprivileged sections of society.
                 </p>
-                    <button className="px-4 py-2 flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#0F172A] via-[#1E293B] to-[#0F172A] text-white shadow-lg border-l-4 border-[#F59E0B]" onClick={() => navigate('/about-society')}>Read More <FaArrowTrendUp /></button>
+                    <button className="px-4 py-2 flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#0F172A] via-[#1E293B] to-[#0F172A] text-white shadow-lg border-l-4 border-[#B91C1C]" onClick={() => navigate('/about-society')}>Read More <FaArrowTrendUp /></button>
 
                 
               </div>
@@ -94,7 +94,7 @@ export default function AboutSocietySection() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/80 via-transparent to-transparent" />
                 <div className="absolute bottom-4 left-4 right-4 text-white">
-                  <span className="bg-[#F59E0B] text-navy-950 font-extrabold text-[10px] uppercase px-2.5 py-1 rounded-md shadow inline-block mb-1">
+                  <span className="bg-[#B91C1C] text-navy-950 font-extrabold text-[10px] uppercase px-2.5 py-1 rounded-md shadow inline-block mb-1">
                     Education & Social Welfare
                   </span>
                   <h4 className="font-serif font-bold text-lg leading-snug">
@@ -113,20 +113,20 @@ export default function AboutSocietySection() {
                   />
                   <div className="absolute inset-0 bg-navy-950/40" />
                   <div className="absolute bottom-2 left-2 right-2 text-white text-[11px] font-semibold flex items-center gap-1.5">
-                    <FaHeartbeat className="text-[#F59E0B] text-xs shrink-0" />
+                    <FaHeartbeat className="text-[#B91C1C] text-xs shrink-0" />
                     <span>Healthcare Missions</span>
                   </div>
                 </div>
 
                 <div className="rounded-2xl bg-gradient-to-br from-[#0F172A] to-[#1E40AF] p-4 text-white flex flex-col justify-between shadow-lg border-2 border-white">
                   <div className="flex items-center justify-between">
-                    <FaAward className="text-[#F59E0B] text-xl" />
+                    <FaAward className="text-[#B91C1C] text-xl" />
                     <span className="text-[10px] bg-white/20 text-white font-bold px-2 py-0.5 rounded-full uppercase">
                       Est. 2007–08
                     </span>
                   </div>
                   <div>
-                    <h5 className="font-extrabold text-xl sm:text-2xl text-[#F59E0B]">15+ Years</h5>
+                    <h5 className="font-extrabold text-xl sm:text-2xl text-[#B91C1C]">15+ Years</h5>
                     <p className="text-[11px] text-slate-300 font-medium">
                       Dedicated Community Service
                     </p>

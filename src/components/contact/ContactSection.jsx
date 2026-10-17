@@ -1,22 +1,19 @@
 import React, { useState } from 'react';
-import { 
-  Phone, Mail, MapPin, Clock, Send, CheckCircle2, 
-  ShieldCheck, HelpCircle, MessageSquare, Users, Award, Landmark, UserCheck, GraduationCap, BookOpen, Sparkles
+import {
+  Phone, Mail, MapPin, Clock, Send, CheckCircle2,
+  ShieldCheck, Users, Landmark, UserCheck, BookOpen, Stethoscope, HeartHandshake, Sparkles
 } from 'lucide-react';
 import { societyData } from '../../data/societyData';
-import { collegeData } from '../../data/collegeData';
-import { interCollegeData } from '../../data/interCollegeData';
-import { pathshalaData } from '../../data/pathshalaData';
 
 export default function ContactSection() {
-  const [selectedInst, setSelectedInst] = useState('all');
+  const [selectedDesk, setSelectedDesk] = useState('all');
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
-    institution: 'Degree College',
-    department: 'Admissions & Course Inquiries',
+    department: 'Central Society Secretariat',
+    subject: 'General Society Inquiry',
     message: ''
   });
 
@@ -25,190 +22,196 @@ export default function ContactSection() {
     setSubmitted(true);
     setTimeout(() => {
       setSubmitted(false);
-      setFormData({ 
-        name: '', 
-        email: '', 
-        phone: '', 
-        institution: 'Degree College', 
-        department: 'Admissions & Course Inquiries', 
-        message: '' 
+      setFormData({
+        name: '',
+        email: '',
+        phone: '',
+        department: 'Central Society Secretariat',
+        subject: 'General Society Inquiry',
+        message: ''
       });
     }, 4000);
   };
 
-  const institutionsList = [
+  const desksList = [
     {
-      id: 'degree',
-      name: 'Maa Sumitra Thakur Degree College',
-      shortName: 'Degree College (UG)',
-      code: 'Affiliated to BBMKU Dhanbad',
-      badge: 'bg-amber-500 text-slate-950',
-      icon: Award,
-      phone: collegeData?.contact?.phone || '+91 94311 25482',
-      altPhone: '+91 98351 44520',
-      email: collegeData?.contact?.email || 'mstdc.bokaro@gmail.com',
-      address: 'Dugda, Bokaro, Jharkhand - 828404',
-      hours: 'Mon – Sat: 09:00 AM – 04:30 PM',
-      portalLink: '/degree-college'
-    },
-    {
-      id: 'inter',
-      name: 'Chhotanagpur Inter College',
-      shortName: 'Chhotanagpur Inter College (+2)',
-      code: `JAC Code: ${interCollegeData?.jacCode || 'CNIC-BK'}`,
-      badge: 'bg-blue-600 text-white',
-      icon: GraduationCap,
-      phone: interCollegeData?.contact?.phone || '+91 94150 12345',
-      altPhone: interCollegeData?.contact?.altPhone || '+91 98390 67890',
-      email: interCollegeData?.contact?.email || 'cnic.bokaro@gmail.com',
-      address: interCollegeData?.contact?.address || 'Dugda, Bokaro, Jharkhand - 828404',
-      hours: 'Mon – Sat: 08:30 AM – 03:30 PM',
-      portalLink: '/inter-college'
-    },
-    {
-      id: 'pathshala',
-      name: 'Maa Sumitra Ki Pathshala',
-      shortName: 'Maa Sumitra Ki Pathshala (Primary)',
-      code: `Center Code: ${pathshalaData?.code || 'MSKP-DIGI'}`,
-      badge: 'bg-emerald-600 text-white',
-      icon: BookOpen,
-      phone: pathshalaData?.contact?.phone || '+91 94150 12345',
-      altPhone: pathshalaData?.contact?.altPhone || '+91 98390 67890',
-      email: pathshalaData?.contact?.email || 'pathshala@maasumitrasociety.edu.in',
-      address: pathshalaData?.contact?.address || 'Bokaro, Jharkhand - 827001',
-      hours: 'Mon – Sat: 08:00 AM – 05:30 PM',
-      portalLink: '/pathshala'
-    },
-    {
-      id: 'society',
+      id: 'secretariat',
       name: societyData.name,
-      shortName: 'Manju Aryan Society Headquarters',
+      shortName: 'Central Society Secretariat & Head Office',
       code: 'Reg. No. 13 (2007–08)',
-      badge: 'bg-purple-600 text-white',
+      badge: 'bg-amber-500 text-slate-950 font-bold',
       icon: Landmark,
-      phone: societyData.phone,
-      altPhone: societyData.altPhone,
-      email: societyData.email,
-      address: societyData.headquarters,
+      desc: 'Apex Executive Leadership, Governance & Administration',
+      phone: societyData.phone || '+91 94311 25482',
+      altPhone: societyData.altPhone || '+91 98351 44520',
+      email: societyData.email || 'info@maasumitrasociety.edu.in',
+      address: societyData.headquarters || 'Dugda, Bokaro, Jharkhand - 828404',
       hours: 'Mon – Sat: 09:30 AM – 05:00 PM',
+      actionText: 'View Society Leadership →',
       portalLink: '/about-society'
+    },
+    {
+      id: 'health',
+      name: 'Healthcare & Free Medical Relief Cell',
+      shortName: 'Healthcare & Medical Relief Cell',
+      code: 'MAEWS Health Wing',
+      badge: 'bg-rose-600 text-white font-bold',
+      icon: Stethoscope,
+      desc: 'Free Diagnostic Camps, TB/Cancer Awareness & Medical Aid',
+      phone: '+91 94311 25482',
+      altPhone: '+91 98351 44520',
+      email: 'health@maasumitrasociety.edu.in',
+      address: 'Medical Relief Cell, Dugda, Bokaro, Jharkhand - 828404',
+      hours: 'Mon – Sat: 09:00 AM – 05:30 PM',
+      actionText: 'Explore Health Initiatives →',
+      portalLink: '/facilities'
+    },
+    {
+      id: 'education',
+      name: 'Educational Aid & Scholarship Assistance Cell',
+      shortName: 'Education & Scholarship Wing',
+      code: 'MAEWS Student Aid',
+      badge: 'bg-blue-600 text-white font-bold',
+      icon: BookOpen,
+      desc: 'Merit Scholarships, Free Book Banks & Digital Study Centers',
+      phone: '+91 94311 25482',
+      altPhone: '+91 98351 44520',
+      email: 'education@maasumitrasociety.edu.in',
+      address: 'Educational Support Desk, Dugda, Bokaro, Jharkhand - 828404',
+      hours: 'Mon – Sat: 09:30 AM – 05:00 PM',
+      actionText: 'Explore Educational Programs →',
+      portalLink: '/facilities'
+    },
+    {
+      id: 'welfare',
+      name: 'Social Welfare & Women Empowerment Wing',
+      shortName: 'Welfare & Women Empowerment Wing',
+      code: 'MAEWS Welfare Wing',
+      badge: 'bg-emerald-600 text-white font-bold',
+      icon: HeartHandshake,
+      desc: 'Vocational Training, Rural Relief & Women Self-Help Groups',
+      phone: '+91 94311 25482',
+      altPhone: '+91 98351 44520',
+      email: 'welfare@maasumitrasociety.edu.in',
+      address: 'Community Outreach Wing, Bokaro, Jharkhand - 828404',
+      hours: 'Mon – Sat: 10:00 AM – 04:30 PM',
+      actionText: 'Explore Welfare Initiatives →',
+      portalLink: '/facilities'
     }
   ];
 
-  const filteredCards = selectedInst === 'all' 
-    ? institutionsList 
-    : institutionsList.filter(item => item.id === selectedInst);
+  const filteredCards = selectedDesk === 'all'
+    ? desksList
+    : desksList.filter(item => item.id === selectedDesk);
 
   return (
-    <section id="contact" className="py-16 sm:py-20 bg-slate-900 text-white relative overflow-hidden">
-      
+    <section id="contact" className="py-16 sm:py-20 bg-slate-50 text-white relative overflow-hidden">
+
       {/* Background Glow */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-14">
-        
+
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3">
+        {/* <div className="text-center max-w-3xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 text-amber-400 border border-amber-500/30 text-xs font-bold uppercase tracking-wider">
             <Phone size={14} className="text-amber-400" />
             <span>Dedicated Contact Directory</span>
           </div>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-extrabold text-white tracking-tight">
-            Institutional Contact &amp; Helpdesks
+            Society Headquarters &amp; Specialized Desks
           </h1>
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Direct desks, phone lines, and physical office locations for each institution managed under the Society.
+            Direct desks, phone lines, and official headquarters for all divisions of Manju Aryan Educational &amp; Welfare Society.
           </p>
-        </div>
+        </div> */}
 
-        {/* --- Institution Selector Bar --- */}
+        {/* --- Department / Desk Selector Bar --- */}
         <div className="flex items-center justify-center flex-wrap gap-2 max-w-4xl mx-auto">
           <button
-            onClick={() => setSelectedInst('all')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-              selectedInst === 'all'
+            onClick={() => setSelectedDesk('all')}
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${selectedDesk === 'all'
+              ? 'bg-amber-500 text-slate-950 shadow-md'
+              : 'bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700'
+              }`}
+          >
+            All Society Desks
+          </button>
+          {desksList.map((desk) => (
+            <button
+              key={desk.id}
+              onClick={() => setSelectedDesk(desk.id)}
+              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${selectedDesk === desk.id
                 ? 'bg-amber-500 text-slate-950 shadow-md'
                 : 'bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700'
-            }`}
-          >
-            All Institutions &amp; Society HQ
-          </button>
-          {institutionsList.map((inst) => (
-            <button
-              key={inst.id}
-              onClick={() => setSelectedInst(inst.id)}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                selectedInst === inst.id
-                  ? 'bg-amber-500 text-slate-950 shadow-md'
-                  : 'bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700'
-              }`}
+                }`}
             >
-              {inst.shortName}
+              {desk.shortName}
             </button>
           ))}
         </div>
 
-        {/* --- Institution Specific Directory Cards --- */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredCards.map((inst) => {
-            const Icon = inst.icon;
+        {/* --- Society Department Cards --- */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-6 max-w-5xl mx-auto">
+          {filteredCards.map((desk) => {
+            const Icon = desk.icon;
             return (
-              <div 
-                key={inst.id} 
-                className="bg-slate-800/90 rounded-3xl p-6 sm:p-7 border border-slate-700/80 shadow-xl space-y-4 hover:border-amber-400/40 transition-all flex flex-col justify-between"
+              <div
+                key={desk.id}
+                className="bg-slate-800/90 rounded-3xl p-6 sm:p-7 border border-slate-700/80 shadow-xl space-y-4 hover:border-[#B91C1C]/40 transition-all flex flex-col justify-between"
               >
                 <div className="space-y-4">
                   <div className="flex items-start justify-between gap-3">
-                    <div className="w-11 h-11 rounded-2xl bg-slate-900 border border-slate-700 flex items-center justify-center text-amber-400 shrink-0 shadow-md">
+                    <div className="w-11 h-11 rounded-2xl bg-slate-900 border border-slate-700 flex items-center justify-center text-[#B91C1C] shrink-0 shadow-md">
                       <Icon size={22} />
                     </div>
-                    <span className={`text-[10px] font-extrabold px-2.5 py-1 rounded-full ${inst.badge}`}>
-                      {inst.code}
+                    <span className={`text-[10px] font-extrabold px-2.5 py-1 rounded-full ${desk.badge}`}>
+                      {desk.code}
                     </span>
                   </div>
 
                   <div>
                     <h3 className="font-serif font-bold text-lg text-white leading-tight">
-                      {inst.name}
+                      {desk.name}
                     </h3>
-                    <span className="text-xs text-amber-400 font-semibold">{inst.shortName}</span>
+                    <p className="text-xs text-red-400 font-medium mt-1">{desk.desc}</p>
                   </div>
 
                   <div className="space-y-2.5 text-xs text-slate-300 border-t border-slate-700/60 pt-3">
                     <div className="flex items-start gap-2.5">
-                      <MapPin size={15} className="text-amber-400 shrink-0 mt-0.5" />
-                      <span className="leading-snug">{inst.address}</span>
+                      <MapPin size={15} className="text-[#B91C1C] shrink-0 mt-0.5" />
+                      <span className="leading-snug">{desk.address}</span>
                     </div>
 
                     <div className="flex items-center gap-2.5">
-                      <Phone size={15} className="text-amber-400 shrink-0" />
-                      <a href={`tel:${inst.phone.replace(/[^0-9+]/g, '')}`} className="hover:text-amber-300 font-bold">
-                        {inst.phone}
+                      <Phone size={15} className="text-[#B91C1C] shrink-0" />
+                      <a href={`tel:${desk.phone.replace(/[^0-9+]/g, '')}`} className="hover:text-red-300 font-bold">
+                        {desk.phone}
                       </a>
-                      {inst.altPhone && <span className="text-slate-400 text-[11px]">/ {inst.altPhone}</span>}
+                      {desk.altPhone && <span className="text-slate-400 text-[11px]">/ {desk.altPhone}</span>}
                     </div>
 
                     <div className="flex items-center gap-2.5">
-                      <Mail size={15} className="text-amber-400 shrink-0" />
-                      <a href={`mailto:${inst.email}`} className="text-slate-300 hover:text-amber-300 truncate">
-                        {inst.email}
+                      <Mail size={15} className="text-[#B91C1C] shrink-0" />
+                      <a href={`mailto:${desk.email}`} className="text-slate-300 hover:text-red-300 truncate">
+                        {desk.email}
                       </a>
                     </div>
 
                     <div className="flex items-center gap-2.5">
-                      <Clock size={15} className="text-amber-400 shrink-0" />
-                      <span className="text-[11px] text-slate-400">{inst.hours}</span>
+                      <Clock size={15} className="text-[#B91C1C] shrink-0" />
+                      <span className="text-[11px] text-slate-400">{desk.hours}</span>
                     </div>
                   </div>
                 </div>
 
                 <div className="pt-3 border-t border-slate-700/60">
                   <a
-                    href={inst.portalLink}
+                    href={desk.portalLink}
                     className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-950 text-slate-200 hover:text-white text-xs font-bold flex items-center justify-center gap-1.5 border border-slate-700 transition-colors"
                   >
-                    <span>Visit {inst.shortName} Portal →</span>
+                    <span>{desk.actionText}</span>
                   </a>
                 </div>
               </div>
@@ -216,9 +219,9 @@ export default function ContactSection() {
           })}
         </div>
 
-        {/* --- Interactive Multi-Institution Inquiry Form --- */}
+        {/* --- Interactive Society Inquiry Form & Governing Committee --- */}
         <div className="grid lg:grid-cols-12 gap-8 items-start">
-          
+
           {/* Left Column: Governing Body Executive Committee Overview */}
           <div className="lg:col-span-5 bg-slate-800/80 p-7 sm:p-8 rounded-3xl border border-slate-700 shadow-xl space-y-6">
             <div className="border-b border-slate-700 pb-4">
@@ -227,7 +230,7 @@ export default function ContactSection() {
                 संस्था की कार्यकारिणी समिति (Governing Body)
               </h3>
               <p className="text-xs text-slate-400 mt-1">
-                Apex administration overseeing all academic institutions and community projects.
+                Apex administration overseeing all educational initiatives, healthcare programs, and community welfare projects.
               </p>
             </div>
 
@@ -235,12 +238,12 @@ export default function ContactSection() {
               {societyData.governingBody?.map((member, idx) => (
                 <div key={idx} className="bg-slate-900/80 p-4 rounded-2xl border border-slate-700/70 flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-xl bg-amber-500 text-slate-950 font-bold flex items-center justify-center shadow-xs shrink-0">
+                    <div className="w-9 h-9 rounded-xl bg-[#B91C1C] text-white font-bold flex items-center justify-center shadow-xs shrink-0">
                       <UserCheck size={18} />
                     </div>
                     <div>
                       <h4 className="font-serif font-bold text-sm text-white">{member.name}</h4>
-                      <p className="text-amber-400 text-[11px]">{member.nameHindi}</p>
+                      <p className="text-red-400 text-[11px]">{member.nameHindi}</p>
                     </div>
                   </div>
                   <span className="bg-slate-800 text-slate-300 text-[11px] font-semibold px-2.5 py-1 rounded-md border border-slate-700 shrink-0">
@@ -252,7 +255,7 @@ export default function ContactSection() {
 
             <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-200/90 leading-relaxed">
               <strong className="text-amber-300 block mb-1">Administrative Transparency:</strong>
-              All institutions operate with dedicated academic heads, admission committees, and examination proctors under the unified guidelines of the Society.
+              Registered under Societies Registration Act 21, 1860 (Registration No. 13/2007-08). All community welfare, healthcare camps, and educational aid operate under the direct oversight of the Society executive committee.
             </div>
           </div>
 
@@ -261,10 +264,10 @@ export default function ContactSection() {
             <div>
               <span className="text-[#161F4C] text-xs font-bold uppercase tracking-wider block">Unified Inquiry Desk</span>
               <h3 className="font-serif font-bold text-xl sm:text-2xl text-slate-900">
-                Send an Admission or General Message
+                Send an Inquiry to Society Leadership
               </h3>
               <p className="text-xs text-slate-600 mt-1">
-                Select your institution and department below. Your message will be routed directly to the designated officer.
+                Select your department and inquiry type below. Your message will be routed directly to the designated officer.
               </p>
             </div>
 
@@ -273,38 +276,41 @@ export default function ContactSection() {
                 <CheckCircle2 size={48} className="text-emerald-600 mx-auto" />
                 <h4 className="text-lg font-bold text-slate-900 font-serif">Message Dispatched Successfully!</h4>
                 <p className="text-xs text-slate-600 max-w-md mx-auto">
-                  Your inquiry has been routed to the {formData.institution} office. An administrative officer will respond within 24 business hours.
+                  Your inquiry has been routed to the {formData.department} desk. An administrative officer will respond within 24 business hours.
                 </p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-700">Select Institution *</label>
+                    <label className="text-xs font-bold text-slate-700">Select Department / Cell *</label>
                     <select
-                      value={formData.institution}
-                      onChange={(e) => setFormData({...formData, institution: e.target.value})}
+                      value={formData.department}
+                      onChange={(e) => setFormData({ ...formData, department: e.target.value })}
                       className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-[#161F4C] focus:outline-none bg-white font-medium"
                     >
-                      <option value="Degree College">Maa Sumitra Thakur Degree College (UG)</option>
-                      <option value="Inter College">Chhotanagpur Inter College (+2)</option>
-                      <option value="Pathshala">Maa Sumitra Ki Pathshala (Primary)</option>
-                      <option value="Society Headquarters">Manju Aryan Society Head Office</option>
+                      <option value="Central Society Secretariat">Central Society Secretariat (Head Office)</option>
+                      <option value="Healthcare & Medical Relief Cell">Healthcare &amp; Free Medical Camps Cell</option>
+                      <option value="Educational Aid & Scholarship Assistance Cell">Educational Aid &amp; Scholarship Cell</option>
+                      <option value="Social Welfare & Women Empowerment Wing">Social Welfare &amp; Women Empowerment Wing</option>
+                      <option value="Donations & 80G Tax Exemption Desk">Donations &amp; 80G Tax Receipts Desk</option>
+                      <option value="Volunteer & Community Outreach Desk">Volunteering &amp; Community Outreach</option>
                     </select>
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-700">Select Department *</label>
+                    <label className="text-xs font-bold text-slate-700">Select Inquiry Subject *</label>
                     <select
-                      value={formData.department}
-                      onChange={(e) => setFormData({...formData, department: e.target.value})}
+                      value={formData.subject}
+                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                       className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-[#161F4C] focus:outline-none bg-white font-medium"
                     >
-                      <option value="Admissions & Course Inquiries">New Admissions 2026-27</option>
-                      <option value="Fee Structure & Scholarships">Fee Structure &amp; Fee Concessions</option>
-                      <option value="Exam & Marksheet Verification">Examination &amp; Marksheet Verification</option>
-                      <option value="Bus Transport & Facilities">Bus Transport &amp; Hostel Inquiries</option>
-                      <option value="Society Governance & Management">Society Governance &amp; Administration</option>
+                      <option value="General Society Inquiry">General Society Inquiry</option>
+                      <option value="Free Health Camp / Medical Relief Request">Free Health Camp / Medical Relief Request</option>
+                      <option value="Scholarship & Student Educational Support">Scholarship &amp; Educational Aid</option>
+                      <option value="Women Skill Development & Self-Help Group">Women Skill Development &amp; Self-Reliance</option>
+                      <option value="Donations, CSR Grants & 80G Receipt">Donations, CSR Grants &amp; 80G Receipts</option>
+                      <option value="Volunteer & Partnership Proposal">Volunteer &amp; Social Partnership</option>
                     </select>
                   </div>
                 </div>
@@ -312,11 +318,11 @@ export default function ContactSection() {
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <label className="text-xs font-bold text-slate-700">Full Name *</label>
-                    <input 
-                      type="text" 
+                    <input
+                      type="text"
                       required
                       value={formData.name}
-                      onChange={(e) => setFormData({...formData, name: e.target.value})}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="e.g. Ramesh Kumar"
                       className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-[#161F4C] focus:outline-none"
                     />
@@ -324,11 +330,11 @@ export default function ContactSection() {
 
                   <div className="space-y-1.5">
                     <label className="text-xs font-bold text-slate-700">Contact Phone Number *</label>
-                    <input 
-                      type="tel" 
+                    <input
+                      type="tel"
                       required
                       value={formData.phone}
-                      onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       placeholder="+91 98765 43210"
                       className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-[#161F4C] focus:outline-none"
                     />
@@ -337,28 +343,28 @@ export default function ContactSection() {
 
                 <div className="space-y-1.5">
                   <label className="text-xs font-bold text-slate-700">Email Address (Optional)</label>
-                  <input 
-                    type="email" 
+                  <input
+                    type="email"
                     value={formData.email}
-                    onChange={(e) => setFormData({...formData, email: e.target.value})}
-                    placeholder="student@example.com"
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    placeholder="user@example.com"
                     className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-[#161F4C] focus:outline-none"
                   />
                 </div>
 
                 <div className="space-y-1.5">
                   <label className="text-xs font-bold text-slate-700">Message / Inquiry Details *</label>
-                  <textarea 
+                  <textarea
                     rows="4"
                     required
                     value={formData.message}
-                    onChange={(e) => setFormData({...formData, message: e.target.value})}
-                    placeholder="Type your inquiry, admission question, or feedback..."
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    placeholder="Write your message, collaboration request, or question here..."
                     className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-[#161F4C] focus:outline-none"
                   ></textarea>
                 </div>
 
-                <button 
+                <button
                   type="submit"
                   className="w-full py-3.5 rounded-xl bg-[#161F4C] hover:bg-[#0F1638] text-white font-extrabold text-xs uppercase tracking-wider shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
@@ -369,7 +375,7 @@ export default function ContactSection() {
 
             <div className="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
               <span className="flex items-center gap-1">
-                <ShieldCheck size={13} className="text-emerald-600" /> Official Institution Helpdesk
+                <ShieldCheck size={13} className="text-emerald-600" /> Official Society Secretariat Helpdesk
               </span>
               <span className="flex items-center gap-1">
                 <Clock size={13} className="text-amber-600" /> Avg. response time: &lt; 24h

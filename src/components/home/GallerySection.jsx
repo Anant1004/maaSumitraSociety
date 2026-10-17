@@ -43,7 +43,7 @@ export default function GallerySection() {
             viewport={{ once: true }}
             variants={fadeUp}
           >
-            <span className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full text-xs font-extrabold bg-[#F59E0B]/20 text-[#F59E0B] border border-[#F59E0B]/30 uppercase tracking-wider">
+            <span className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full text-xs font-extrabold bg-[#B91C1C]/20 text-[#B91C1C] border border-[#B91C1C]/30 uppercase tracking-wider">
               <FaCamera /> <span>Media Showcase</span>
             </span>
           </motion.div>
@@ -55,7 +55,7 @@ export default function GallerySection() {
             variants={fadeUp}
             className="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-tight"
           >
-            Campus & Welfare <span className="text-gradient-gold">Gallery</span>
+            Campus & Welfare <span className="text-[#B91C1C]">Gallery</span>
           </motion.h2>
 
           <motion.p
@@ -75,8 +75,8 @@ export default function GallerySection() {
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-5 py-2.5 rounded-full text-xs md:text-sm font-heading font-bold transition-all duration-300 ${selectedCategory === cat
-                ? 'bg-[#F59E0B] text-[#0F172A] shadow-lg scale-105'
+              className={`px-5 py-2.5 rounded-full text-xs md:text-sm font-heading font-bold transition-all duration-300 cursor-pointer ${selectedCategory === cat
+                ? 'bg-[#B91C1C] text-white shadow-lg scale-105'
                 : 'bg-white/10 text-slate-300 hover:bg-white/20 hover:text-white border border-white/10'
                 }`}
             >
@@ -111,13 +111,13 @@ export default function GallerySection() {
 
                 {/* Dark Gradient Overlay & Caption */}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A] via-[#0F172A]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-6 flex flex-col justify-end">
-                  <span className="inline-flex items-center space-x-1 text-[10px] font-bold text-[#F59E0B] uppercase tracking-wider mb-1">
+                  <span className="inline-flex items-center space-x-1 text-[10px] font-bold text-[#B91C1C] uppercase tracking-wider mb-1">
                     <FaTag /> <span>{item.category}</span>
                   </span>
                   <h3 className="font-heading font-extrabold text-white text-base leading-snug">
                     {item.title}
                   </h3>
-                  <div className="mt-3 flex items-center text-xs text-[#F59E0B] font-semibold">
+                  <div className="mt-3 flex items-center text-xs text-[#B91C1C] font-semibold">
                     <FaExpand className="mr-1.5 text-xs" /> Click to view full image
                   </div>
                 </div>

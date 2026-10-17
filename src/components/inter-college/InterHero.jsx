@@ -16,7 +16,7 @@ export default function InterHero({ onOpenApplyModal }) {
       subtitle: "Dugda, Bokaro (Jharkhand)",
       description: "A premier intermediate institution providing rigorous +2 education in Arts, Science, and Commerce with outstanding JAC board results and competitive entrance foundations.",
       badge: "97.8% JAC Pass Rate • Over 1,800+ Active Students",
-      image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=80"
+      image: "/profileHero1.jpg"
     },
     {
       id: 2,
@@ -25,7 +25,7 @@ export default function InterHero({ onOpenApplyModal }) {
       subtitle: "Arts, Science & Commerce Streams",
       description: "Well-equipped practical laboratories, experienced postgraduate lecturers, digital smart classrooms, and personalized attention for every student in Bokaro.",
       badge: "State Rankers in JAC • Dedicated JEE / NEET Mentoring",
-      image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1600&q=80"
+      image: "/assets/programme.jpg"
     }
   ];
 

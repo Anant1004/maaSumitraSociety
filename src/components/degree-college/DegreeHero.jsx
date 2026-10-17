@@ -16,7 +16,7 @@ export default function DegreeHero({ onOpenApplyModal }) {
       subtitle: "Dugda, Bokaro (Jharkhand)",
       description: "A premier institution of higher learning dedicated to quality undergraduate and postgraduate education, scientific research, and holistic career mentoring.",
       badge: "UGC 2(f) & 12(B) Recognized • NAAC Grade 'A'",
-      image: "https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?auto=format&fit=crop&w=1600&q=80"
+      image: "/degree-clg.png"
     },
     {
       id: 2,
@@ -25,7 +25,7 @@ export default function DegreeHero({ onOpenApplyModal }) {
       subtitle: "Comprehensive Higher Education Ecosystem",
       description: "State-of-the-art laboratories, modern central library, experienced doctorate faculty, and dynamic campus placement training in Bokaro.",
       badge: "15+ Degree Programs • 98.4% University Pass Rate",
-      image: "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1600&q=80"
+      image: "/profileHero2.jpg"
     }
   ];
 

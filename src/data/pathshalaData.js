@@ -18,7 +18,7 @@ export const pathshalaData = {
     name: "Smt. Shanti Devi & Social Welfare Wing",
     designation: "Program Director, Early Child Education & Literacy Drive",
     experience: "15+ Years in Community Education & Child Development",
-    image: "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=600&q=80",
+    image: "/assets/about.jpeg",
     welcomeText: "Every child, regardless of social or economic background, deserves access to clean classrooms, inspiring teachers, and modern digital learning tools. Maa Sumitra Ki Pathshala is our heart project to eradicate foundational learning poverty in rural Bokaro."
   },
 
@@ -86,11 +86,11 @@ export const pathshalaData = {
   ],
 
   gallery: [
-    { id: 201, title: "Interactive Smart Digital Learning Class", category: "Digital", image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80" },
-    { id: 202, title: "Joyful Phonics & Story Reading Session", category: "Activities", image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80" },
-    { id: 203, title: "Free School Bags & Book Kit Distribution", category: "Welfare", image: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=800&q=80" },
-    { id: 204, title: "Daily Healthy Fruits & Nutrition Time", category: "Welfare", image: "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=800&q=80" },
-    { id: 205, title: "Children Creative Clay & Art Activity", category: "Activities", image: "https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=800&q=80" },
-    { id: 206, title: "Republic Day Patriotic Assembly", category: "Events", image: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80" }
+    { id: 201, title: "Interactive Smart Digital Learning Class", category: "Digital", image: "/assets/gallery-01.jpeg" },
+    { id: 202, title: "Joyful Phonics & Story Reading Session", category: "Activities", image: "/assets/gallery-02.jpeg" },
+    { id: 203, title: "Free School Bags & Book Kit Distribution", category: "Welfare", image: "/assets/gallery-07.jpeg" },
+    { id: 204, title: "Daily Healthy Fruits & Nutrition Time", category: "Welfare", image: "/assets/gallery-12.jpeg" },
+    { id: 205, title: "Children Creative Clay & Art Activity", category: "Activities", image: "/assets/gallery-17.jpeg" },
+    { id: 206, title: "Republic Day Patriotic Assembly", category: "Events", image: "/assets/gallery-18.jpeg" }
   ]
 };
