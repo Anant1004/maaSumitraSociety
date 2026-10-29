@@ -22,16 +22,19 @@ import ContactPage from './pages/ContactPage';
 import SupportUsPage from './pages/SupportUsPage';
 import LeadershipMessagesPage from './pages/LeadershipMessagesPage';
 import VisionMissionPage from './pages/VisionMissionPage';
+import MandatoryDisclosuresPage from './pages/MandatoryDisclosuresPage';
 
 // Modals
 import AdmissionWizard from './components/admissions/AdmissionWizard';
 import StudentPortalModal from './components/common/StudentPortalModal';
 import SearchModal from './components/common/SearchModal';
+import MandatoryDisclosuresModal from './components/compliance/MandatoryDisclosuresModal';
 
 export default function App() {
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
   const [isPortalModalOpen, setIsPortalModalOpen] = useState(false);
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
+  const [isComplianceModalOpen, setIsComplianceModalOpen] = useState(false);
   const [initialCourse, setInitialCourse] = useState('');
 
   const handleOpenApplyModal = (courseTitle = '') => {
@@ -51,6 +54,7 @@ export default function App() {
           onOpenApplyModal={() => handleOpenApplyModal()}
           onOpenPortalModal={() => setIsPortalModalOpen(true)}
           onOpenSearchModal={() => setIsSearchModalOpen(true)}
+          onOpenComplianceModal={() => setIsComplianceModalOpen(true)}
         />
 
         {/* Multi-Page Routes */}
@@ -58,7 +62,14 @@ export default function App() {
           <Routes>
             <Route 
               path="/" 
-              element={<HomePage onOpenApplyModal={(c) => handleOpenApplyModal(c)} />} 
+              element={
+                <HomePage 
+                  onOpenApplyModal={(c) => handleOpenApplyModal(c)} 
+                  onOpenPortalModal={() => setIsPortalModalOpen(true)}
+                  onOpenSearchModal={() => setIsSearchModalOpen(true)}
+                  onOpenComplianceModal={() => setIsComplianceModalOpen(true)}
+                />
+              } 
             />
             <Route 
               path="/about-society" 
@@ -71,6 +82,10 @@ export default function App() {
             <Route 
               path="/vision-mission" 
               element={<VisionMissionPage />} 
+            />
+            <Route 
+              path="/mandatory-disclosures" 
+              element={<MandatoryDisclosuresPage />} 
             />
             <Route 
               path="/degree-college" 
@@ -119,6 +134,7 @@ export default function App() {
         <Footer 
           onOpenApplyModal={() => handleOpenApplyModal()}
           onOpenPortalModal={() => setIsPortalModalOpen(true)}
+          onOpenComplianceModal={() => setIsComplianceModalOpen(true)}
         />
 
         {/* Global Interactive Modals */}
@@ -139,6 +155,11 @@ export default function App() {
           onClose={() => setIsSearchModalOpen(false)}
           onScrollToSection={() => {}}
           onOpenApplyModal={(course) => handleOpenApplyModal(course)}
+        />
+
+        <MandatoryDisclosuresModal 
+          isOpen={isComplianceModalOpen}
+          onClose={() => setIsComplianceModalOpen(false)}
         />
 
         {/* Global Floating Action Bar */}
