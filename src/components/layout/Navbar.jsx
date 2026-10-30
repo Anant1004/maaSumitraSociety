@@ -12,8 +12,7 @@ import { pathshalaData } from '../../data/pathshalaData';
 export default function Navbar({
   onOpenApplyModal,
   onOpenPortalModal,
-  onOpenSearchModal,
-  onOpenComplianceModal
+  onOpenSearchModal
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [institutionsOpen, setInstitutionsOpen] = useState(false);
@@ -26,8 +25,6 @@ export default function Navbar({
   const isInterCollege = location.pathname.startsWith('/inter-college');
   const isPathshala = location.pathname.startsWith('/pathshala');
   const isAnyInstitution = isDegreeCollege || isInterCollege || isPathshala;
-  const isSocietyHome = location.pathname === '/' && !isAnyInstitution;
-  const [isScrolledPastHero, setIsScrolledPastHero] = useState(false);
 
   useEffect(() => {
     setMobileMenuOpen(false);
@@ -48,7 +45,6 @@ export default function Navbar({
       if (!ticking) {
         window.requestAnimationFrame(() => {
           const currentScrollY = window.pageYOffset || document.documentElement.scrollTop;
-          setIsScrolledPastHero(currentScrollY > 550);
 
           // Always show navbar at the top of the page
           if (currentScrollY <= 80) {
@@ -114,7 +110,7 @@ export default function Navbar({
   }, []);
 
   const navLinkClass = ({ isActive }) =>
-    `px-2.5 xl:px-3 py-1.5 xl:py-2 text-[11px] xl:text-[11.5px] font-medium xl:font-semibold transition-colors flex items-center gap-1 whitespace-nowrap ${isActive
+    `px-4 xl:px-4.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1 whitespace-nowrap ${isActive
       ? 'bg-[#2B3A8C] text-white shadow-sm'
       : 'text-white/90 hover:text-white hover:bg-[#202B6D]'
     }`;
@@ -206,18 +202,6 @@ export default function Navbar({
             </Link>
           )}
 
-          
-
-          {/* <button
-            onClick={onOpenComplianceModal}
-            className="flex items-center gap-1 text-gold-400 hover:text-white transition-colors text-xs font-semibold cursor-pointer mr-1"
-            title="NMC & Statutory Disclosures"
-          >
-            <ShieldCheck size={12} className="text-gold-400" />
-            <span className="hidden sm:inline">NMC Disclosures</span>
-            <span className="sm:hidden">NMC</span>
-          </button> */}
-
           <a
             href={`mailto:${currentEmail}`}
             className="hidden lg:flex items-center gap-1.5 text-xs text-slate-300 hover:text-amber-300 transition-colors"
@@ -226,15 +210,20 @@ export default function Navbar({
             <span>{currentEmail}</span>
           </a>
 
-          
-        </div>  
+          {/* <button
+            onClick={onOpenPortalModal}
+            className="flex items-center gap-1.5 text-slate-200 hover:text-white transition-colors text-xs sm:text-[13px] font-medium cursor-pointer"
+          >
+            <User size={13} className="text-white/80" />
+            <span>Admin Login</span>
+          </button> */}
+        </div>
       </div>
 
       {/* 2. Main Institutional Branding Header (White Background) */}
-      {!isSocietyHome && (
-        <div className="w-full bg-white relative z-30 border-b border-slate-100 shadow-sm">
-          <div className="max-w-8xl mx-auto px-3 sm:px-6 lg:px-8 py-2 sm:py-2.5">
-            <div className="flex items-center justify-between gap-2 sm:gap-4">
+      <div className="w-full bg-white relative z-30 border-b border-slate-100 shadow-sm">
+        <div className="max-w-8xl mx-auto px-3 sm:px-6 lg:px-8 py-2 sm:py-2.5">
+          <div className="flex items-center justify-between gap-2 sm:gap-4">
             
             {/* Dynamic Branding Header: Degree College vs Inter College vs Pathshala vs Society */}
             {isDegreeCollege ? (
@@ -338,21 +327,17 @@ export default function Navbar({
           </div>
         </div>
       </div>
-      )}
 
       {/* 3. Navigation Bar (Full-Width Solid Dark Navy Ribbon UI) */}
-      {(!isSocietyHome || isScrolledPastHero) && (
-        <div
-          className={`bg-[#161F4C] hidden xl:block w-full shadow-md transition-all duration-300 ease-in-out ${
-            isSocietyHome ? 'fixed top-0 left-0 right-0 z-50 shadow-xl' : 'relative z-20'
-          } ${
-            showNavRibbon
-              ? 'max-h-12 translate-y-0 overflow-visible'
-              : 'max-h-0 -translate-y-full overflow-hidden pointer-events-none'
-          }`}
-        >
+      <div
+        className={`bg-[#161F4C] hidden xl:block w-full shadow-md transition-all duration-300 ease-in-out relative z-20 ${
+          showNavRibbon
+            ? 'max-h-12 translate-y-0 overflow-visible'
+            : 'max-h-0 -translate-y-full overflow-hidden pointer-events-none'
+        }`}
+      >
         <div className="max-w-8xl mx-auto px-3 sm:px-6 lg:px-8">
-          <nav className="flex items-center justify-between text-[11px] xl:text-[11.5px] w-full">
+          <nav className="flex items-center justify-between text-xs xl:text-sm w-full">
             
             {/* A. Degree College Navigation */}
             {isDegreeCollege ? (
@@ -366,7 +351,7 @@ export default function Navbar({
                   <div className="relative" ref={institutionsRef}>
                     <button
                       onClick={() => setInstitutionsOpen(!institutionsOpen)}
-                      className={`px-2.5 xl:px-3 py-1.5 xl:py-2 text-[11px] xl:text-[11.5px] font-medium xl:font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
+                      className={`px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
                         institutionsOpen
                           ? 'bg-[#2B3A8C] text-white'
                           : 'text-white/90 hover:text-white hover:bg-[#202B6D]'
@@ -432,49 +417,49 @@ export default function Navbar({
 
                   <a
                     href="#principal"
-                    className="px-2.5 xl:px-3 py-1.5 xl:py-2 text-[11px] xl:text-[11.5px] font-medium xl:font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
+                    className="px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
                   >
                     About College
                   </a>
 
                   <a
                     href="#courses"
-                    className="px-2.5 xl:px-3 py-1.5 xl:py-2 text-[11px] xl:text-[11.5px] font-medium xl:font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
+                    className="px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
                   >
                     Courses &amp; Fees
                   </a>
 
                   <a
                     href="#admissions"
-                    className="px-2.5 xl:px-3 py-1.5 xl:py-2 text-[11px] xl:text-[11.5px] font-medium xl:font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
+                    className="px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
                   >
                     Admissions
                   </a>
 
                   <a
                     href="#facilities"
-                    className="px-2.5 xl:px-3 py-1.5 xl:py-2 text-[11px] xl:text-[11.5px] font-medium xl:font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
+                    className="px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
                   >
                     Facilities
                   </a>
 
                   <a
                     href="#governance"
-                    className="px-2.5 xl:px-3 py-1.5 xl:py-2 text-[11px] xl:text-[11.5px] font-medium xl:font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
+                    className="px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
                   >
                     Academic
                   </a>
 
                   <a
                     href="#gallery"
-                    className="px-2.5 xl:px-3 py-1.5 xl:py-2 text-[11px] xl:text-[11.5px] font-medium xl:font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
+                    className="px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
                   >
                     Gallery
                   </a>
 
                   <a
                     href="#contact"
-                    className="px-2.5 xl:px-3 py-1.5 xl:py-2 text-[11px] xl:text-[11.5px] font-medium xl:font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
+                    className="px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
                   >
                     Contact 
                   </a>
@@ -527,7 +512,7 @@ export default function Navbar({
                   <div className="relative" ref={institutionsRef}>
                     <button
                       onClick={() => setInstitutionsOpen(!institutionsOpen)}
-                      className={`px-2.5 xl:px-3 py-1.5 xl:py-2 text-[11px] xl:text-[11.5px] font-medium xl:font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
+                      className={`px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
                         institutionsOpen
                           ? 'bg-[#2B3A8C] text-white'
                           : 'text-white/90 hover:text-white hover:bg-[#202B6D]'
@@ -593,42 +578,42 @@ export default function Navbar({
 
                   <a
                     href="#principal"
-                    className="px-2.5 xl:px-3 py-1.5 xl:py-2 text-[11px] xl:text-[11.5px] font-medium xl:font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
+                    className="px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
                   >
                     About
                   </a>
 
                   <a
                     href="#streams"
-                    className="px-2.5 xl:px-3 py-1.5 xl:py-2 text-[11px] xl:text-[11.5px] font-medium xl:font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
+                    className="px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
                   >
                     Streams
                   </a>
 
                   <a
                     href="#facilities"
-                    className="px-2.5 xl:px-3 py-1.5 xl:py-2 text-[11px] xl:text-[11.5px] font-medium xl:font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
+                    className="px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
                   >
                     Labs &amp; Facilities
                   </a>
 
                   <a
                     href="#admissions"
-                    className="px-2.5 xl:px-3 py-1.5 xl:py-2 text-[11px] xl:text-[11.5px] font-medium xl:font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
+                    className="px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
                   >
                     Admissions 2026-27
                   </a>
 
                   <a
                     href="#gallery"
-                    className="px-2.5 xl:px-3 py-1.5 xl:py-2 text-[11px] xl:text-[11.5px] font-medium xl:font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
+                    className="px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
                   >
                     Gallery
                   </a>
 
                   <a
                     href="#contact"
-                    className="px-2.5 xl:px-3 py-1.5 xl:py-2 text-[11px] xl:text-[11.5px] font-medium xl:font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
+                    className="px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
                   >
                     Contact 
                   </a>
@@ -681,7 +666,7 @@ export default function Navbar({
                   <div className="relative" ref={institutionsRef}>
                     <button
                       onClick={() => setInstitutionsOpen(!institutionsOpen)}
-                      className={`px-2.5 xl:px-3 py-1.5 xl:py-2 text-[11px] xl:text-[11.5px] font-medium xl:font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
+                      className={`px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
                         institutionsOpen
                           ? 'bg-[#2B3A8C] text-white'
                           : 'text-white/90 hover:text-white hover:bg-[#202B6D]'
@@ -747,35 +732,35 @@ export default function Navbar({
 
                   <a
                     href="#mission"
-                    className="px-2.5 xl:px-3 py-1.5 xl:py-2 text-[11px] xl:text-[11.5px] font-medium xl:font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
+                    className="px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
                   >
                     Our Mission
                   </a>
 
                   <a
                     href="#programs"
-                    className="px-2.5 xl:px-3 py-1.5 xl:py-2 text-[11px] xl:text-[11.5px] font-medium xl:font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
+                    className="px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
                   >
                     Modules
                   </a>
 
                   <a
                     href="#enrollment"
-                    className="px-2.5 xl:px-3 py-1.5 xl:py-2 text-[11px] xl:text-[11.5px] font-medium xl:font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
+                    className="px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
                   >
                     Enrollment
                   </a>
 
                   <a
                     href="#gallery"
-                    className="px-2.5 xl:px-3 py-1.5 xl:py-2 text-[11px] xl:text-[11.5px] font-medium xl:font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
+                    className="px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
                   >
                     Gallery
                   </a>
 
                   <a
                     href="#contact"
-                    className="px-2.5 xl:px-3 py-1.5 xl:py-2 text-[11px] xl:text-[11.5px] font-medium xl:font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
+                    className="px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
                   >
                     Contact 
                   </a>
@@ -836,7 +821,7 @@ export default function Navbar({
                   <div className="relative" ref={institutionsRef}>
                     <button
                       onClick={() => setInstitutionsOpen(!institutionsOpen)}
-                      className={`px-2.5 xl:px-3 py-1.5 xl:py-2 text-[11px] xl:text-[11.5px] font-medium xl:font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${institutionsOpen || isInstitutionsActive
+                      className={`px-4 xl:px-4.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${institutionsOpen || isInstitutionsActive
                           ? 'bg-[#2B3A8C] text-white'
                           : 'text-white/90 hover:text-white hover:bg-[#202B6D]'
                         }`}
@@ -922,10 +907,6 @@ export default function Navbar({
                   <NavLink to="/contact" className={navLinkClass}>
                     Contact
                   </NavLink>
-
-                  <NavLink to="/mandatory-disclosures" className={navLinkClass}>
-                    NMC &amp; Disclosures
-                  </NavLink>
                 </div>
 
                 {/* <div className="flex items-center gap-2">
@@ -951,13 +932,10 @@ export default function Navbar({
           </nav>
         </div>
       </div>
-      )}
 
       {/* 4. Mobile & Tablet Navigation Drawer */}
-      {mobileMenuOpen && (!isSocietyHome || isScrolledPastHero) && (
-        <div className={`xl:hidden border-t border-slate-200 py-4 px-3 space-y-3 bg-white shadow-xl max-h-[85vh] overflow-y-auto animate-fadeIn ${
-          isSocietyHome ? 'fixed top-12 left-0 right-0 z-50' : ''
-        }`}>
+      {mobileMenuOpen && (
+        <div className="xl:hidden border-t border-slate-200 py-4 px-3 space-y-3 bg-white shadow-xl max-h-[85vh] overflow-y-auto animate-fadeIn">
           
           {isDegreeCollege ? (
             /* Degree College Mobile Drawer */
@@ -1408,14 +1386,6 @@ export default function Navbar({
                 className="px-4 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-[#161F4C] hover:text-white flex items-center gap-2"
               >
                 <Phone size={18} className="text-[#161F4C]" /> Contact
-              </NavLink>
-
-              <NavLink
-                to="/mandatory-disclosures"
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-4 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-[#161F4C] hover:text-white flex items-center gap-2"
-              >
-                <ShieldCheck size={18} className="text-emerald-600" /> NMC &amp; Statutory Disclosures
               </NavLink>
             </div>
           )}

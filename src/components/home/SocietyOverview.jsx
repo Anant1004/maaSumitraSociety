@@ -35,14 +35,14 @@ export default function SocietyOverview() {
 
       <div className="max-w-full mx-auto px-4 sm:px-8 lg:px-12 relative z-10 space-y-16">
 
-        {/* --- SOCIETY INTRODUCTION & REGISTRATION HEADER --- */}
+        {/* --- NGO INTRODUCTION & REGISTRATION HEADER --- */}
         <div className="space-y-8">
           
           {/* Top Badges */}
           <div className="text-center space-y-3">
             {/* <div className="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-navy-100 text-navy-900 text-xs font-bold uppercase tracking-wider border border-navy-200 shadow-sm">
               <Landmark size={14} className="text-gold-600 shrink-0" />
-              <span>Registered Society (Registration No. 13 • Reg. Year: 2007–08)</span>
+              <span>Registered NGO (Registration No. 13 • Reg. Year: 2007–08)</span>
               <span>•</span>
               <MapPin size={14} className="text-rose-600 shrink-0" />
               <span>Bokaro, Jharkhand</span>

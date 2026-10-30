@@ -44,7 +44,7 @@ export const collegeData = {
       seats: 420,
       description: "A comprehensive humanities program encouraging analytical thinking, cultural awareness, and literary proficiency. Choose major/minor combinations in Literature, History, Political Science, Economics, and Sociology.",
       subjects: ["Hindi Literature", "English Literature", "Political Science", "History", "Sociology", "Economics", "Geography", "Psychology"],
-      careerOptions: ["Civil Services / State Administrative Services", "Education & Teaching", "Journalism & Content Writing", "Public Administration & Social Sector Organizations", "Higher Studies (M.A., B.Ed., LL.B.)"]
+      careerOptions: ["Civil Services / State Administrative Services", "Education & Teaching", "Journalism & Content Writing", "Public Administration & NGOs", "Higher Studies (M.A., B.Ed., LL.B.)"]
     },
     {
       id: "bsc-maths",

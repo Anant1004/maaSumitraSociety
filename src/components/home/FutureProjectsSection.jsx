@@ -90,12 +90,6 @@ export default function FutureProjectsSection() {
                   {project.desc}
                 </p>
 
-                {project.category === "Community Healthcare" && (
-                  <div className="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-[11px] text-amber-300 leading-tight">
-                    <strong>Statutory Notice:</strong> Proposed healthcare facility under planning. Subject to State Essentiality Certification &amp; NMC regulatory approvals.
-                  </div>
-                )}
-
                 {/* Tags */}
                 <div className="flex flex-wrap gap-2 pt-3 border-t border-white/10">
                   {project.tags.map((tag, tIdx) => (

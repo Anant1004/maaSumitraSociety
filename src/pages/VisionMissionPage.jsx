@@ -107,7 +107,7 @@ export default function VisionMissionPage() {
           </div>
 
           <p className="text-slate-700 text-base sm:text-lg leading-relaxed font-sans">
-            To provide equal opportunities in medical and technical education to economically disadvantaged, underprivileged, and meritorious students, <span className="font-bold text-navy-950">Manju Aryan Educational and Welfare Society</span> is actively working towards establishing the following world-class institutions in the near future (formal admissions and operational launches are strictly subject to statutory permissions and regulatory approvals under the NMC Act 2019, State Government, and respective professional councils):
+            To provide equal opportunities in medical and technical education to economically disadvantaged, underprivileged, and meritorious students, <span className="font-bold text-navy-950">Manju Aryan Educational and Welfare Society</span> is actively working towards establishing the following world-class institutions in the near future:
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">

@@ -16,21 +16,11 @@ import ContactSection from '../components/home/ContactSection';
 import SecretaryMessageSection from '../components/home/SecretaryMessageSection';
 import PresidentMessageSection from '../components/home/PresidentMessageSection';
 
-export default function HomePage({ 
-  onOpenApplyModal, 
-  onOpenPortalModal, 
-  onOpenSearchModal, 
-  onOpenComplianceModal 
-}) {
+export default function HomePage({ onOpenApplyModal }) {
   return (
     <div className="space-y-0 overflow-x-hidden">
-      {/* 1. Unified Navbar & Hero Showcase Over Background Video */}
-      <Hero 
-        onOpenApplyModal={onOpenApplyModal} 
-        onOpenPortalModal={onOpenPortalModal}
-        onOpenSearchModal={onOpenSearchModal}
-        onOpenComplianceModal={onOpenComplianceModal}
-      />
+      {/* 1. Hero Showcase */}
+      <Hero onOpenApplyModal={onOpenApplyModal} />
 
       {/* 2. About Society */}
       <AboutSocietySection />

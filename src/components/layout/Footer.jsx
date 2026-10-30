@@ -11,7 +11,7 @@ import { collegeData } from '../../data/collegeData';
 import { interCollegeData } from '../../data/interCollegeData';
 import { pathshalaData } from '../../data/pathshalaData';
 
-export default function Footer({ onOpenApplyModal, onOpenPortalModal, onOpenComplianceModal }) {
+export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
   const location = useLocation();
   const currentPath = (location.pathname || '').toLowerCase();
   const isDegreeCollege = currentPath.includes('/degree-college') || currentPath.includes('degree');
@@ -177,7 +177,6 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal, onOpenComp
                 <li><a href="#facilities" className="hover:text-amber-400 hover:translate-x-1 inline-block transition-all">Laboratories &amp; Library</a></li>
                 <li><a href="#governance" className="hover:text-amber-400 hover:translate-x-1 inline-block transition-all">Academic Cells &amp; Welfare</a></li>
                 <li><a href="#gallery" className="hover:text-amber-400 hover:translate-x-1 inline-block transition-all">Campus Gallery</a></li>
-                <li><Link to="/mandatory-disclosures" className="text-amber-400 hover:text-amber-300 font-semibold hover:translate-x-1 inline-block transition-all">NMC &amp; Statutory Disclosures</Link></li>
               </ul>
             </div>
 
@@ -603,11 +602,6 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal, onOpenComp
                 <li>
                   <Link to="/gallery" className="hover:text-red-500 hover:translate-x-1 inline-block transition-all">
                     Gallery
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/mandatory-disclosures" className="text-amber-400 hover:text-amber-300 font-semibold hover:translate-x-1 inline-block transition-all">
-                    NMC &amp; Statutory Disclosures
                   </Link>
                 </li>
               </ul>
