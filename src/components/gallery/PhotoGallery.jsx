@@ -63,12 +63,12 @@ export default function PhotoGallery() {
     },
     {
       id: 5,
-      title: "Science Exhibition & Innovative Model Display",
+      title: "Educational Seminar on Child Labour & Importance of Education",
       category: "Education",
-      subCategory: "Academics",
-      image: "/assets/seminar.jpeg",
-      badgeColor: "bg-blue-600 text-white",
-      borderHover: "hover:border-blue-400"
+      subCategory: "Awareness Seminar",
+      image: "/assets/seminar.png",
+      badgeColor: "bg-amber-600 text-white",
+      borderHover: "hover:border-amber-400"
     },
     {
       id: 6,

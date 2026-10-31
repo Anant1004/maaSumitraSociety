@@ -124,7 +124,7 @@ export default function DonationSection() {
               </div>
               <h3 className="font-serif font-bold text-xl text-navy-950">2. Free Medical Camps</h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans">
-                Fund free healthcare checkups, diagnostic screening tests, and medicine distribution across rural Bokaro & Jharkhand.
+                Fund free healthcare checkups, diagnostic screening tests, and medicine distribution across rural Jharkhand.
               </p>
             </div>
             <div className="pt-2 text-xs font-semibold text-[#990000] flex items-center gap-1.5 border-t border-slate-100">

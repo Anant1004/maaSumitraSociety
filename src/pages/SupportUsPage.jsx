@@ -65,11 +65,11 @@ export default function SupportUsPage() {
       {/* Main Content Area */}
       <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16">
         
-        {/* NGO Registration Verification Banner */}
+        {/* Society Registration Verification Banner */}
         <div className="bg-navy-900 text-white rounded-3xl p-6 sm:p-8 border border-gold-500/30 shadow-2xl grid md:grid-cols-12 gap-6 items-center">
           <div className="md:col-span-8 space-y-2">
             <div className="flex items-center gap-2 text-gold-400 text-xs font-bold uppercase tracking-wider">
-              <ShieldCheck size={16} /> पंजीकृत गैर-सरकारी संस्था (Government Registered Society)
+              <ShieldCheck size={16} /> पंजीकृत संस्था (Government Registered Society)
             </div>
             <h2 className="text-xl sm:text-2xl font-serif font-bold text-white">
               {societyData.name} ({societyData.nameHindi})
@@ -78,7 +78,7 @@ export default function SupportUsPage() {
               <span>• <strong>पंजीकरण संख्या:</strong> 13</span>
               <span>• <strong>वर्ष:</strong> 2007-08</span>
               <span>• <strong>कार्यक्षेत्र:</strong> संपूर्ण झारखंड (Entire Jharkhand)</span>
-              <span>• <strong>मुख्यालय:</strong> बोकारो, झारखंड</span>
+              <span>• <strong>मुख्यालय:</strong> झारखंड</span>
             </div>
           </div>
           <div className="md:col-span-4 text-right">
@@ -138,7 +138,7 @@ export default function SupportUsPage() {
               2. चिकित्सा सेवा (Healthcare Camps)
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Fund free health checkup camps, HIV/AIDS, TB, Cancer awareness drives, and medicine distribution in rural Bokaro & Jharkhand.
+              Fund free health checkup camps, HIV/AIDS, TB, Cancer awareness drives, and medicine distribution in rural Jharkhand.
             </p>
             <ul className="space-y-2 text-xs text-slate-700 pt-2">
               <li className="flex items-center gap-2">
@@ -197,7 +197,7 @@ export default function SupportUsPage() {
                 <span className="text-gold-400 font-bold uppercase text-[11px] flex items-center gap-1.5">
                   <Landmark size={14} /> Official Society Bank Account
                 </span>
-                <span className="bg-emerald-500/20 text-emerald-300 font-mono text-[10px] px-2 py-0.5 rounded border border-emerald-500/40">Verified NGO Account</span>
+                <span className="bg-emerald-500/20 text-emerald-300 font-mono text-[10px] px-2 py-0.5 rounded border border-emerald-500/40">Verified Society Account</span>
               </div>
 
               <div className="space-y-3.5 text-xs sm:text-sm">

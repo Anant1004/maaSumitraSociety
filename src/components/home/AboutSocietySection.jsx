@@ -2,8 +2,8 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { FaShieldAlt, FaHeartbeat, FaAward } from 'react-icons/fa';
 import { fadeUp, slideLeft, slideRight } from '../../animations/variants';
-import aboutImg from '../../assets/about.jpeg';
-import rightImg from '../../assets/aboutRight.jpeg';
+import aboutImg from '../../assets/about1.png';
+import rightImg from '../../assets/about2.png';
 import { FaArrowTrendUp } from "react-icons/fa6";
 import { useNavigate } from 'react-router-dom';
 
@@ -58,7 +58,7 @@ export default function AboutSocietySection() {
 
               <div className="space-y-5 text-sm sm:text-base text-slate-700 leading-relaxed font-sans">
                 <p>
-                  <strong className="font-bold text-[#0F172A]">Manju Aryan Educational and Welfare Society</strong> (Registration No.: <strong className="font-bold text-[#0F172A]">13</strong>, Year: <strong className="font-bold text-[#0F172A]">2007–08</strong>) is a leading and reputed non-governmental organization (NGO) based in <strong className="font-bold text-[#0F172A]">Bokaro, Jharkhand</strong>. For more than one and a half decades, the Society has been working with unwavering dedication to promote higher education, empower rural youth through skill development, and improve the socio-economic conditions of underprivileged communities across both rural and urban areas of Bokaro and throughout Jharkhand. Our mission is to ensure that quality higher education is accessible to every section of society.
+                  <strong className="font-bold text-[#0F172A]">Manju Aryan Educational and Welfare Society</strong> (Registration No.: <strong className="font-bold text-[#0F172A]">13</strong>, Year: <strong className="font-bold text-[#0F172A]">2007–08</strong>) is a leading and reputed registered educational and welfare society in Jharkhand. For more than one and a half decades, the Society has been working with unwavering dedication to promote higher education, empower rural youth through skill development, and improve the socio-economic conditions of underprivileged communities across rural and urban areas throughout Jharkhand. Our mission is to ensure that quality higher education is accessible to every section of society.
                 </p>
 
                 <p>
@@ -98,7 +98,7 @@ export default function AboutSocietySection() {
                     Education & Social Welfare
                   </span>
                   <h4 className="font-serif font-bold text-lg leading-snug">
-                    Transforming Lives Across Bokaro & Jharkhand
+                    Transforming Lives Across Jharkhand
                   </h4>
                 </div>
               </div>

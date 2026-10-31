@@ -36,7 +36,7 @@ export default function LeadershipMessagesPage() {
           <p className="text-slate-300 text-sm sm:text-base max-w-3xl mx-auto leading-relaxed font-sans">
             {lang === 'hi'
               ? 'मंजू आर्यन एजुकेशनल एंड वेल्फेयर सोसाइटी के अध्यक्ष एवं सचिव का संपूर्ण विचार, विज़न एवं आधिकारिक संदेश'
-              : 'Complete official addresses and vision statements from the President and General Secretary of Manju Aryan Educational & Welfare Society.'}
+              : 'Complete official addresses and vision statements from the President and Secretary of Manju Aryan Educational & Welfare Society.'}
           </p>
           <div className="flex items-center justify-center gap-2 text-xs text-slate-400 pt-2">
             <Link to="/" className="hover:text-gold-400">Home</Link>
@@ -179,7 +179,7 @@ export default function LeadershipMessagesPage() {
               </div>
               <div className="text-center space-y-1.5">
                 <span className="inline-block px-3 py-0.5 rounded-full text-[10px] font-extrabold bg-[#F59E0B] text-navy-950 uppercase tracking-wider">
-                  {lang === 'hi' ? secretaryMessage.designation : 'General Secretary'}
+                  {lang === 'hi' ? secretaryMessage.designation : 'Secretary'}
                 </span>
                 <h3 className="font-serif font-extrabold text-xl text-white">
                   {lang === 'hi' ? secretaryMessage.authorHindi : secretaryMessage.author}

@@ -47,7 +47,7 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
                   ? 'JAC Recognized • Class 11 Admissions Open 2026-27'
                   : isPathshala
                   ? '100% Free Child Literacy • Smart Digital Primary School'
-                  : 'Social Welfare & Education • Bokaro, Jharkhand'}
+                  : 'Social Welfare & Education • Jharkhand'}
               </span>
             </span>
             <h3 className="font-serif font-bold text-xl sm:text-2xl text-white tracking-tight">
@@ -494,7 +494,7 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
                     MANJU ARYAN EDUCATIONAL &amp; WELFARE SOCIETY
                   </h4>
                   <p className="text-[11px] text-slate-400 font-medium tracking-wider uppercase mt-0.5">
-                    DUGDA, BOKARO (JHARKHAND)
+                    DUGDA (JHARKHAND)
                   </p>
                 </div>
               </Link>

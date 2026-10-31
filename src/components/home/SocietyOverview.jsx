@@ -35,14 +35,14 @@ export default function SocietyOverview() {
 
       <div className="max-w-full mx-auto px-4 sm:px-8 lg:px-12 relative z-10 space-y-16">
 
-        {/* --- NGO INTRODUCTION & REGISTRATION HEADER --- */}
+        {/* --- SOCIETY INTRODUCTION & REGISTRATION HEADER --- */}
         <div className="space-y-8">
           
           {/* Top Badges */}
           <div className="text-center space-y-3">
             {/* <div className="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-navy-100 text-navy-900 text-xs font-bold uppercase tracking-wider border border-navy-200 shadow-sm">
               <Landmark size={14} className="text-gold-600 shrink-0" />
-              <span>Registered NGO (Registration No. 13 • Reg. Year: 2007–08)</span>
+              <span>Registered Society (Registration No. 13 • Reg. Year: 2007–08)</span>
               <span>•</span>
               <MapPin size={14} className="text-rose-600 shrink-0" />
               <span>Bokaro, Jharkhand</span>
@@ -52,7 +52,7 @@ export default function SocietyOverview() {
               Manju Aryan Educational & Welfare Society
             </h2>
             <p className="text-gold-600 font-serif font-bold text-lg sm:text-xl">
-              मंजू आर्यन एजुकेशनल एंड वेल्फेयर सोसाइटी — बोकारो (झारखंड)
+              मंजू आर्यन एजुकेशनल एंड वेल्फेयर सोसाइटी
             </p>
             
             <div className="w-24 h-1.5 bg-gradient-to-r from-gold-400 via-amber-500 to-navy-800 mx-auto rounded-full" />

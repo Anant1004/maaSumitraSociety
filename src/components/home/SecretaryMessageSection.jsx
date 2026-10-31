@@ -20,15 +20,15 @@ export default function SecretaryMessageSection() {
     badgeColor: 'bg-amber-500 text-navy-950',
     titleEnglish: "Secretary's Message",
     titleHindi: "सचिव का संदेश",
-    subtitleEnglish: "Vision and message from the General Secretary of Manju Aryan Educational & Welfare Society",
+    subtitleEnglish: "Vision and message from the Secretary of Manju Aryan Educational & Welfare Society",
     subtitleHindi: "मंजू आर्यन एजुकेशनल एंड वेल्फेयर सोसाइटी के सचिव का विचार एवं संदेश",
-    author: societyData.secretaryMessage.author,
-    authorHindi: societyData.secretaryMessage.authorHindi,
-    designation: 'General Secretary',
-    designationHindi: 'महासचिव',
+    author: societyData.secretaryMessage.author || "Dhanashwar Kumar Thakur",
+    authorHindi: societyData.secretaryMessage.authorHindi || "धनेश्वर कुमार ठाकुर",
+    designation: 'Secretary',
+    designationHindi: 'सचिव',
     organization: societyData.secretaryMessage.organization,
     roleDesc: 'Social Reformer & Managing Trustee • समाज सुधारक एवं प्रबंध न्यासी',
-    image: '/profileHero1.jpg',
+    image: '/profileHero2.jfif',
     mottoEnglish: societyData.secretaryMessage.mottoEnglish,
     mottoHindi: societyData.secretaryMessage.mottoHindi,
     salutation: societyData.secretaryMessage.salutation,
@@ -114,7 +114,7 @@ export default function SecretaryMessageSection() {
 
             {/* Left Column: Leader Profile Card */}
             <div className="lg:col-span-4 flex flex-col">
-              <div className="p-6 md:p-7 rounded-3xl bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#0F172A] text-white shadow-xl border border-white/10 relative overflow-hidden flex flex-col justify-between h-full space-y-5">
+              <div className="p-6 md:p-7 rounded-3xl bg-gradient-to-br from-[#1e233f] via-[#3e4d2e] to-[#021031] text-white shadow-xl border border-white/10 relative overflow-hidden flex flex-col justify-between h-full space-y-5">
                 <div className="absolute -top-10 -right-10 w-40 h-40 bg-[#F59E0B]/15 rounded-full blur-2xl pointer-events-none" />
 
                 <div className="space-y-4">

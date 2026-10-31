@@ -286,7 +286,7 @@ export default function Navbar({
                     Manju Aryan Educational and Welfare Society
                   </span>
                   <span className="text-[10px] sm:text-xs lg:text-[13px] font-semibold text-slate-600 tracking-wide truncate sm:whitespace-normal">
-                    Bokaro, Jharkhand • Reg. No. 13 (2007-08)
+                    Reg. No. 13 (2007-08)
                   </span>
                 </div>
               </Link>

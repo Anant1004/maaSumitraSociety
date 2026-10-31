@@ -9,7 +9,7 @@ export const societyData = {
   registrationNo: "13",
   registrationYear: "2007-08",
   jurisdiction: "Entire Jharkhand (संपूर्ण झारखंड)",
-  location: "Bokaro, Jharkhand (बोकारो, झारखंड)",
+  location: "Jharkhand (झारखंड)",
   establishedYear: "2007–08",
   headquarters: "Main Office Campus, Bokaro, Jharkhand - 827001",
   email: "info@maasumitrasociety.edu.in",
@@ -23,7 +23,7 @@ export const societyData = {
     registrationNo: "13",
     registrationYear: "2007-08",
     jurisdiction: "संपूर्ण झारखंड (Entire Jharkhand)",
-    location: "बोकारो (झारखंड)",
+    location: "झारखंड",
     slogan: "शिक्षित समाज, सशक्त राष्ट्र",
     sloganEnglish: "An Educated Society, An Empowered Nation",
     tagline: "शिक्षा, चिकित्सा और जनकल्याण को समर्पित एक नाम एवं गौरवशाली सफर",
@@ -34,22 +34,22 @@ export const societyData = {
   // Governing Body Committee Members (संस्था की कार्यकारिणी समिति)
   governingBody: [
     {
-      name: "Dr. Kamleah Thakur",
-      nameHindi: "डॉ0 कमलेह ठाकुर",
+      name: "Akhilanad Prasad",
+      nameHindi: "अखिलानंद प्रसाद",
       designation: "President (अध्यक्ष)",
-      role: "Eminent Educationist & Social Visionary"
+      role: "Eminent Educationist and Social Visionary"
     },
     {
-     name: "Dr. Kamleah Thakur",
-      nameHindi: "डॉ0 कमलेह ठाकुर",
+      name: "Dhanashwar Kumar Thakur",
+      nameHindi: "धनेश्वर कुमार ठाकुर",
       designation: "Secretary (सचिव)",
-      role: "Social Reformer & Managing Trustee"
+      role: "Social Reformer and Managing Trustee"
     },
     {
-     name: "Dr. Kamleah Thakur",
-      nameHindi: "डॉ0 कमलेह ठाकुर",
-      designation: "Treasurer (कोषाध्यक्ष)",
-      role: "Financial Administrator & Trustee"
+      name: "Dr. Kamlesh Thakur",
+      nameHindi: "डॉ. कमलेश ठाकुर",
+      designation: "Founder and Chief Patron (संस्थापक)",
+      role: "Visionary Founder and Academic Director"
     }
   ],
 
@@ -69,10 +69,10 @@ export const societyData = {
     title: "Introduction (हमारा परिचय)",
     regNo: "Registration No. 13",
     regYear: "2007–08",
-    location: "Bokaro, Jharkhand",
+    location: "Jharkhand",
     paragraphs: [
-      "Manju Aryan Educational & Welfare Society (Registration No. 13, Registration Year: 2007–08) is a leading and reputed non-governmental organization (NGO) based in Bokaro, Jharkhand.",
-      "मंजू आर्यन एजुकेशनल एंड वेल्फेयर सोसाइटी (पंजीकरण संख्या: 13, वर्ष: 2007-08) बोकारो, झारखंड में स्थित एक अग्रणी और प्रतिष्ठित गैर-सरकारी संस्था है। पिछले डेढ़ दशक से अधिक समय से हमारी संस्था बोकारो और पूरे झारखंड के ग्रामीण और शहरी क्षेत्रों में उच्च शिक्षा के प्रसार, ग्रामीण युवाओं के कौशल विकास और वंचित वर्गों के सामाजिक-आर्थिक उत्थान के लिए एवं समाज के हर वर्ग तक उच्च एवं गुणवत्तापूर्ण शिक्षा पहुँचाने के लिए निरंतर पूरी प्रतिबद्धता के साथ कार्य कर रही है।",
+      "Manju Aryan Educational & Welfare Society (Registration No. 13, Registration Year: 2007–08) is a leading and reputed registered educational and welfare society based in Jharkhand.",
+      "मंजू आर्यन एजुकेशनल एंड वेल्फेयर सोसाइटी (पंजीकरण संख्या: 13, वर्ष: 2007-08) झारखंड में स्थित एक अग्रणी और प्रतिष्ठित पंजीकृत शैक्षणिक एवं जनकल्याणकारी संस्था है। पिछले डेढ़ दशक से अधिक समय से हमारी संस्था पूरे झारखंड के ग्रामीण और शहरी क्षेत्रों में उच्च शिक्षा के प्रसार, ग्रामीण युवाओं के कौशल विकास और वंचित वर्गों के सामाजिक-आर्थिक उत्थान के लिए एवं समाज के हर वर्ग तक उच्च एवं गुणवत्तापूर्ण शिक्षा पहुँचाने के लिए निरंतर पूरी प्रतिबद्धता के साथ कार्य कर रही है।",
       "यह संस्था न केवल शिक्षा के क्षेत्र में, बल्कि पर्यावरण संरक्षण एवं स्वास्थ्य के क्षेत्र में एड्स, टीबी, कैंसर, कुष्ठ एवं अन्य असाध्य रोगों के लिए महत्वपूर्ण कार्य कर रही है। इसके अलावा अनाथालय, वृद्धाश्रम, गौशाला, स्वास्थ्य एवं शिक्षा के क्षेत्र में अनेक प्रस्तावित योजनाएँ हैं, जो निकट भविष्य में आप सभी के सहयोग से समाज के गरीब, असहाय, पिछड़े एवं वंचित वर्गों के लिए समर्पित होंगी।",
       "हमारा दृढ़ विश्वास है कि 'शिक्षा और स्वास्थ्य ही समाज में वास्तविक और स्थाई बदलाव ला सकते हैं।' (Education and Healthcare are the true foundations of lasting social transformation). Guided by this vision, the organization works tirelessly to expand access to quality education, healthcare, and community welfare programs across Jharkhand."
     ],
@@ -81,8 +81,8 @@ export const societyData = {
 
   secretaryMessage: {
     title: "Secretary’s Message (सचिव का संदेश)",
-    author: "Dr. Kamlesh Thakur",
-    authorHindi: "डॉ. कमलेश ठाकुर",
+    author: "Dhanashwar Kumar Thakur",
+    authorHindi: "धनेश्वर कुमार ठाकुर",
     designation: "Secretary (सचिव)",
     organization: "Manju Aryan Educational & Welfare Society",
     salutation: "Dear Friends, Well-wishers, and Respected Members of the Society,",
@@ -96,7 +96,7 @@ export const societyData = {
       "आइए, हम सब मिलकर एक ऐसे समावेशी और समृद्ध समाज का निर्माण करें जहाँ हर व्यक्ति को आगे बढ़ने का समान अवसर मिले।"
     ],
     paragraphsEnglish: [
-      "It is a matter of immense pride and privilege for me to connect with you as the General Secretary of the 'Manju Aryan Educational & Welfare Society'. The core mission of our society is to provide quality education, accessible healthcare, and means of self-reliance to every section of society, especially the underprivileged and needy families.",
+      "It is a matter of immense pride and privilege for me to connect with you as the Secretary of the 'Manju Aryan Educational & Welfare Society'. The core mission of our society is to provide quality education, accessible healthcare, and means of self-reliance to every section of society, especially the underprivileged and needy families.",
       "We firmly believe that education is not just about learning letters, but the most powerful medium for character building and driving positive social change. Guided by this vision, through our comprehensive educational programs and community initiatives, we are empowering the youth with quality education and skill development, preparing them for future challenges. Our Society is deeply committed to fostering an inclusive learning environment that ensures the holistic development of our students.",
       "This journey would not have been possible without the selfless support and dedication of our board members, faculty, volunteers, and donors. Your trust is our greatest strength. We stand fully committed to expanding our horizons and realizing this grand educational and social vision.",
       "Let us join hands to build an inclusive and prosperous society where every individual has an equal opportunity to thrive."
@@ -110,8 +110,8 @@ export const societyData = {
 
   presidentMessage: {
     title: "President’s Message (अध्यक्ष का संदेश)",
-    author: "Dr. Kamlesh Thakur",
-    authorHindi: "डॉ. कमलेश ठाकुर",
+    author: "Akhilanad Prasad",
+    authorHindi: "अखिलानंद प्रसाद",
     designation: "President (अध्यक्ष)",
     organization: "Manju Aryan Educational & Welfare Society",
     salutation: "Dear Students, Parents, and Esteemed Members of the Community,",
@@ -240,7 +240,7 @@ export const societyData = {
   ],
 
   milestones: [
-    { year: "2007–08", title: "Society Registration & Foundation", desc: "Establishment and official registration of Manju Aryan Educational & Welfare Society (Reg. No. 13) in Bokaro, Jharkhand." },
+    { year: "2007–08", title: "Society Registration & Foundation", desc: "Establishment and official registration of Manju Aryan Educational & Welfare Society (Reg. No. 13) in Jharkhand." },
     { year: "2010", title: "Secondary Education Initiative", desc: "Expanding educational accessibility and secondary learning for students in rural and semi-urban Bokaro." },
     { year: "2015", title: "Higher Education & Distance Learning Expansion", desc: "Initiated higher learning and recognized state open university distance learning modules close to home." },
     { year: "2018", title: "Public Healthcare & Environment Drives", desc: "Initiated statewide awareness and support campaigns for AIDS, TB, Cancer, Leprosy, and tree plantation conservation." },

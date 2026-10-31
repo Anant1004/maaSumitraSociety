@@ -119,6 +119,7 @@ export default function App() {
         <Footer 
           onOpenApplyModal={() => handleOpenApplyModal()}
           onOpenPortalModal={() => setIsPortalModalOpen(true)}
+
         />
 
         {/* Global Interactive Modals */}
@@ -140,6 +141,8 @@ export default function App() {
           onScrollToSection={() => {}}
           onOpenApplyModal={(course) => handleOpenApplyModal(course)}
         />
+
+        
 
         {/* Global Floating Action Bar */}
         <FloatingActions />

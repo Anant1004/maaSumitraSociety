@@ -156,7 +156,7 @@ export const LEADERSHIP = {
   },
   secretary: {
     name: "Dr. Suman Aryan",
-    title: "General Secretary",
+    title: "Secretary",
     credentials: "Ph.D. in Social Work & Educational Governance",
     image: "/assets/aboutRight.jpeg",
     message: "Our Society is rooted in the belief that academic growth must walk hand-in-hand with social accountability. Whether it is providing full fee waivers for meritorious girl students, conducting free rural eye-testing camps, or running vocational centers for women, every step we take is designed to uplift families. I invite students, parents, and benefactors to join hands with us in this noble mission of holistic community transformation.",

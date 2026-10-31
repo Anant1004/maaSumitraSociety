@@ -188,7 +188,7 @@ export default function PresidentMessageSection() {
                     {lang === 'hi' ? presidentMessage.valedictionHindi : presidentMessage.valedictionEnglish}
                   </p>
                   <p className="font-serif font-bold text-base text-navy-950 mt-0.5">
-                    [{lang === 'hi' ? presidentMessage.authorHindi : presidentMessage.author}]
+                    {lang === 'hi' ? presidentMessage.authorHindi : presidentMessage.author}
                   </p>
                   <p className="text-xs text-red-700 font-semibold">
                     {lang === 'hi' ? presidentMessage.designation : 'President'}, Manju Aryan Educational & Welfare Society

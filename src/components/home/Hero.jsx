@@ -19,35 +19,42 @@ export default function Hero({ onOpenApplyModal, onScrollToSection }) {
     {
       id: 1,
       name: "Manju Aryan Educational & Welfare Society",
-      subTitle: "Bokaro, Jharkhand",
-      slogan: "Registered NGO • Reg. No. 13 (2007–08)",
+      slogan: "Registered Society • Reg. No. 13 (2007–08)",
       tagline: "A premier educational and social welfare society advancing quality school & higher education, student scholarships, and healthcare initiatives across Jharkhand.",
-      badge: "पंजीकरण संख्या: 13 (वर्ष: 2007-08) • बोकारो, झारखंड",
+      badge: "पंजीकरण संख्या: 13 (वर्ष: 2007-08)",
       image: "/profileHero1.jpg",
       cardTitle: "Manju Aryan Educational & Welfare Society",
-      cardSubtitle: "Registered NGO • Bokaro, Jharkhand"
+      cardSubtitle: "Registered Society"
     },
     {
       id: 2,
-      name: "Healthcare, Medical Camps & Disease Awareness",
-      subTitle: "Bokaro & Across Jharkhand",
-      slogan: "Public Health Relief • Preventive Care",
-      tagline: "Dedicated to holistic public health through free medical checkups, diagnostic camps, and active awareness drives for TB, Cancer, and Leprosy.",
-      badge: "जन-स्वास्थ्य एवं चिकित्सा सेवा अभियान • झारखंड",
-      image: "/profileHero4.jpg",
-      cardTitle: "Healthcare & Medical Camps",
-      cardSubtitle: "Free Health Checkups & Community Relief"
+      name: "Founder of the Society",
+      slogan: "Dr. Kamlesh Thakur • संस्थापक एवं मुख्य संरक्षक",
+      tagline: "Visionary educationist and founder of Manju Aryan Educational & Welfare Society, dedicated to expanding higher learning opportunities, student scholarships, and social welfare across Jharkhand.",
+      badge: "संस्थापक • Founder of Society",
+      image: "/profileHero1.jpg",
+      cardTitle: "Dr. Kamlesh Thakur",
+      cardSubtitle: "Founder of Society"
     },
     {
       id: 3,
-      name: "Women Empowerment & Skill Development",
-      subTitle: "Bokaro, Jharkhand",
-      slogan: "Self-Reliance • Inclusive Growth",
-      tagline: "Empowering rural women and youth through vocational training programs, digital literacy, and self-help initiatives for lasting economic self-reliance.",
-      badge: "महिला सशक्तिकरण एवं स्वावलंबन • बोकारो",
-      image: "/profileHero3.jpg",
-      cardTitle: "Women Empowerment & Skills",
-      cardSubtitle: "Vocational Training & Self-Reliance"
+      name: "President of the Society",
+      slogan: "Akhilanad Prasad • अध्यक्षीय विजन एवं मार्गदर्शन",
+      tagline: "Steering academic governance, progressive institution building, and holistic education to empower students with knowledge, moral values, and future leadership skills.",
+      badge: "अध्यक्ष • President of Society",
+      image: "/profileHero2.jfif",
+      cardTitle: "Dr. Akhilanad Prasad",
+      cardSubtitle: "President of Society"
+    },
+    {
+      id: 4,
+      name: "Secretary of the Society",
+      slogan: "Dhanashwar Kumar Thakur • सचिव एवं प्रशासनिक नेतृत्व",
+      tagline: "Leading grassroots administrative execution across degree colleges, intermediate schooling, free child literacy, and comprehensive community welfare programs across Jharkhand.",
+      badge: "सचिव • Secretary",
+      image: "/profileHero3.jfif",
+      cardTitle: "Dr. Dhanashwar kumar Thakur",
+      cardSubtitle: "Secretary of Society"
     }
   ];
 
@@ -124,7 +131,7 @@ export default function Hero({ onOpenApplyModal, onScrollToSection }) {
             {/* Slogan / Location Sub-kicker in warm orange */}
             <div>
               <p className="text-[#8e0604] font-bold text-sm sm:text-base md:text-lg tracking-wide">
-                {activeSlide.slogan} • {activeSlide.subTitle}
+                {activeSlide.slogan} 
               </p>
             </div>
 
