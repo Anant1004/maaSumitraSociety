@@ -592,11 +592,11 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
                     Admissions 2026-27
                   </Link>
                 </li> */}
-                <li>
+                {/* <li>
                   <Link to="/facilities" className="hover:text-red-500 hover:translate-x-1 inline-block transition-all">
                     Facilities &amp; Campus
                   </Link>
-                </li>
+                </li> */}
                 <li>
                   <Link to="/gallery" className="hover:text-red-500 hover:translate-x-1 inline-block transition-all">
                     Gallery

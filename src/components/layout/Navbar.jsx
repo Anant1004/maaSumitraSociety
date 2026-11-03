@@ -469,12 +469,12 @@ export default function Navbar({
                     Admissions
                   </a>
 
-                  <a
+                  {/* <a
                     href="#facilities"
                     className="px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
                   >
                     Facilities
-                  </a>
+                  </a> */}
 
                   <a
                     href="#governance"
@@ -622,12 +622,12 @@ export default function Navbar({
                     Streams
                   </a>
 
-                  <a
+                  {/* <a
                     href="#facilities"
                     className="px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
                   >
                     Labs &amp; Facilities
-                  </a>
+                  </a> */}
 
                   <a
                     href="#admissions"
@@ -923,9 +923,9 @@ export default function Navbar({
                     Admissions
                   </NavLink> */}
 
-                  <NavLink to="/facilities" className={navLinkClass}>
+                  {/* <NavLink to="/facilities" className={navLinkClass}>
                     Facilities
-                  </NavLink>
+                  </NavLink> */}
 
                   <NavLink to="/gallery" className={navLinkClass}>
                     Gallery
@@ -1081,13 +1081,13 @@ export default function Navbar({
                 <GraduationCap size={18} className="text-[#161F4C]" /> Admissions 2026-27
               </a>
 
-              <a
+              {/* <a
                 href="#facilities"
                 onClick={() => setMobileMenuOpen(false)}
                 className="px-4 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-[#161F4C] hover:text-white flex items-center gap-2"
               >
                 <Award size={18} className="text-[#161F4C]" /> Campus Facilities
-              </a>
+              </a> */}
 
               <a
                 href="#governance"
@@ -1197,13 +1197,13 @@ export default function Navbar({
                 <Atom size={18} className="text-[#161F4C]" /> Streams (I.Sc / I.Com / I.A)
               </a>
 
-              <a
+              {/* <a
                 href="#facilities"
                 onClick={() => setMobileMenuOpen(false)}
                 className="px-4 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-[#161F4C] hover:text-white flex items-center gap-2"
               >
                 <Award size={18} className="text-[#161F4C]" /> Practical Labs &amp; Facilities
-              </a>
+              </a> */}
 
               <a
                 href="#admissions"
@@ -1427,13 +1427,13 @@ export default function Navbar({
                 <GraduationCap size={18} className="text-[#161F4C]" /> Admissions
               </NavLink> */}
 
-              <NavLink
+              {/* <NavLink
                 to="/facilities"
                 onClick={() => setMobileMenuOpen(false)}
                 className="px-4 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-[#161F4C] hover:text-white flex items-center gap-2"
               >
                 <Award size={18} className="text-[#161F4C]" /> Facilities
-              </NavLink>
+              </NavLink> */}
 
               <NavLink
                 to="/gallery"

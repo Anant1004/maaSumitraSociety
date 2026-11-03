@@ -16,7 +16,7 @@ import InterCollegePage from './pages/InterCollegePage';
 import PathshalaPage from './pages/PathshalaPage';
 // import CoursesPage from './pages/CoursesPage';
 // import AdmissionsPage from './pages/AdmissionsPage';
-import FacilitiesPage from './pages/FacilitiesPage';
+// import FacilitiesPage from './pages/FacilitiesPage';
 import NoticesPage from './pages/NoticesPage';
 import GalleryPage from './pages/GalleryPage';
 import ContactPage from './pages/ContactPage';
@@ -94,10 +94,10 @@ export default function App() {
               path="/admissions" 
               element={<AdmissionsPage onOpenApplyModal={(c) => handleOpenApplyModal(c)} />} 
             /> */}
-            <Route 
+            {/* <Route 
               path="/facilities" 
               element={<FacilitiesPage />} 
-            />
+            /> */}
             <Route 
               path="/notices" 
               element={<NoticesPage />} 
