@@ -1,11 +1,11 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { 
-  Building2, GraduationCap, Phone, Mail, 
+import {
+  Building2, GraduationCap, Phone, Mail,
   MapPin, ShieldCheck, ArrowUp, Clock, Award, BookOpen, Heart
 } from 'lucide-react';
-import { 
-  FaFacebookF, FaTwitter, FaLinkedinIn, FaInstagram, FaYoutube 
+import {
+  FaFacebookF, FaTwitter, FaLinkedinIn, FaInstagram, FaYoutube
 } from 'react-icons/fa';
 import { collegeData } from '../../data/collegeData';
 import { interCollegeData } from '../../data/interCollegeData';
@@ -24,74 +24,72 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
 
   return (
     <footer className="bg-[#0B1028] text-slate-200 border-t border-white/10 relative overflow-hidden font-sans">
-      
+
       {/* 1. Top Call-to-Action Banner */}
       <div className="bg-[#0e163856] py-8 px-4 sm:px-8 border-b border-white/5 relative">
         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-6 relative z-10">
-          
+
           <div className="space-y-1.5 text-center lg:text-left">
-            <span className={`inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider border ${
-              isPathshala 
-                ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' 
-                : isDegreeCollege 
-                ? 'bg-red-500/15 text-red-300 border-red-500/30' 
-                : isInterCollege 
-                ? 'bg-blue-500/15 text-blue-300 border-blue-500/30' 
-                : 'bg-amber-500/15 text-amber-300 border-amber-500/25'
-            }`}>
+            <span className={`inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider border ${isPathshala
+                ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                : isDegreeCollege
+                  ? 'bg-red-500/15 text-red-300 border-red-500/30'
+                  : isInterCollege
+                    ? 'bg-blue-500/15 text-blue-300 border-blue-500/30'
+                    : 'bg-amber-500/15 text-amber-300 border-amber-500/25'
+              }`}>
               {isPathshala ? <Heart size={13} className="text-emerald-400" /> : <ShieldCheck size={13} className="text-amber-400" />}
               <span>
-                {isDegreeCollege 
+                {isDegreeCollege
                   ? 'BBMKU Affiliated • UG Admissions Active 2026-27'
                   : isInterCollege
-                  ? 'JAC Recognized • Class 11 Admissions Open 2026-27'
-                  : isPathshala
-                  ? '100% Free Child Literacy • Smart Digital Primary School'
-                  : 'Social Welfare & Education • Jharkhand'}
+                    ? 'JAC Recognized • Class 11 Admissions Open 2026-27'
+                    : isPathshala
+                      ? '100% Free Child Literacy • Smart Digital Primary School'
+                      : 'Social Welfare & Education • Jharkhand'}
               </span>
             </span>
             <h3 className="font-serif font-bold text-xl sm:text-2xl text-white tracking-tight">
-              {isDegreeCollege 
+              {isDegreeCollege
                 ? 'Begin Your Higher Education at Maa Sumitra Thakur Degree College'
                 : isInterCollege
-                ? 'Shape Your Career with Premier Intermediate (+2) Education'
-                : isPathshala
-                ? 'Empowering Young Minds at Maa Sumitra Ki Pathshala'
-                : 'Empowering Society Through Education & Welfare'}
+                  ? 'Shape Your Career with Premier Intermediate (+2) Education'
+                  : isPathshala
+                    ? 'Empowering Young Minds at Maa Sumitra Ki Pathshala'
+                    : 'Empowering Society Through Education & Welfare'}
             </h3>
             <p className="text-xs text-slate-300 max-w-2xl">
-              {isDegreeCollege 
+              {isDegreeCollege
                 ? 'Apply online for B.A., B.Sc., B.Com., and Professional Degree programs with scholarships and comprehensive placement support.'
                 : isInterCollege
-                ? 'Apply for Intermediate in Science (I.Sc.), Commerce (I.Com.), and Arts (I.A.) under Jharkhand Academic Council (JAC).'
-                : isPathshala
-                ? 'Providing completely free primary schooling, smart audio-visual digital classrooms, books, uniform kits, and daily nutrition in Bokaro.'
-                : 'Join hands with Manju Aryan Educational & Welfare Society in our mission to promote quality education, healthcare relief, and community welfare.'}
+                  ? 'Apply for Intermediate in Science (I.Sc.), Commerce (I.Com.), and Arts (I.A.) under Jharkhand Academic Council (JAC).'
+                  : isPathshala
+                    ? 'Providing completely free primary schooling, smart audio-visual digital classrooms, books, uniform kits, and daily nutrition in Bokaro.'
+                    : 'Join hands with Manju Aryan Educational & Welfare Society in our mission to promote quality education, healthcare relief, and community welfare.'}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
             <button
               onClick={onOpenApplyModal}
-              className={`font-bold px-5 py-2.5 rounded-xl text-xs uppercase tracking-wider shadow-md flex items-center gap-2 cursor-pointer transition-transform hover:scale-105 ${
-                isPathshala 
-                  ? 'bg-emerald-400 hover:bg-emerald-300 text-slate-950' 
-                  : isDegreeCollege 
-                  ? 'bg-red-600 hover:bg-red-500 text-white' 
-                  : isInterCollege 
-                  ? 'bg-blue-600 hover:bg-blue-500 text-white' 
-                  : 'bg-amber-500 hover:bg-amber-400 text-slate-950'
-              }`}
+              className={`font-bold px-5 py-2.5 rounded-xl text-xs uppercase tracking-wider shadow-md flex items-center gap-2 cursor-pointer transition-transform hover:scale-105 ${isPathshala
+                  ? 'bg-emerald-400 hover:bg-emerald-300 text-slate-950'
+                  : isDegreeCollege
+                    ? 'bg-red-600 hover:bg-red-500 text-white'
+                    : isInterCollege
+                      ? 'bg-blue-600 hover:bg-blue-500 text-white'
+                      : 'bg-amber-500 hover:bg-amber-400 text-slate-950'
+                }`}
             >
               <GraduationCap size={15} />
               <span>
-                {isDegreeCollege 
-                  ? 'Apply for Degree' 
-                  : isInterCollege 
-                  ? 'Apply Class 11' 
-                  : isPathshala 
-                  ? 'Free Child Admission' 
-                  : 'Support Society'}
+                {isDegreeCollege
+                  ? 'Apply for Degree'
+                  : isInterCollege
+                    ? 'Apply Class 11'
+                    : isPathshala
+                      ? 'Free Child Admission'
+                      : 'Support Society'}
               </span>
             </button>
             <button
@@ -108,7 +106,7 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
 
       {/* 2. Main 4-Column Footer Section */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
-        
+
         {/* ========================================================================= */}
         {/* CASE A: DEGREE COLLEGE DEDICATED FOOTER                                    */}
         {/* ========================================================================= */}
@@ -190,8 +188,8 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
 
               <ul className="space-y-2.5 text-xs text-slate-300">
                 <li>
-                  <button 
-                    onClick={onOpenPortalModal} 
+                  <button
+                    onClick={onOpenPortalModal}
                     className="hover:text-amber-400 hover:translate-x-1 inline-block transition-all text-left cursor-pointer font-medium text-white/90"
                   >
                     Student &amp; Applicant Login
@@ -359,7 +357,7 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
               <Link to="/pathshala" className="flex items-center gap-3.5 group">
                 <div className="w-13 h-13 rounded-full bg-white p-1 flex items-center justify-center shrink-0 border-2 border-emerald-500/40 group-hover:border-emerald-400 transition-colors shadow-md overflow-hidden">
                   <img
-                    src="/paathshala.jpg"
+                    src="/paathshala.jpeg"
                     alt="Maa Sumitra Ki Pathshala"
                     className="w-full h-full object-contain rounded-full"
                   />
@@ -430,8 +428,8 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
 
               <ul className="space-y-2.5 text-xs text-slate-300">
                 <li>
-                  <button 
-                    onClick={onOpenApplyModal} 
+                  <button
+                    onClick={onOpenApplyModal}
                     className="hover:text-emerald-400 hover:translate-x-1 inline-block transition-all text-left cursor-pointer font-medium text-white/90"
                   >
                     Free Child Admission Form
@@ -511,46 +509,46 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
 
               {/* Social Media Round Icons */}
               <div className="flex items-center gap-2.5 pt-1">
-                <a 
-                  href="https://facebook.com" 
-                  target="_blank" 
-                  rel="noreferrer" 
+                <a
+                  href="https://facebook.com"
+                  target="_blank"
+                  rel="noreferrer"
                   className="w-8 h-8 rounded-full bg-white/5 hover:bg-[#B91C1C] hover:text-white text-slate-300 flex items-center justify-center transition-all border border-white/10"
                   aria-label="Facebook"
                 >
                   <FaFacebookF className="text-xs" />
                 </a>
-                <a 
-                  href="https://twitter.com" 
-                  target="_blank" 
-                  rel="noreferrer" 
+                <a
+                  href="https://twitter.com"
+                  target="_blank"
+                  rel="noreferrer"
                   className="w-8 h-8 rounded-full bg-white/5 hover:bg-[#B91C1C] hover:text-white text-slate-300 flex items-center justify-center transition-all border border-white/10"
                   aria-label="Twitter"
                 >
                   <FaTwitter className="text-xs" />
                 </a>
-                <a 
-                  href="https://linkedin.com" 
-                  target="_blank" 
-                  rel="noreferrer" 
+                <a
+                  href="https://linkedin.com"
+                  target="_blank"
+                  rel="noreferrer"
                   className="w-8 h-8 rounded-full bg-white/5 hover:bg-[#B91C1C] hover:text-white text-slate-300 flex items-center justify-center transition-all border border-white/10"
                   aria-label="LinkedIn"
                 >
                   <FaLinkedinIn className="text-xs" />
                 </a>
-                <a 
-                  href="https://instagram.com" 
-                  target="_blank" 
-                  rel="noreferrer" 
+                <a
+                  href="https://instagram.com"
+                  target="_blank"
+                  rel="noreferrer"
                   className="w-8 h-8 rounded-full bg-white/5 hover:bg-[#B91C1C] hover:text-white text-slate-300 flex items-center justify-center transition-all border border-white/10"
                   aria-label="Instagram"
                 >
                   <FaInstagram className="text-xs" />
                 </a>
-                <a 
-                  href="https://youtube.com" 
-                  target="_blank" 
-                  rel="noreferrer" 
+                <a
+                  href="https://youtube.com"
+                  target="_blank"
+                  rel="noreferrer"
                   className="w-8 h-8 rounded-full bg-white/5 hover:bg-[#B91C1C] hover:text-white text-slate-300 flex items-center justify-center transition-all border border-white/10"
                   aria-label="YouTube"
                 >
@@ -618,8 +616,8 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
 
               <ul className="space-y-2.5 text-xs text-slate-300">
                 <li>
-                  <button 
-                    onClick={onOpenPortalModal} 
+                  <button
+                    onClick={onOpenPortalModal}
                     className="hover:text-red-500 hover:translate-x-1 inline-block transition-all text-left cursor-pointer"
                   >
                     Student &amp; Applicant Login
@@ -646,9 +644,9 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
                   </Link>
                 </li>
                 <li>
-                  <a 
-                    href="#anti-ragging" 
-                    onClick={(e) => { e.preventDefault(); alert("Zero-tolerance anti-ragging policy strictly implemented across all campuses."); }} 
+                  <a
+                    href="#anti-ragging"
+                    onClick={(e) => { e.preventDefault(); alert("Zero-tolerance anti-ragging policy strictly implemented across all campuses."); }}
                     className="hover:text-red-500 hover:translate-x-1 inline-block transition-all"
                   >
                     Anti-Ragging &amp; Grievance
@@ -704,24 +702,24 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left">
           <p>
             © {new Date().getFullYear()}{' '}
-            {isDegreeCollege 
-              ? 'MAA SUMITRA THAKUR DEGREE COLLEGE' 
-              : isInterCollege 
-              ? 'CHHOTANAGPUR INTER COLLEGE' 
-              : isPathshala
-              ? 'MAA SUMITRA KI PATHSHALA'
-              : 'MANJU ARYAN EDUCATIONAL & WELFARE SOCIETY'}. All Rights Reserved.
+            {isDegreeCollege
+              ? 'MAA SUMITRA THAKUR DEGREE COLLEGE'
+              : isInterCollege
+                ? 'CHHOTANAGPUR INTER COLLEGE'
+                : isPathshala
+                  ? 'MAA SUMITRA KI PATHSHALA'
+                  : 'MANJU ARYAN EDUCATIONAL & WELFARE SOCIETY'}. All Rights Reserved.
           </p>
-          
+
           <div className="flex items-center gap-4 text-xs">
             <span className="text-slate-400">
-              {isDegreeCollege 
-                ? 'Affiliated to BBMKU Dhanbad • Estd. by MAEWS' 
+              {isDegreeCollege
+                ? 'Affiliated to BBMKU Dhanbad • Estd. by MAEWS'
                 : isInterCollege
-                ? 'Recognized by JAC Ranchi • Intermediate'
-                : isPathshala
-                ? 'Smart Digital & Free Child Literacy Initiative • Estd. by MAEWS'
-                : 'Designed for Academic Excellence'}
+                  ? 'Recognized by JAC Ranchi • Intermediate'
+                  : isPathshala
+                    ? 'Smart Digital & Free Child Literacy Initiative • Estd. by MAEWS'
+                    : 'Designed for Academic Excellence'}
             </span>
             <span>•</span>
             <button

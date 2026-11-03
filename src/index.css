@@ -26,7 +26,8 @@
   --color-gold-900: #78350f;
   --color-gold-950: #451a03;
 
-  --font-serif: "Merriweather", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-serif: "Merriweather", "Noto Serif Devanagari", "Martel", "Mangal", "Kokila", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-hindi: "Noto Serif Devanagari", "Martel", "Mangal", "Kokila", "Utsaah", serif;
   --font-display: "Cinzel", Georgia, serif;
 
   --shadow-gold-glow: 0 0 25px rgba(245, 158, 11, 0.4);
@@ -218,4 +219,35 @@
     margin: 0;
     padding: 20px;
   }
+}
+
+/* Dedicated Hindi Typography */
+.font-hindi, [lang="hi"] {
+  font-family: 'Noto Serif Devanagari', 'Martel', 'Mangal', 'Kokila', 'Utsaah', serif;
+}
+
+/* Google Translate Overrides & UI Cleanup */
+.goog-te-banner-frame {
+  display: none !important;
+}
+
+body {
+  top: 0px !important;
+  position: static !important;
+}
+
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.goog-tooltip,
+.goog-tooltip:hover {
+  display: none !important;
+}
+
+.goog-text-highlight {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+iframe.skiptranslate {
+  display: none !important;
 }

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  Heart, GraduationCap, HeartPulse, Users, ShieldCheck, 
+import {
+  Heart, GraduationCap, HeartPulse, Users, ShieldCheck,
   Award, CheckCircle2, Copy, Check, ArrowRight, Landmark, Mail, Phone, MapPin, QrCode, Sparkles
 } from 'lucide-react';
 import { societyData } from '../data/societyData';
@@ -26,12 +26,12 @@ export default function SupportUsPage() {
 
   return (
     <div className="space-y-0 bg-slate-50 min-h-screen">
-      
+
       {/* Page Header Banner */}
       <div className="bg-navy-950 text-white py-16 sm:py-20 px-4 border-b border-navy-800 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="max-w-7xl mx-auto space-y-4 text-center relative z-10">
-          
+
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/20 text-gold-400 text-xs sm:text-sm font-bold uppercase tracking-widest border border-gold-500/30">
             <Heart size={16} className="text-rose-400 fill-rose-400 animate-pulse" />
             <span>PAGE 4: DONATE / SUPPORT US (योगदान दें)</span>
@@ -64,7 +64,7 @@ export default function SupportUsPage() {
 
       {/* Main Content Area */}
       <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16">
-        
+
         {/* Society Registration Verification Banner */}
         <div className="bg-navy-900 text-white rounded-3xl p-6 sm:p-8 border border-gold-500/30 shadow-2xl grid md:grid-cols-12 gap-6 items-center">
           <div className="md:col-span-8 space-y-2">
@@ -77,13 +77,13 @@ export default function SupportUsPage() {
             <div className="flex flex-wrap items-center gap-4 text-xs text-slate-300 pt-1">
               <span>• <strong>पंजीकरण संख्या:</strong> 13</span>
               <span>• <strong>वर्ष:</strong> 2007-08</span>
-              <span>• <strong>कार्यक्षेत्र:</strong> संपूर्ण झारखंड (Entire Jharkhand)</span>
+              <span>• <strong>कार्यक्षेत्र:</strong> संपूर्ण भारत (Entire Jharkhand)</span>
               <span>• <strong>मुख्यालय:</strong> झारखंड</span>
             </div>
           </div>
           <div className="md:col-span-4 text-right">
-            <Link 
-              to="/contact" 
+            <Link
+              to="/contact"
               className="inline-flex items-center gap-2 bg-gradient-to-r from-gold-400 to-amber-500 text-navy-950 font-extrabold px-6 py-3 rounded-xl shadow-gold-glow hover:brightness-110 text-xs sm:text-sm transition-all"
             >
               <Mail size={16} /> Contact Office
@@ -97,17 +97,18 @@ export default function SupportUsPage() {
             <Heart size={14} className="text-rose-600 fill-rose-600" /> Transparent Donation
           </div>
           <h2 className="text-3xl sm:text-4xl font-serif font-bold text-navy-950">
-            आप हमारी मदद कैसे कर सकते हैं? (How You Can Help Us)
+            आप हमारी मदद कैसे कर सकते हैं ?
+            <br /> (How You Can Help Us)
           </h2>
           <div className="w-24 h-1.5 bg-gradient-to-r from-gold-400 via-amber-500 to-navy-800 mx-auto rounded-full" />
-          <p className="text-slate-700 text-sm sm:text-base leading-relaxed">
+          <p className="text-slate-700 lg:text-lg md:text-lg sm:text-base leading-relaxed">
             आपकी छोटी सी मदद किसी बच्चे की पढ़ाई या किसी परिवार का जीवन संवार सकती है। संस्था को दिया गया दान पूरी तरह से पारदर्शी तरीके से समाज सेवा में लगाया जाता है।
           </p>
         </div>
 
         {/* Pillars of Support */}
         <div className="grid md:grid-cols-3 gap-8">
-          
+
           {/* Pillar 1: Education */}
           <div className="bg-white p-8 rounded-3xl shadow-xl border border-slate-200 hover:border-gold-400 transition-all space-y-4">
             <div className="w-14 h-14 rounded-2xl bg-gold-500/10 text-gold-600 flex items-center justify-center border border-gold-500/20">
@@ -175,11 +176,11 @@ export default function SupportUsPage() {
 
 
         {/* --- BANK ACCOUNT DETAILS & UPI QR CODE CONTAINER --- */}
-        <div className="bg-white rounded-3xl shadow-2xl border border-slate-200 p-8 sm:p-12 space-y-8 max-w-5xl mx-auto">
-          
+        <div className="bg-slate-50/70 rounded-3xl shadow-md border border-slate-200 p-6 sm:p-10 lg:p-12 space-y-8 max-w-5xl mx-auto">
+
           <div className="text-center space-y-2">
-            <span className="text-xs text-gold-600 font-bold uppercase tracking-widest">Official Direct Donation Channels</span>
-            <h3 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-navy-950">
+            <span className="text-xs text-slate-500 font-bold uppercase tracking-widest">Official Direct Donation Channels</span>
+            <h3 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-slate-900">
               बैंक खाते का विवरण (Bank Account Details) & Instant UPI Scan
             </h3>
             <p className="text-slate-600 text-xs sm:text-sm">
@@ -187,84 +188,86 @@ export default function SupportUsPage() {
             </p>
           </div>
 
-          <div className="grid lg:grid-cols-12 gap-8 items-center">
-            
-            {/* Bank Details Table Card */}
-            <div className="lg:col-span-7 bg-navy-950 text-white rounded-3xl p-6 sm:p-8 border border-navy-800 space-y-4 text-xs sm:text-sm shadow-xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-48 h-48 bg-gold-500/10 rounded-full blur-2xl pointer-events-none" />
-              
-              <div className="border-b border-navy-800 pb-3 flex items-center justify-between">
-                <span className="text-gold-400 font-bold uppercase text-[11px] flex items-center gap-1.5">
-                  <Landmark size={14} /> Official Society Bank Account
-                </span>
-                <span className="bg-emerald-500/20 text-emerald-300 font-mono text-[10px] px-2 py-0.5 rounded border border-emerald-500/40">Verified Society Account</span>
+          <div className="grid lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
+
+            {/* Bank Details Table Card (Clean White) */}
+            <div className="lg:col-span-7 bg-white text-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 space-y-4 text-xs sm:text-sm shadow-md flex flex-col justify-between">
+              <div>
+                <div className="border-b border-slate-100 pb-3 flex items-center justify-between">
+                  <span className="text-slate-900 font-bold uppercase text-[11px] flex items-center gap-1.5">
+                    <Landmark size={15} className="text-slate-700" /> Official Society Bank Account
+                  </span>
+                  <span className="bg-emerald-50 text-emerald-700 font-mono text-[10px] font-semibold px-2.5 py-0.5 rounded-full border border-emerald-200">
+                    Verified Society Account
+                  </span>
+                </div>
+
+                <div className="space-y-3 pt-3 text-xs sm:text-sm">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+                    <span className="text-slate-500 font-medium">खाता धारक का नाम (Account Name):</span>
+                    <span className="font-bold text-slate-900 text-sm sm:text-base">{bank.accountName}</span>
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+                    <span className="text-slate-500 font-medium">बैंक का नाम (Bank Name):</span>
+                    <span className="font-semibold text-slate-800">{bank.bankName}</span>
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+                    <span className="text-slate-500 font-medium">खाता संख्या (Account Number):</span>
+                    <span className="font-mono font-bold text-slate-900 text-base">{bank.accountNumber}</span>
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+                    <span className="text-slate-500 font-medium">आईएफएससी कोड (IFSC Code):</span>
+                    <span className="font-mono font-bold text-slate-900">{bank.ifscCode}</span>
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-slate-500 font-medium">शाखा (Branch):</span>
+                    <span className="font-medium text-slate-800">{bank.branch}</span>
+                  </div>
+                </div>
               </div>
 
-              <div className="space-y-3.5 text-xs sm:text-sm">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-navy-800/80 pb-2.5">
-                  <span className="text-slate-400 font-medium">खाता धारक का नाम (Account Name):</span>
-                  <span className="font-bold text-gold-400 text-sm sm:text-base">{bank.accountName}</span>
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-navy-800/80 pb-2.5">
-                  <span className="text-slate-400 font-medium">बैंक का नाम (Bank Name):</span>
-                  <span className="font-semibold text-white">{bank.bankName}</span>
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-navy-800/80 pb-2.5">
-                  <span className="text-slate-400 font-medium">खाता संख्या (Account Number):</span>
-                  <span className="font-mono font-bold text-emerald-400 text-base">{bank.accountNumber}</span>
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-navy-800/80 pb-2.5">
-                  <span className="text-slate-400 font-medium">आईएफएससी कोड (IFSC Code):</span>
-                  <span className="font-mono font-bold text-gold-300">{bank.ifscCode}</span>
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-slate-400 font-medium">शाखा (Branch):</span>
-                  <span className="font-semibold text-slate-200">{bank.branch}</span>
-                </div>
-              </div>
-
-              <div className="pt-3 border-t border-navy-800 text-center">
-                <button 
+              <div className="pt-4 border-t border-slate-100 text-center">
+                <button
                   onClick={() => copyToClipboard(`Name: ${bank.accountName}\nBank: ${bank.bankName}\nA/C: ${bank.accountNumber}\nIFSC: ${bank.ifscCode}\nBranch: ${bank.branch}`)}
-                  className="w-full bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold py-3 rounded-xl transition-all text-xs flex items-center justify-center gap-2 shadow-gold-glow"
+                  className="w-full bg-[#0F172A] hover:bg-[#1E293B] active:scale-[0.99] text-white font-bold py-3 px-4 rounded-xl transition-all text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm cursor-pointer"
                 >
-                  {copiedAccount ? <Check size={16} className="text-navy-950" /> : <Copy size={16} />}
+                  {copiedAccount ? <Check size={16} className="text-emerald-400" /> : <Copy size={16} />}
                   <span>{copiedAccount ? "Bank Details Copied!" : "Copy Full Bank Details"}</span>
                 </button>
               </div>
             </div>
 
-            {/* UPI QR Code Scanner Container Card */}
-            <div className="lg:col-span-5 bg-gradient-to-b from-slate-900 to-navy-950 text-white rounded-3xl p-6 sm:p-8 border border-gold-500/40 text-center space-y-4 shadow-2xl relative">
+            {/* UPI QR Code Scanner Container Card (Clean White) */}
+            <div className="lg:col-span-5 bg-white text-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 text-center space-y-4 shadow-md flex flex-col justify-between">
               <div className="space-y-1">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-500/20 text-gold-400 text-[11px] font-bold uppercase tracking-wider border border-gold-500/30">
-                  <QrCode size={13} /> Mobile UPI Scan & Pay
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold uppercase tracking-wider border border-slate-200">
+                  <QrCode size={13} className="text-slate-600" /> Mobile UPI Scan & Pay
                 </div>
-                <h4 className="font-serif font-bold text-lg text-white">Instant UPI Donation</h4>
-                <p className="text-[11px] text-slate-300">Scan using GPay, PhonePe, Paytm, BHIM or any UPI app</p>
+                <h4 className="font-serif font-bold text-lg sm:text-xl text-slate-900">Instant UPI Donation</h4>
+                <p className="text-xs text-slate-500">Scan using GPay, PhonePe, Paytm, BHIM or any UPI app</p>
               </div>
 
-              {/* Dynamic QR Display Box */}
-              <div className="bg-white p-4 rounded-2xl max-w-[220px] mx-auto shadow-2xl border-4 border-gold-400 relative group">
-                <img 
-                  src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=upi://pay?pa=manjuaryan@sbi&pn=Manju%20Aryan%20Educational%20and%20Welfare%20Society&cu=INR" 
-                  alt="Manju Aryan Society Donation UPI QR Code" 
+              {/* QR Display Box */}
+              <div className="bg-white p-3.5 rounded-2xl max-w-[210px] mx-auto shadow-sm border-2 border-slate-200 relative group">
+                <img
+                  src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=upi://pay?pa=manjuaryan@sbi&pn=Manju%20Aryan%20Educational%20and%20Welfare%20Society&cu=INR"
+                  alt="Manju Aryan Society Donation UPI QR Code"
                   className="w-full h-full object-contain rounded-lg"
                 />
-                <div className="pt-2 text-center text-navy-950 font-bold text-[10px] uppercase tracking-wider">
+                <div className="pt-2 text-center text-slate-800 font-bold text-[10px] uppercase tracking-wider">
                   Manju Aryan Society UPI
                 </div>
               </div>
 
               <div className="space-y-1 text-xs">
-                <div className="font-mono font-bold text-gold-400 text-xs">
-                  UPI ID: {bank.upiId}
+                <div className="font-mono font-bold text-slate-800 text-xs sm:text-sm bg-slate-50 border border-slate-200 py-1.5 px-3 rounded-xl inline-block">
+                  UPI ID: <span className="text-slate-950 font-extrabold">{bank.upiId}</span>
                 </div>
-                <p className="text-[11px] text-slate-400">Direct mobile donation directly reaches society funds</p>
+                <p className="text-[11px] text-slate-500">Direct mobile donation directly reaches society funds</p>
               </div>
             </div>
 

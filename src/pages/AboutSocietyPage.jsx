@@ -1,15 +1,16 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  Landmark, GraduationCap, CheckCircle2, 
-  ShieldCheck, Sparkles, Users, Heart, ArrowRight, 
-  Building2, Monitor, School, HeartPulse
+import {
+  Landmark, GraduationCap, CheckCircle2,
+  ShieldCheck, Sparkles, Users, Heart, ArrowRight,
+  Building2, Monitor, School, HeartPulse, FileText, Hash, Calendar, MapPin
 } from 'lucide-react';
-import { FaQuoteLeft } from 'react-icons/fa';
+import { FaQuoteLeft, FaHandPointRight } from 'react-icons/fa';
 import { societyData } from '../data/societyData';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function AboutSocietyPage() {
-  const [lang, setLang] = useState('hi'); // 'hi' for Hindi, 'en' for English
+  const { lang } = useLanguage();
   const { upcomingSocialProjects, governingBody } = societyData;
 
   const content = {
@@ -18,13 +19,19 @@ export default function AboutSocietyPage() {
       headerBadge: "पंजीकृत संस्था • Reg. No. 13 (2007–08)",
       headerTitle: "मंजू आर्यन एजुकेशनल एंड वेल्फेयर सोसाइटी",
       headerSubtitle: "शिक्षा, स्वास्थ्य एवं जनकल्याण को समर्पित एक गौरवशाली एवं ऐतिहासिक सफर",
+      officialDetails: [
+        { label: "पंजीकरण नाम", value: "मंजू आर्यन एजुकेशनल एंड वेल्फेयर सोसाइटी" },
+        { label: "पंजीकरण संख्या", value: "13" },
+        { label: "पंजीकरण वर्ष", value: "2007-08" },
+        { label: "कार्यक्षेत्र", value: "संपूर्ण भारत" }
+      ],
 
       // Merged Continuous Narrative: About the Society & Legacy + Healthcare & Social Welfare
       mergedCardTitle: "About the Society & Legacy • Healthcare & Social Welfare",
       mergedCardSubtitle: "15+ YEARS OF DEDICATED SERVICE • HOLISTIC COMMUNITY CARE",
       mergedParagraphs: [
         "मंजू आर्यन एजुकेशनल एंड वेल्फेयर सोसाइटी (पंजीकरण संख्या: 13, वर्ष: 2007-08) बोकारो, झारखंड में स्थित एक अग्रणी और प्रतिष्ठित गैर-सरकारी संस्था है। पिछले डेढ़ दशक से अधिक समय से हमारी संस्था बोकारो और पूरे झारखंड के ग्रामीण और शहरी क्षेत्रों में उच्च शिक्षा के प्रसार, ग्रामीण युवाओं के कौशल विकास और वंचित वर्गों के सामाजिक-आर्थिक उत्थान के लिए एवं समाज के हर वर्ग तक उच्च एवं गुणवत्तापूर्ण शिक्षा पहुँचाने के लिए निरंतर पूरी प्रतिबद्धता के साथ कार्य कर रही है।",
-        "यह संस्था न केवल शिक्षा के क्षेत्र में, बल्कि पर्यावरण संरक्षण एवं स्वास्थ्य के क्षेत्र में एड्स, टीबी, कैंसर, कुष्ठ एवं अन्य असाध्य रोगों के लिए महत्वपूर्ण कार्य कर रही है। इसके अलावा अनाथालय, वृद्धाश्रम, गौशाला, स्वास्थ्य एवं शिक्षा के क्षेत्र में अनेक प्रस्तावित योजनाएँ हैं, जो निकट भविष्य में आप सभी के सहयोग से समाज के गरीब, असहाय, पिछड़े एवं वंचित वर्गों के लिए समर्पित होंगी।",
+        "यह संस्था न केवल शिक्षा के क्षेत्र में, बल्कि पर्यावरण संरक्षण एवं स्वास्थ्य के क्षेत्र में एड्स, टीबी, कैंसर, हृदय रोग, कुष्ठ एवं अन्य असाध्य रोगों के लिए महत्वपूर्ण कार्य कर रही है। इसके अलावा अनाथालय, वृद्धाश्रम, गौशाला, स्वास्थ्य एवं शिक्षा के क्षेत्र में अनेक प्रस्तावित योजनाएँ हैं, जो निकट भविष्य में आप सभी के सहयोग से समाज के गरीब, असहाय, पिछड़े एवं वंचित वर्गों के लिए समर्पित होंगी।",
         "हमारा दृढ़ विश्वास है कि 'शिक्षा और स्वास्थ्य ही समाज में वास्तविक और स्थाई बदलाव ला सकते हैं।' (Education and Healthcare are the true foundations of lasting social transformation). Guided by this vision, the organization works tirelessly to expand access to quality education, healthcare, and community welfare programs across Jharkhand. इसी दृष्टिकोण के साथ, संस्था केवल सामाजिक शिविरों तक सीमित नहीं है, बल्कि स्वास्थ्य एवं उच्च शिक्षा के क्षेत्र में पूर्ण रूप से आत्मनिर्भर और बड़े महाविद्यालयों (Colleges) का सफल संचालन कर रही है।"
       ],
 
@@ -34,14 +41,15 @@ export default function AboutSocietyPage() {
 
       institutionsSectionTitle: "हमारा वर्तमान गौरव: सोसाइटी द्वारा पूर्णतः संचालित एवं प्रबंधित कॉलेज",
       institutionsSectionSubtitle: "मंजू आर्यन एजुकेशनल एंड वेलफेयर सोसाइटी के अंतर्गत युवाओं को सस्ती, सुलभ और उच्च गुणवत्तापूर्ण शिक्षा देने के लिए निम्नलिखित तीन प्रमुख विंग्स का संचालन किया जा रहा है, जो विद्यार्थियों के भविष्य को संवारने में सक्रिय हैं:",
-      
+
       institutions: [
         {
           id: "inter-college",
           number: "01",
           name: "छोटानागपुर इंटर कॉलेज",
-          nameEn: "CHHOTANAGPUR INTER COLLEGE",
-          badge: "JAC स्थायी मान्यता प्राप्त • JAC Code: CNIC-BK",
+          // nameEn: "CHHOTANAGPUR INTER COLLEGE",
+          badge: "झारखंड सरकार द्वारा स्थायी मान्यता प्राप्त। • CollegeCode: 25014",
+          image: "/CN-logo.png",
           icon: School,
           headerColor: "from-[#161F4C] to-[#25367D]",
           badgeBg: "bg-blue-100 text-[#161F4C]",
@@ -50,7 +58,11 @@ export default function AboutSocietyPage() {
           highlights: [
             "इंटरमीडिएट कला, विज्ञान एवं वाणिज्य (I.A., I.Sc., I.Com.)",
             "अनुशासित, नैतिक एवं भविष्योन्मुखी शैक्षणिक वातावरण",
-            "सुसज्जित प्रयोगशालाएं, पुस्तकालय एवं नियमित कक्षाएं"
+            "सुसज्जित प्रयोगशालाएं, पुस्तकालय एवं नियमित कक्षाएं",
+            "अनुभवी एवं समर्पित शिक्षकगण",
+            "स्मार्ट कक्षाएँ, नियमित परीक्षाएँ एवं शंका समाधान",
+            "करियर मार्गदर्शन एवं परामर्श",
+            "सुरक्षित एवं संरक्षित वातावरण",
           ],
           link: "/inter-college",
           linkText: "छोटानागपुर इंटर कॉलेज पोर्टल देखें"
@@ -59,17 +71,19 @@ export default function AboutSocietyPage() {
           id: "degree-college",
           number: "02",
           name: "मां सुमित्रा ठाकुर डिग्री कॉलेज",
-          nameEn: "MAA SUMITRA THAKUR DEGREE COLLEGE",
+          // nameEn: "MAA SUMITRA THAKUR DEGREE COLLEGEjjjj",
           badge: "JSOU Study Centre Code: SCPA013",
+          image: "/degree-clg.png",
           icon: GraduationCap,
           headerColor: "from-[#8e0604] to-[#B91C1C]",
           badgeBg: "bg-red-100 text-[#8e0604]",
           leadership: "केंद्र प्रमुख: डॉ0 कमलेश ठाकुर",
           details: "उच्चतर शिक्षा (Higher Education) के क्षेत्र में यह कॉलेज हमारे क्षेत्र का एक गौरव स्तंभ है। यह संस्थान झारखंड स्टेट ओपन यूनिवर्सिटी (JSOU) का आधिकारिक और मान्यता प्राप्त स्टडी सेंटर (Study Centre Code: SCPA013) है। केंद्र प्रमुख डॉ0 कमलेश ठाकुर के कुशल नेतृत्व में, यहाँ स्नातक (Undergraduate Degree) और अन्य उच्चतर पाठ्यक्रमों का सफल संचालन किया जाता है, जिससे स्थानीय युवाओं को घर के नजदीक ही विश्वस्तरीय दूरस्थ शिक्षा (Distance Education) का लाभ मिल रहा है।",
           highlights: [
-            "विश्वविद्यालय स्नातक (UG) व उच्चतर डिग्री पाठ्यक्रम",
+            "विश्वविद्यालय स्नातक / स्नातकोत्तर (UG / PG) व उच्चतर डिग्री पाठ्यक्रम",
             "घर के नजदीक विश्वस्तरीय सुलभ दूरस्थ शिक्षा",
-            "अकादमिक मार्गदर्शन, डिजिटल संसाधन एवं कॅरियर काउंसलिंग"
+            "अकादमिक मार्गदर्शन, डिजिटल संसाधन एवं कॅरियर काउंसलिंग",
+            "15 + व्यावसायिक पाठ्यक्रम"
           ],
           link: "/degree-college",
           linkText: "मां सुमित्रा ठाकुर डिग्री कॉलेज पोर्टल देखें"
@@ -78,8 +92,9 @@ export default function AboutSocietyPage() {
           id: "pathshala",
           number: "03",
           name: "माँ सुमित्रा की पाठशाला (ऑनलाइन क्लासेस)",
-          nameEn: "MAA SUMITRA KI PATHSHALA (Online Classes)",
+          // nameEn: "MAA SUMITRA KI PATHSHALA (Online Classes)",
           badge: "डिजिटल लर्निंग विंग • शिक्षा सबके द्वार",
+          image: "/paathshala.jpeg",
           icon: Monitor,
           headerColor: "from-[#047857] to-[#059669]",
           badgeBg: "bg-emerald-100 text-[#047857]",
@@ -87,8 +102,9 @@ export default function AboutSocietyPage() {
           details: "बदलते दौर और डिजिटल क्रांति को अपनाते हुए, सोसाइटी द्वारा संचालित यह एक अनूठी डिजिटल विंग है। इसके माध्यम से हम सुदूर ग्रामीण और शहरी क्षेत्रों के उन विद्यार्थियों तक पहुँचते हैं जो किसी कारणवश कॉलेज आने में असमर्थ हैं। यहाँ छात्रों को उत्कृष्ट ऑनलाइन क्लासेस, रिकॉर्डेड लेक्चर्स और डिजिटल स्टडी मटेरियल प्रदान किया जाता है ताकि 'शिक्षा सबके द्वार' का संकल्प पूरा हो सके।",
           highlights: [
             "उत्कृष्ट लाइव ऑनलाइन कक्षाएं एवं रिकॉर्डेड वीडियो लेक्चर्स",
-            "निःशुल्क डिजिटल स्टडी मटेरियल एवं रिवीजन नोट्स",
-            "सुदूर ग्रामीण एवं वंचित विद्यार्थियों तक सीधी पहुँच"
+            "डिजिटल स्टडी मटेरियल एवं रिवीजन नोट्स",
+            "सुदूर ग्रामीण एवं वंचित विद्यार्थियों तक सीधी पहुँच",
+            "विभिन्न प्रतियोगिता परीक्षाओं की तैयारी"
           ],
           link: "/pathshala",
           linkText: "माँ सुमित्रा की पाठशाला पोर्टल देखें"
@@ -108,7 +124,13 @@ export default function AboutSocietyPage() {
       headerBadge: "Registered Society • Reg. No. 13 (2007–08)",
       headerTitle: "Manju Aryan Educational & Welfare Society",
       headerSubtitle: "A proud legacy dedicated to higher education, holistic healthcare, and public welfare",
-      
+      officialDetails: [
+        { label: "Registered Name", value: "Manju Aryan Educational & Welfare Society" },
+        { label: "Registration No.", value: "13" },
+        { label: "Registration Year", value: "2007-08" },
+        { label: "Jurisdiction", value: "Entire Jharkhand" }
+      ],
+
       // Merged Continuous Narrative: About the Society & Legacy + Healthcare & Social Welfare
       mergedCardTitle: "About the Society & Legacy • Healthcare & Social Welfare",
       mergedCardSubtitle: "15+ YEARS OF DEDICATED SERVICE • HOLISTIC COMMUNITY CARE",
@@ -124,7 +146,7 @@ export default function AboutSocietyPage() {
 
       institutionsSectionTitle: "Our Academic Institutions (Fully Managed & Operated by the Society)",
       institutionsSectionSubtitle: "Under the aegis of Manju Aryan Educational & Welfare Society, the following three premier academic wings are actively operated to deliver affordable, accessible, and high-quality education to shape the bright future of our youth:",
-      
+
       institutions: [
         {
           id: "inter-college",
@@ -132,6 +154,7 @@ export default function AboutSocietyPage() {
           name: "Chhotanagpur Inter College",
           nameEn: "CHHOTANAGPUR INTER COLLEGE",
           badge: "Permanently JAC Recognized • JAC Code: CNIC-BK",
+          image: "/CN-logo.png",
           icon: School,
           headerColor: "from-[#161F4C] to-[#25367D]",
           badgeBg: "bg-blue-100 text-[#161F4C]",
@@ -151,6 +174,7 @@ export default function AboutSocietyPage() {
           name: "Maa Sumitra Thakur Degree College",
           nameEn: "MAA SUMITRA THAKUR DEGREE COLLEGE",
           badge: "JSOU Recognized Study Centre • Code: SCPA013",
+          image: "/degree-clg.png",
           icon: GraduationCap,
           headerColor: "from-[#8e0604] to-[#B91C1C]",
           badgeBg: "bg-red-100 text-[#8e0604]",
@@ -170,6 +194,7 @@ export default function AboutSocietyPage() {
           name: "Maa Sumitra Ki Pathshala (Online Classes)",
           nameEn: "MAA SUMITRA KI PATHSHALA (Online Classes)",
           badge: "Digital Learning Wing • 'Education at Every Doorstep'",
+          image: "/paathshala.jpeg",
           icon: Monitor,
           headerColor: "from-[#047857] to-[#059669]",
           badgeBg: "bg-emerald-100 text-[#047857]",
@@ -197,13 +222,13 @@ export default function AboutSocietyPage() {
   const activeContent = content[lang];
 
   return (
-    <div className="space-y-0 bg-slate-50 min-h-screen">
-      
+    <div className={`space-y-0 bg-slate-50 min-h-screen ${lang === 'hi' ? 'font-hindi' : ''}`}>
+
       {/* 1. Page Header Banner */}
       <div className="bg-[#091122] text-white py-14 sm:py-20 px-4 border-b border-slate-800 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-red-600/10 rounded-full blur-3xl pointer-events-none" />
-        
+
         <div className="max-w-7xl mx-auto space-y-4 text-center relative z-10">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/15 text-amber-400 text-xs sm:text-sm font-bold uppercase tracking-wider border border-amber-500/30">
             <Landmark size={15} /> {activeContent.headerBadge}
@@ -215,6 +240,51 @@ export default function AboutSocietyPage() {
             {activeContent.headerSubtitle}
           </p>
 
+          {/* 4 Official Society Registration Info Cards - Highlighted & Bold */}
+          <div className="max-w-6xl mx-auto pt-4 pb-2 px-2">
+            <div className="bg-gradient-to-r from-amber-500/15 via-slate-900/95 to-amber-500/15 backdrop-blur-md border-2 border-amber-400/60 rounded-2xl p-4 sm:p-5 shadow-[0_0_35px_rgba(245,158,11,0.25)] ring-1 ring-amber-400/30">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 text-left">
+                {activeContent.officialDetails.map((item, idx) => {
+                  const icons = [FileText, Hash, Calendar, MapPin];
+                  const IconComponent = icons[idx] || ShieldCheck;
+                  const isHighlighted = idx === 0 || idx === 1; // "पंजीकरण नाम" and "पंजीकरण संख्या"
+                  return (
+                    <div
+                      key={idx}
+                      className={`transition-all duration-200 rounded-xl p-3.5 sm:p-4 border-2 shadow-lg flex flex-col justify-between gap-2.5 min-h-[96px] sm:min-h-[112px]`}>
+                      <div className="flex items-center gap-2">
+                        <div className={`p-1.5 rounded-lg shrink-0 transition-transform ${
+                          isHighlighted
+                            ? 'bg-amber-400 text-slate-950 shadow-md ring-2 ring-amber-300/60 scale-105'
+                            : 'bg-amber-400/20 border border-amber-400/40 text-amber-300'
+                        }`}>
+                          <IconComponent size={isHighlighted ? 18 : 16} className={isHighlighted ? 'text-slate-950 stroke-[2.5]' : 'text-amber-300'} />
+                        </div>
+                        <div className={`tracking-wide flex items-center gap-1.5 ${
+                          isHighlighted
+                            ? 'text-sm sm:text-[15px] font-black text-amber-200 drop-shadow-sm'
+                            : 'text-xs sm:text-sm font-extrabold text-amber-300'
+                        }`}>
+                          <span className={isHighlighted ? 'text-amber-300 text-base font-black' : 'text-amber-400'}>•</span>
+                          <span>{item.label} :</span>
+                        </div>
+                      </div>
+                      <div className={`tracking-normal leading-snug pl-0.5 ${
+                        idx === 0
+                          ? 'text-base sm:text-lg lg:text-[19px] font-black text-white drop-shadow-sm'
+                          : idx === 1
+                            ? 'text-2xl sm:text-3xl font-black text-amber-300 tracking-wider drop-shadow-md'
+                            : 'text-sm sm:text-base lg:text-[17px] font-black text-white'
+                      }`}>
+                        {item.value}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
           <div className="flex items-center justify-center gap-2 text-xs text-slate-400 pt-2">
             <Link to="/" className="hover:text-amber-400 transition-colors">Home</Link>
             <span>/</span>
@@ -223,47 +293,9 @@ export default function AboutSocietyPage() {
         </div>
       </div>
 
-      {/* 2. Bilingual Switcher Bar (Matches User Screenshot Pill Exactly) */}
-      <div className="sticky top-16 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 py-3 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
-          
-          <div className="flex items-center gap-2 text-xs text-slate-600 font-medium">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span>{lang === 'hi' ? 'भाषा का चयन करें (Select Language):' : 'Choose Reading Language:'}</span>
-          </div>
-
-          {/* Exact Toggle Pill Matching User Uploaded Screenshot */}
-          <div className="inline-flex items-center bg-slate-200/90 p-1 rounded-full border border-slate-300 shadow-inner">
-            <button
-              type="button"
-              onClick={() => setLang('hi')}
-              className={`px-5 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-extrabold transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
-                lang === 'hi'
-                  ? 'bg-[#030C1B] text-[#B91C1C] shadow-md'
-                  : 'text-slate-800 hover:text-[#030C1B] font-bold'
-              }`}
-            >
-              <span>हिंदी संदेश</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setLang('en')}
-              className={`px-5 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-extrabold transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
-                lang === 'en'
-                  ? 'bg-[#030C1B] text-[#B91C1C] shadow-md'
-                  : 'text-slate-800 hover:text-[#030C1B] font-bold'
-              }`}
-            >
-              <span>English Message</span>
-            </button>
-          </div>
-
-        </div>
-      </div>
-
       {/* 3. Main Narrative & Introduction Section (The 2 Exact Cards from Screenshot) */}
       <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12">
-        
+
         {/* Merged Unified Card: About Society & Legacy + Healthcare & Social Welfare */}
         <div className="bg-white rounded-3xl border border-slate-200/90 shadow-xl hover:shadow-2xl transition-all p-6 sm:p-10 lg:p-12 space-y-8 relative overflow-hidden">
           {/* Subtle background glow */}
@@ -313,13 +345,13 @@ export default function AboutSocietyPage() {
                 <CheckCircle2 size={14} />
               </span>
               <span className="font-semibold text-slate-800">
-                {lang === 'hi' 
-                  ? 'शिक्षा, स्वास्थ्य एवं सामाजिक उत्थान के लिए समर्पित एक अग्रणी गैर-सरकारी संस्था।' 
+                {lang === 'hi'
+                  ? 'शिक्षा, स्वास्थ्य एवं सामाजिक उत्थान के लिए समर्पित एक अग्रणी गैर-सरकारी संस्था।'
                   : 'An exemplary registered society empowering communities through education, healthcare & social welfare.'}
               </span>
             </div>
-            <a 
-              href="#institutions" 
+            <a
+              href="#institutions"
               className="inline-flex items-center gap-1.5 font-bold text-[#8e0604] hover:text-[#B91C1C] transition-colors shrink-0"
             >
               <span>{lang === 'hi' ? 'संचालित कॉलेज देखें' : 'View Our Colleges'}</span>
@@ -336,7 +368,7 @@ export default function AboutSocietyPage() {
             <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-amber-500/20 text-amber-400 text-xs font-bold uppercase tracking-widest border border-amber-500/30">
               <Sparkles size={14} /> {activeContent.philosophyTag}
             </div>
-            
+
             <div className="flex items-center justify-center gap-3 pt-2">
               <FaQuoteLeft className="text-amber-400 text-2xl sm:text-3xl shrink-0 opacity-70" />
               <h3 className="text-xl sm:text-3xl font-serif font-extrabold italic text-amber-300 leading-snug">
@@ -375,27 +407,37 @@ export default function AboutSocietyPage() {
                 >
                   {/* Card Header */}
                   <div>
-                    <div className={`p-6 bg-gradient-to-r ${inst.headerColor} text-white space-y-3 relative overflow-hidden`}>
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-md bg-white/15 text-white backdrop-blur-xs">
-                          WING {inst.number}
-                        </span>
-                        <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-white border border-white/20">
-                          <IconComponent size={20} />
+                    <div className={`p-5 sm:p-6 bg-gradient-to-r ${inst.headerColor} text-white text-center flex flex-col items-center justify-center gap-2.5 sm:gap-3 relative overflow-hidden shrink-0`}>
+                      {/* Highlighted Logo in the middle */}
+                      {inst.image ? (
+                        <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white p-1.5 flex items-center justify-center shadow-lg shadow-black/20 ring-4 ring-white/30 transition-transform duration-300 group-hover:scale-105 shrink-0">
+                          <img
+                            src={inst.image}
+                            alt={inst.name}
+                            className="w-full h-full object-contain"
+                          />
                         </div>
-                      </div>
-                      
-                      <div className="space-y-1">
-                        <h3 className="font-serif font-bold text-xl sm:text-2xl text-white leading-snug">
+                      ) : (
+                        <div className="w-14 h-14 rounded-2xl bg-white/15 flex items-center justify-center text-white ring-4 ring-white/20 shrink-0">
+                          <IconComponent size={26} />
+                        </div>
+                      )}
+
+                      {/* Title & Subtitle vertically centered without excessive gap */}
+                      <div className="min-h-[48px] sm:min-h-[54px] w-full text-center flex flex-col items-center justify-center font-hindi">
+                        <h3 className="font-serif font-bold text-lg sm:text-xl text-white leading-snug">
                           {inst.name}
                         </h3>
-                        <p className="text-[11px] font-semibold text-slate-200 uppercase tracking-wider">
-                          {inst.nameEn}
-                        </p>
+                        {inst.nameEn && (
+                          <p className="text-[10px] font-semibold text-slate-200 uppercase tracking-wider mt-0.5">
+                            {inst.nameEn}
+                          </p>
+                        )}
                       </div>
 
-                      <div className="pt-1">
-                        <span className="inline-block text-[11px] font-bold px-3 py-1 rounded-full bg-white text-slate-900 shadow-xs">
+                      {/* Badge centered at bottom of header */}
+                      <div className="min-h-[32px] shrink-0 flex items-center justify-center">
+                        <span className="inline-block text-[11px] font-bold px-3 py-1 rounded-full bg-white text-slate-900 shadow-sm leading-tight text-center">
                           {inst.badge}
                         </span>
                       </div>
@@ -403,7 +445,7 @@ export default function AboutSocietyPage() {
 
                     {/* Card Body */}
                     <div className="p-6 sm:p-7 space-y-4">
-                      <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800">
+                      <div className={`min-h-[48px] sm:min-h-[52px] p-3 rounded-xl bg-gradient-to-r ${inst.headerColor} text-white text-base font-semibold text-center flex items-center justify-center shadow-md font-hindi`}>
                         {inst.leadership}
                       </div>
 
@@ -413,8 +455,8 @@ export default function AboutSocietyPage() {
 
                       <div className="pt-2 border-t border-slate-100 space-y-2">
                         {inst.highlights.map((h, i) => (
-                          <div key={i} className="flex items-start gap-2 text-xs text-slate-700">
-                            <CheckCircle2 size={14} className="text-emerald-600 shrink-0 mt-0.5" />
+                          <div key={i} className="flex items-start gap-2 text-[0.9vw] text-slate-700">
+                            <FaHandPointRight size={13} className="text-emerald-600 shrink-0 mt-0.5" />
                             <span>{h}</span>
                           </div>
                         ))}
@@ -443,7 +485,7 @@ export default function AboutSocietyPage() {
       {/* 6. Governing Body Committee (संस्था की कार्यकारिणी समिति) */}
       <section id="governing-body" className="py-16 sm:py-20 bg-slate-100/70 border-t border-slate-200 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          
+
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-500/15 text-slate-900 text-xs font-bold uppercase tracking-wider border border-amber-500/30">
               <ShieldCheck size={14} className="text-amber-600" /> Executive Leadership &amp; Board
@@ -458,7 +500,7 @@ export default function AboutSocietyPage() {
 
           <div className="grid md:grid-cols-3 gap-8 items-stretch">
             {governingBody?.map((member, idx) => (
-              <div 
+              <div
                 key={idx}
                 className="bg-white rounded-3xl p-7 sm:p-8 border border-slate-200 shadow-lg hover:shadow-xl hover:border-amber-400/50 transition-all flex flex-col justify-between group"
               >
@@ -492,7 +534,7 @@ export default function AboutSocietyPage() {
       {/* 7. Upcoming Social & Educational Welfare Projects */}
       <section className="py-16 sm:py-20 bg-white border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          
+
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold uppercase tracking-wider">
               <Heart size={14} className="text-emerald-600" /> Welfare Horizon

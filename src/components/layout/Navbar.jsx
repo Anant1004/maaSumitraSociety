@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useLanguage } from '../../context/LanguageContext';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
-  Phone, Mail, Award, BookOpen, GraduationCap, Menu, X,
+  Phone, Mail, Award, BookOpen, GraduationCap, Menu, X, Globe, Languages,
   Search, UserCheck, ChevronDown, Bell, Landmark, Home, Image, User, Info, Target, ShieldCheck, HeartHandshake, Atom, LogIn
 } from 'lucide-react';
 import { societyData } from '../../data/societyData';
@@ -14,6 +15,7 @@ export default function Navbar({
   onOpenPortalModal,
   onOpenSearchModal
 }) {
+  const { lang, setLang } = useLanguage();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [institutionsOpen, setInstitutionsOpen] = useState(false);
   const institutionsRef = useRef(null);
@@ -121,18 +123,18 @@ export default function Navbar({
   const currentPhone = isDegreeCollege
     ? (collegeData?.contact?.phone || '+91 94311 25482')
     : isInterCollege
-    ? (interCollegeData?.contact?.phone || '+91 94150 12345')
-    : isPathshala
-    ? (pathshalaData?.contact?.phone || '+91 94150 12345')
-    : societyData?.phone?.split('/')[0];
+      ? (interCollegeData?.contact?.phone || '+91 94150 12345')
+      : isPathshala
+        ? (pathshalaData?.contact?.phone || '+91 94150 12345')
+        : societyData?.phone?.split('/')[0];
 
   const currentEmail = isDegreeCollege
     ? (collegeData?.contact?.email || 'mstdc.bokaro@gmail.com')
     : isInterCollege
-    ? (interCollegeData?.contact?.email || 'cnic.bokaro@gmail.com')
-    : isPathshala
-    ? (pathshalaData?.contact?.email || 'pathshala@maasumitrasociety.edu.in')
-    : societyData?.email;
+      ? (interCollegeData?.contact?.email || 'cnic.bokaro@gmail.com')
+      : isPathshala
+        ? (pathshalaData?.contact?.email || 'pathshala@maasumitrasociety.edu.in')
+        : societyData?.email;
 
   return (
     <header className="sticky top-0 z-50 w-full shadow-md bg-white">
@@ -186,15 +188,15 @@ export default function Navbar({
             <span>{currentPhone}</span>
           </a>
 
-          
+
         </div>
 
-        {/* Right: Admin / Student Portal Login & Society Portal Link */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Right: Admin / Student Portal Login & Society Portal Link & Language Switcher */}
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           {isAnyInstitution && (
             <Link
               to="/"
-              className="flex items-center gap-1 text-amber-300 hover:text-white transition-colors text-xs font-semibold mr-2"
+              className="flex items-center gap-1 text-amber-300 hover:text-white transition-colors text-xs font-semibold mr-1"
               title="Return to Main Society Portal"
             >
               <Landmark size={12} />
@@ -210,6 +212,39 @@ export default function Navbar({
             <span>{currentEmail}</span>
           </a>
 
+          {/* Google Translate & Language Switcher in Header (Saved to LocalStorage) */}
+          <div className="flex items-center gap-1.5 pl-2 border-l border-white/15">
+            <div className="flex items-center gap-1 text-[11px] text-amber-300 font-semibold hidden xs:flex">
+              <Languages size={13} className="text-amber-400 shrink-0" />
+            </div>
+            <div className="inline-flex items-center bg-white/10 p-0.5 rounded-full border border-white/20 text-[11px] font-bold">
+              <button
+                type="button"
+                onClick={() => setLang('hi')}
+                className={`px-2.5 py-0.5 rounded-full transition-all cursor-pointer flex items-center gap-1 ${
+                  lang === 'hi'
+                    ? 'bg-amber-400 text-slate-950 shadow-sm font-black'
+                    : 'text-slate-300 hover:text-white'
+                }`}
+                title="हिंदी में अनुवाद करें (Google Translate Hindi)"
+              >
+                <span>हिंदी</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang('en')}
+                className={`px-2.5 py-0.5 rounded-full transition-all cursor-pointer flex items-center gap-1 ${
+                  lang === 'en'
+                    ? 'bg-amber-400 text-slate-950 shadow-sm font-black'
+                    : 'text-slate-300 hover:text-white'
+                }`}
+                title="Translate to English (Google Translate)"
+              >
+                <span>English</span>
+              </button>
+            </div>
+          </div>
+
           {/* <button
             onClick={onOpenPortalModal}
             className="flex items-center gap-1.5 text-slate-200 hover:text-white transition-colors text-xs sm:text-[13px] font-medium cursor-pointer"
@@ -224,7 +259,7 @@ export default function Navbar({
       <div className="w-full bg-white relative z-30 border-b border-slate-100 shadow-sm">
         <div className="max-w-8xl mx-auto px-3 sm:px-6 lg:px-8 py-2 sm:py-2.5">
           <div className="flex items-center justify-between gap-2 sm:gap-4">
-            
+
             {/* Dynamic Branding Header: Degree College vs Inter College vs Pathshala vs Society */}
             {isDegreeCollege ? (
               <Link to="/degree-college" className="flex items-center gap-2.5 sm:gap-4 min-w-0 flex-1 group">
@@ -261,7 +296,7 @@ export default function Navbar({
             ) : isPathshala ? (
               <Link to="/pathshala" className="flex items-center gap-2.5 sm:gap-4 min-w-0 flex-1 group">
                 <img
-                  src="/paathshala.jpg"
+                  src="/paathshala.jpeg"
                   alt="Maa Sumitra Ki Pathshala"
                   className="w-11 h-11 sm:w-14 sm:h-14 lg:w-16 lg:h-16 shrink-0 object-contain transition-transform group-hover:scale-105"
                 />
@@ -330,15 +365,14 @@ export default function Navbar({
 
       {/* 3. Navigation Bar (Full-Width Solid Dark Navy Ribbon UI) */}
       <div
-        className={`bg-[#161F4C] hidden xl:block w-full shadow-md transition-all duration-300 ease-in-out relative z-20 ${
-          showNavRibbon
+        className={`bg-[#161F4C] hidden xl:block w-full shadow-md transition-all duration-300 ease-in-out relative z-20 ${showNavRibbon
             ? 'max-h-12 translate-y-0 overflow-visible'
             : 'max-h-0 -translate-y-full overflow-hidden pointer-events-none'
-        }`}
+          }`}
       >
         <div className="max-w-8xl mx-auto px-3 sm:px-6 lg:px-8">
           <nav className="flex items-center justify-between text-xs xl:text-sm w-full">
-            
+
             {/* A. Degree College Navigation */}
             {isDegreeCollege ? (
               <>
@@ -351,11 +385,10 @@ export default function Navbar({
                   <div className="relative" ref={institutionsRef}>
                     <button
                       onClick={() => setInstitutionsOpen(!institutionsOpen)}
-                      className={`px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
-                        institutionsOpen
+                      className={`px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${institutionsOpen
                           ? 'bg-[#2B3A8C] text-white'
                           : 'text-white/90 hover:text-white hover:bg-[#202B6D]'
-                      }`}
+                        }`}
                     >
                       Institutions <ChevronDown size={14} className={institutionsOpen ? 'rotate-180 transition-transform' : 'transition-transform'} />
                     </button>
@@ -461,7 +494,7 @@ export default function Navbar({
                     href="#contact"
                     className="px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
                   >
-                    Contact 
+                    Contact
                   </a>
                 </div>
 
@@ -512,11 +545,10 @@ export default function Navbar({
                   <div className="relative" ref={institutionsRef}>
                     <button
                       onClick={() => setInstitutionsOpen(!institutionsOpen)}
-                      className={`px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
-                        institutionsOpen
+                      className={`px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${institutionsOpen
                           ? 'bg-[#2B3A8C] text-white'
                           : 'text-white/90 hover:text-white hover:bg-[#202B6D]'
-                      }`}
+                        }`}
                     >
                       Institutions <ChevronDown size={14} className={institutionsOpen ? 'rotate-180 transition-transform' : 'transition-transform'} />
                     </button>
@@ -615,7 +647,7 @@ export default function Navbar({
                     href="#contact"
                     className="px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
                   >
-                    Contact 
+                    Contact
                   </a>
                 </div>
 
@@ -659,18 +691,17 @@ export default function Navbar({
               <>
                 <div className="flex items-center">
                   <NavLink to="/pathshala" end className={navLinkClass}>
-                  Home
+                    Home
                   </NavLink>
 
                   {/* Institutions Dropdown (Excludes Pathshala, Includes Welfare Society + Degree College + Inter College) */}
                   <div className="relative" ref={institutionsRef}>
                     <button
                       onClick={() => setInstitutionsOpen(!institutionsOpen)}
-                      className={`px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
-                        institutionsOpen
+                      className={`px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${institutionsOpen
                           ? 'bg-[#2B3A8C] text-white'
                           : 'text-white/90 hover:text-white hover:bg-[#202B6D]'
-                      }`}
+                        }`}
                     >
                       Institutions <ChevronDown size={14} className={institutionsOpen ? 'rotate-180 transition-transform' : 'transition-transform'} />
                     </button>
@@ -697,26 +728,11 @@ export default function Navbar({
                           </div>
                         </Link>
 
-                        {/* 2. Degree College */}
-                        <Link
-                          to="/degree-college"
-                          onClick={() => setInstitutionsOpen(false)}
-                          className="flex items-center gap-3.5 px-4 py-2.5 text-xs text-slate-800 hover:bg-slate-50 font-medium transition-colors border-b border-slate-100 group"
-                        >
-                          <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                            <Award size={18} className="text-[#F59E0B]" />
-                          </div>
-                          <div>
-                            <div className="font-bold text-slate-900 text-xs sm:text-[13px] group-hover:text-amber-600 transition-colors">Degree College</div>
-                            <div className="text-[11px] text-slate-500">Maa Sumitra Thakur Degree College • BBMKU</div>
-                          </div>
-                        </Link>
-
-                        {/* 3. Chhotanagpur Inter College */}
+                        {/* 2. Chhotanagpur Inter College */}
                         <Link
                           to="/inter-college"
                           onClick={() => setInstitutionsOpen(false)}
-                          className="flex items-center gap-3.5 px-4 py-2.5 text-xs text-slate-800 hover:bg-slate-50 font-medium transition-colors group"
+                          className="flex items-center gap-3.5 px-4 py-2.5 text-xs text-slate-800 hover:bg-slate-50 font-medium transition-colors border-b border-slate-100 group"
                         >
                           <div className="w-8 h-8 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                             <GraduationCap size={18} className="text-[#161F4C]" />
@@ -724,6 +740,21 @@ export default function Navbar({
                           <div>
                             <div className="font-bold text-slate-900 text-xs sm:text-[13px] group-hover:text-blue-600 transition-colors">Chhotanagpur Inter College</div>
                             <div className="text-[11px] text-slate-500">JAC Code: CNIC-BK • Intermediate (+2)</div>
+                          </div>
+                        </Link>
+
+                        {/* 3. Degree College */}
+                        <Link
+                          to="/degree-college"
+                          onClick={() => setInstitutionsOpen(false)}
+                          className="flex items-center gap-3.5 px-4 py-2.5 text-xs text-slate-800 hover:bg-slate-50 font-medium transition-colors group"
+                        >
+                          <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                            <Award size={18} className="text-[#F59E0B]" />
+                          </div>
+                          <div>
+                            <div className="font-bold text-slate-900 text-xs sm:text-[13px] group-hover:text-amber-600 transition-colors">Degree College</div>
+                            <div className="text-[11px] text-slate-500">Maa Sumitra Thakur Degree College • BBMKU</div>
                           </div>
                         </Link>
                       </div>
@@ -762,7 +793,7 @@ export default function Navbar({
                     href="#contact"
                     className="px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
                   >
-                    Contact 
+                    Contact
                   </a>
                 </div>
 
@@ -822,8 +853,8 @@ export default function Navbar({
                     <button
                       onClick={() => setInstitutionsOpen(!institutionsOpen)}
                       className={`px-4 xl:px-4.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${institutionsOpen || isInstitutionsActive
-                          ? 'bg-[#2B3A8C] text-white'
-                          : 'text-white/90 hover:text-white hover:bg-[#202B6D]'
+                        ? 'bg-[#2B3A8C] text-white'
+                        : 'text-white/90 hover:text-white hover:bg-[#202B6D]'
                         }`}
                     >
                       Institutions <ChevronDown size={14} className={institutionsOpen ? 'rotate-180 transition-transform' : 'transition-transform'} />
@@ -836,7 +867,22 @@ export default function Navbar({
                           <span className="text-[10px] text-slate-500 font-normal">3 Campuses</span>
                         </div>
 
-                        {/* 1. Degree College */}
+                        {/* 1. Chhotanagpur Inter College */}
+                        <Link
+                          to="https://cnintercollege.vercel.app/"
+                          onClick={() => setInstitutionsOpen(false)}
+                          className="flex items-center gap-3.5 px-4 py-2.5 text-xs text-slate-800 hover:bg-slate-50 font-medium transition-colors border-b border-slate-100 group"
+                        >
+                          <div className="w-8 h-8 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                            <GraduationCap size={18} className="text-[#161F4C]" />
+                          </div>
+                          <div>
+                            <div className="font-bold text-slate-900 text-xs sm:text-[13px] group-hover:text-blue-600 transition-colors">Chhotanagpur Inter College</div>
+                            <div className="text-[11px] text-slate-500">JAC Code: CNIC-BK • Intermediate (+2)</div>
+                          </div>
+                        </Link>
+
+                        {/* 2. Degree College */}
                         <Link
                           to="/degree-college"
                           onClick={() => setInstitutionsOpen(false)}
@@ -848,21 +894,6 @@ export default function Navbar({
                           <div>
                             <div className="font-bold text-slate-900 text-xs sm:text-[13px] group-hover:text-amber-600 transition-colors">Degree College</div>
                             <div className="text-[11px] text-slate-500">Maa Sumitra Thakur Degree College • BBMKU</div>
-                          </div>
-                        </Link>
-
-                        {/* 2. Chhotanagpur Inter College */}
-                        <Link
-                          to="/inter-college"
-                          onClick={() => setInstitutionsOpen(false)}
-                          className="flex items-center gap-3.5 px-4 py-2.5 text-xs text-slate-800 hover:bg-slate-50 font-medium transition-colors border-b border-slate-100 group"
-                        >
-                          <div className="w-8 h-8 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                            <GraduationCap size={18} className="text-[#161F4C]" />
-                          </div>
-                          <div>
-                            <div className="font-bold text-slate-900 text-xs sm:text-[13px] group-hover:text-blue-600 transition-colors">Chhotanagpur Inter College</div>
-                            <div className="text-[11px] text-slate-500">JAC Code: CNIC-BK • Intermediate (+2)</div>
                           </div>
                         </Link>
 
@@ -936,7 +967,39 @@ export default function Navbar({
       {/* 4. Mobile & Tablet Navigation Drawer */}
       {mobileMenuOpen && (
         <div className="xl:hidden border-t border-slate-200 py-4 px-3 space-y-3 bg-white shadow-xl max-h-[85vh] overflow-y-auto animate-fadeIn">
-          
+
+          {/* Mobile Language Switcher (Shared / LocalStorage) */}
+          <div className="flex items-center justify-between p-2.5 bg-slate-100 rounded-xl mb-2 border border-slate-200">
+            <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+              <Languages size={15} className="text-amber-600" />
+              <span>Google Translate (अनुवाद)</span>
+            </span>
+            <div className="inline-flex items-center bg-slate-200 p-0.5 rounded-full border border-slate-300 text-xs font-bold">
+              <button
+                type="button"
+                onClick={() => setLang('hi')}
+                className={`px-3 py-1 rounded-full transition-all cursor-pointer ${
+                  lang === 'hi'
+                    ? 'bg-[#161F4C] text-white shadow-sm font-bold'
+                    : 'text-slate-700 hover:text-slate-900'
+                }`}
+              >
+                हिंदी
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang('en')}
+                className={`px-3 py-1 rounded-full transition-all cursor-pointer ${
+                  lang === 'en'
+                    ? 'bg-[#161F4C] text-white shadow-sm font-bold'
+                    : 'text-slate-700 hover:text-slate-900'
+                }`}
+              >
+                English
+              </button>
+            </div>
+          </div>
+
           {isDegreeCollege ? (
             /* Degree College Mobile Drawer */
             <div className="flex flex-col gap-1 text-sm">
@@ -962,7 +1025,7 @@ export default function Navbar({
                 <span className="px-4 text-[11px] font-extrabold uppercase tracking-wider text-amber-600 block">
                   Institutions (संस्थान)
                 </span>
-                
+
                 {/* 1. Welfare Society */}
                 <Link
                   to="/"
@@ -1086,7 +1149,7 @@ export default function Navbar({
                 <span className="px-4 text-[11px] font-extrabold uppercase tracking-wider text-amber-600 block">
                   Institutions (संस्थान)
                 </span>
-                
+
                 {/* 1. Welfare Society */}
                 <Link
                   to="/"
@@ -1202,7 +1265,7 @@ export default function Navbar({
                 <span className="px-4 text-[11px] font-extrabold uppercase tracking-wider text-amber-600 block">
                   Institutions (संस्थान)
                 </span>
-                
+
                 {/* 1. Welfare Society */}
                 <Link
                   to="/"
@@ -1213,17 +1276,7 @@ export default function Navbar({
                   <span className="font-bold text-slate-900">Welfare Society (MAEWS Main Portal)</span>
                 </Link>
 
-                {/* 2. Degree College */}
-                <Link
-                  to="/degree-college"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-800 hover:bg-slate-50 flex items-center gap-2"
-                >
-                  <Award size={16} className="text-[#F59E0B]" />
-                  <span className="font-bold text-slate-900">Degree College (Maa Sumitra Thakur Degree College)</span>
-                </Link>
-
-                {/* 3. Chhotanagpur Inter College */}
+                {/* 2. Chhotanagpur Inter College */}
                 <Link
                   to="/inter-college"
                   onClick={() => setMobileMenuOpen(false)}
@@ -1231,6 +1284,16 @@ export default function Navbar({
                 >
                   <GraduationCap size={16} className="text-[#161F4C]" />
                   <span className="font-bold text-slate-900">Chhotanagpur Inter College (JAC Intermediate)</span>
+                </Link>
+
+                {/* 3. Degree College */}
+                <Link
+                  to="/degree-college"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-800 hover:bg-slate-50 flex items-center gap-2"
+                >
+                  <Award size={16} className="text-[#F59E0B]" />
+                  <span className="font-bold text-slate-900">Degree College (Maa Sumitra Thakur Degree College)</span>
                 </Link>
               </div>
 
@@ -1316,18 +1379,8 @@ export default function Navbar({
                 <span className="px-4 text-[11px] font-extrabold uppercase tracking-wider text-amber-600 block">
                   Institutions (संस्थान)
                 </span>
-                
-                {/* 1. Degree College */}
-                <Link
-                  to="/degree-college"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-800 hover:bg-slate-50 flex items-center gap-2"
-                >
-                  <Award size={16} className="text-[#F59E0B]" />
-                  <span className="font-bold text-slate-900">Degree College (Maa Sumitra Thakur Degree College)</span>
-                </Link>
 
-                {/* 2. Chhotanagpur Inter College */}
+                {/* 1. Chhotanagpur Inter College */}
                 <Link
                   to="/inter-college"
                   onClick={() => setMobileMenuOpen(false)}
@@ -1335,6 +1388,16 @@ export default function Navbar({
                 >
                   <GraduationCap size={16} className="text-[#161F4C]" />
                   <span className="font-bold text-slate-900">Chhotanagpur Inter College (JAC Intermediate)</span>
+                </Link>
+
+                {/* 2. Degree College */}
+                <Link
+                  to="/degree-college"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-800 hover:bg-slate-50 flex items-center gap-2"
+                >
+                  <Award size={16} className="text-[#F59E0B]" />
+                  <span className="font-bold text-slate-900">Degree College (Maa Sumitra Thakur Degree College)</span>
                 </Link>
 
                 {/* 3. Maa Sumitra Ki Pathshala */}

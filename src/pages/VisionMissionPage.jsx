@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { useLanguage } from '../context/LanguageContext';
 import { 
   FaEye, FaBullseye, FaHandsHelping, FaGraduationCap, 
   FaHospitalUser, FaUserNurse, FaUniversity, FaChild, 
@@ -9,7 +10,7 @@ import {
 } from 'react-icons/fa';
 
 export default function VisionMissionPage() {
-  const [lang, setLang] = useState('hi'); // 'hi' for Hindi, 'en' for English
+  const { lang } = useLanguage();
   const location = useLocation();
 
   useEffect(() => {
@@ -33,7 +34,7 @@ export default function VisionMissionPage() {
       // Hero Overview Card (Merged Vision & Mission)
       heroCardTitle: "हमारा उद्देश्य और विजन (Our Vision & Mission)",
       heroCardSubtitle: "COMPREHENSIVE SOCIAL, EDUCATIONAL & HEALTHCARE MANDATE",
-      heroIntro: "हमारा मुख्य उद्देश्य झारखण्ड प्रदेश के उन क्षेत्रों तक गुणवत्तापूर्ण और उच्च शिक्षा पहुँचाना है, जहाँ आज भी संसाधनों की कमी है। हम शिक्षा को केवल साक्षरता तक सीमित न रखकर, युवाओं को आत्मनिर्भर और समाज के प्रति जिम्मेदार नागरिक बनाने के मिशन पर काम कर रहे हैं। इसके साथ ही, समाज के वंचित, असहाय बुजुर्गों, अनाथ बच्चों और बेसहारा पशुओं की सेवा करना हमारा परम लक्ष्य है।",
+      heroIntro: "हमारा मुख्य उद्देश्य भारत के विभिन्न प्रदेशों के उन क्षेत्रों तक गुणवत्तापूर्ण और उच्च शिक्षा पहुँचाना है, जहाँ आज भी संसाधनों की कमी है। हम शिक्षा को केवल साक्षरता तक सीमित न रखकर, युवाओं को आत्मनिर्भर और समाज के प्रति जिम्मेदार नागरिक बनाने के मिशन पर काम कर रहे हैं। इसके साथ ही, समाज के वंचित, असहाय बुजुर्गों, अनाथ बच्चों और बेसहारा पशुओं की सेवा करना हमारा परम लक्ष्य है।",
       philosophyQuote: "शिक्षा और स्वास्थ्य ही समाज में वास्तविक और स्थाई बदलाव ला सकते हैं।",
 
       // 1. शिक्षा के क्षेत्र में हमारे प्रयास (Educational Initiatives)
@@ -71,7 +72,7 @@ export default function VisionMissionPage() {
       healthSectionSubtitle: "संस्था जन-स्वास्थ्य को लेकर बेहद गंभीर है। हम समाज को जानलेवा और गंभीर बीमारियों से बचाने तथा प्रभावित लोगों की मदद के लिए निरंतर कार्य कर रहे हैं:",
       healthInitiatives: [
         {
-          title: "एड्स, टीबी, कैंसर, कुष्ठ एवं अन्य असाध्य रोगों का नियंत्रण",
+          title: "एड्स, टीबी, कैंसर, हृदय रोग, कुष्ठ एवं अन्य असाध्य रोगों का नियंत्रण",
           badge: "Critical Disease Control",
           icon: FaHeartbeat,
           desc: "समाज में एड्स (HIV/AIDS), टीबी (Tuberculosis), कैंसर, कुष्ठ एवं अन्य असाध्य रोगों के प्रति व्यापक जागरूकता फैलाना, समय पर निःशुल्क जांच सुनिश्चित करना और मरीजों को सही परामर्श व आर्थिक सहायता प्रदान करना।"
@@ -372,44 +373,6 @@ export default function VisionMissionPage() {
             <FaChevronRight className="text-[10px]" />
             <span className="text-amber-400 font-semibold">{lang === 'hi' ? 'उद्देश्य और विजन' : 'Vision & Mission'}</span>
           </div>
-        </div>
-      </div>
-
-      {/* 2. Bilingual Switcher Bar (Matches About Society Pill Exactly) */}
-      <div className="sticky top-16 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 py-3 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
-          
-          <div className="flex items-center gap-2 text-xs text-slate-600 font-medium">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span>{lang === 'hi' ? 'भाषा का चयन करें (Select Language):' : 'Choose Reading Language:'}</span>
-          </div>
-
-          {/* Capsule Toggle Pill */}
-          <div className="inline-flex items-center bg-slate-200/90 p-1 rounded-full border border-slate-300 shadow-inner">
-            <button
-              type="button"
-              onClick={() => setLang('hi')}
-              className={`px-5 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-extrabold transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
-                lang === 'hi'
-                  ? 'bg-[#030C1B] text-[#B91C1C] shadow-md'
-                  : 'text-slate-800 hover:text-[#030C1B] font-bold'
-              }`}
-            >
-              <span>हिंदी संदेश</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setLang('en')}
-              className={`px-5 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-extrabold transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
-                lang === 'en'
-                  ? 'bg-[#030C1B] text-[#B91C1C] shadow-md'
-                  : 'text-slate-800 hover:text-[#030C1B] font-bold'
-              }`}
-            >
-              <span>English Message</span>
-            </button>
-          </div>
-
         </div>
       </div>
 
@@ -778,7 +741,7 @@ export default function VisionMissionPage() {
             <h2 className="font-serif font-extrabold text-2xl sm:text-3xl text-navy-950 tracking-tight">
               {activeContent.futureSocialTitle}
             </h2>
-            <p className="text-slate-600 text-sm sm:text-base leading-relaxed max-w-4xl">
+            <p className="text-slate-600 text-base sm:text-base leading-relaxed max-w-4xl">
               {activeContent.futureSocialSubtitle}
             </p>
           </div>
@@ -830,7 +793,7 @@ export default function VisionMissionPage() {
               {activeContent.joinTitle}
             </h2>
 
-            <p className="text-slate-300 text-sm sm:text-base md:text-lg leading-relaxed max-w-3xl mx-auto">
+            <p className="text-slate-300 text-sm sm:text-base md:text-3xl leading-relaxed max-w-3xl mx-auto">
               {activeContent.joinDesc}
             </p>
 

@@ -16,7 +16,7 @@ export default function PathshalaHero({ onOpenApplyModal }) {
       subtitle: "Bokaro, Jharkhand",
       description: "A transformative community learning and smart digital classroom center by Manju Aryan Educational & Welfare Society, bringing quality primary education, moral values, and free learning kits to underprivileged children.",
       badge: "650+ Active Primary Learners • 100% Free Uniforms & Books",
-      image: "/paathshala.jpg"
+      image: "/paathshala.jpeg"
     },
     {
       id: 2,

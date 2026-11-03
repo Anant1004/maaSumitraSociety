@@ -8,7 +8,7 @@ export const societyData = {
   sloganHindi: "शिक्षित समाज, सशक्त राष्ट्र",
   registrationNo: "13",
   registrationYear: "2007-08",
-  jurisdiction: "Entire Jharkhand (संपूर्ण झारखंड)",
+  jurisdiction: "Entire Jharkhand (संपूर्ण भारत)",
   location: "Jharkhand (झारखंड)",
   establishedYear: "2007–08",
   headquarters: "Main Office Campus, Bokaro, Jharkhand - 827001",
@@ -22,7 +22,7 @@ export const societyData = {
     nameEnglish: "Manju Aryan Educational & Welfare Society",
     registrationNo: "13",
     registrationYear: "2007-08",
-    jurisdiction: "संपूर्ण झारखंड (Entire Jharkhand)",
+    jurisdiction: "संपूर्ण भारत (Entire Jharkhand)",
     location: "झारखंड",
     slogan: "शिक्षित समाज, सशक्त राष्ट्र",
     sloganEnglish: "An Educated Society, An Empowered Nation",
@@ -40,7 +40,7 @@ export const societyData = {
       role: "Eminent Educationist and Social Visionary"
     },
     {
-      name: "Dhanashwar Kumar Thakur",
+      name: "Dhaneshwar Kumar Thakur",
       nameHindi: "धनेश्वर कुमार ठाकुर",
       designation: "Secretary (सचिव)",
       role: "Social Reformer and Managing Trustee"
@@ -73,7 +73,7 @@ export const societyData = {
     paragraphs: [
       "Manju Aryan Educational & Welfare Society (Registration No. 13, Registration Year: 2007–08) is a leading and reputed registered educational and welfare society based in Jharkhand.",
       "मंजू आर्यन एजुकेशनल एंड वेल्फेयर सोसाइटी (पंजीकरण संख्या: 13, वर्ष: 2007-08) झारखंड में स्थित एक अग्रणी और प्रतिष्ठित पंजीकृत शैक्षणिक एवं जनकल्याणकारी संस्था है। पिछले डेढ़ दशक से अधिक समय से हमारी संस्था पूरे झारखंड के ग्रामीण और शहरी क्षेत्रों में उच्च शिक्षा के प्रसार, ग्रामीण युवाओं के कौशल विकास और वंचित वर्गों के सामाजिक-आर्थिक उत्थान के लिए एवं समाज के हर वर्ग तक उच्च एवं गुणवत्तापूर्ण शिक्षा पहुँचाने के लिए निरंतर पूरी प्रतिबद्धता के साथ कार्य कर रही है।",
-      "यह संस्था न केवल शिक्षा के क्षेत्र में, बल्कि पर्यावरण संरक्षण एवं स्वास्थ्य के क्षेत्र में एड्स, टीबी, कैंसर, कुष्ठ एवं अन्य असाध्य रोगों के लिए महत्वपूर्ण कार्य कर रही है। इसके अलावा अनाथालय, वृद्धाश्रम, गौशाला, स्वास्थ्य एवं शिक्षा के क्षेत्र में अनेक प्रस्तावित योजनाएँ हैं, जो निकट भविष्य में आप सभी के सहयोग से समाज के गरीब, असहाय, पिछड़े एवं वंचित वर्गों के लिए समर्पित होंगी।",
+      "यह संस्था न केवल शिक्षा के क्षेत्र में, बल्कि पर्यावरण संरक्षण एवं स्वास्थ्य के क्षेत्र में एड्स, टीबी, कैंसर,हृदय रोग, कुष्ठ एवं अन्य असाध्य रोगों के लिए महत्वपूर्ण कार्य कर रही है। इसके अलावा अनाथालय, वृद्धाश्रम, गौशाला, स्वास्थ्य एवं शिक्षा के क्षेत्र में अनेक प्रस्तावित योजनाएँ हैं, जो निकट भविष्य में आप सभी के सहयोग से समाज के गरीब, असहाय, पिछड़े एवं वंचित वर्गों के लिए समर्पित होंगी।",
       "हमारा दृढ़ विश्वास है कि 'शिक्षा और स्वास्थ्य ही समाज में वास्तविक और स्थाई बदलाव ला सकते हैं।' (Education and Healthcare are the true foundations of lasting social transformation). Guided by this vision, the organization works tirelessly to expand access to quality education, healthcare, and community welfare programs across Jharkhand."
     ],
     motto: "Education and Healthcare are the true foundations of lasting social transformation. (शिक्षा और स्वास्थ्य ही समाज में वास्तविक और स्थाई बदलाव ला सकते हैं।)"
@@ -81,7 +81,7 @@ export const societyData = {
 
   secretaryMessage: {
     title: "Secretary’s Message (सचिव का संदेश)",
-    author: "Dhanashwar Kumar Thakur",
+    author: "Dhaneshwar Kumar Thakur",
     authorHindi: "धनेश्वर कुमार ठाकुर",
     designation: "Secretary (सचिव)",
     organization: "Manju Aryan Educational & Welfare Society",
@@ -235,7 +235,7 @@ export const societyData = {
       programsCount: "Live Classes • Recorded Videos • Digital Study Materials",
       studentCount: "1,200+ Active Online Learners",
       isFlagship: false,
-      image: "/paathshala.jpg"
+      image: "/paathshala.jpeg"
     }
   ],
 

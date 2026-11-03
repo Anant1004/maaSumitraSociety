@@ -62,11 +62,12 @@ export default {
         darkText: '#111827',
       },
       fontFamily: {
-        sans: ['"Inter"', 'sans-serif'],
-        serif: ['"Merriweather"', 'Georgia', 'serif'],
+        sans: ['"Inter"', '"Noto Serif Devanagari"', 'sans-serif'],
+        serif: ['"Merriweather"', '"Noto Serif Devanagari"', '"Martel"', '"Mangal"', 'Georgia', 'serif'],
         display: ['"Cinzel"', 'Georgia', 'serif'],
-        heading: ['"Poppins"', 'sans-serif'],
+        heading: ['"Poppins"', '"Noto Serif Devanagari"', 'sans-serif'],
         poppins: ['"Poppins"', 'sans-serif'],
+        hindi: ['"Noto Serif Devanagari"', '"Martel"', '"Mangal"', '"Kokila"', '"Utsaah"', 'serif'],
       },
       borderRadius: {
         'xl': '16px',

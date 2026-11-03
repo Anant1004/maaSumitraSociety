@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
+import {
   FaQuoteLeft, FaCheckCircle, FaChevronDown, FaChevronUp
 } from 'react-icons/fa';
 import { FaArrowTrendUp } from 'react-icons/fa6';
@@ -22,13 +22,13 @@ export default function SecretaryMessageSection() {
     titleHindi: "सचिव का संदेश",
     subtitleEnglish: "Vision and message from the Secretary of Manju Aryan Educational & Welfare Society",
     subtitleHindi: "मंजू आर्यन एजुकेशनल एंड वेल्फेयर सोसाइटी के सचिव का विचार एवं संदेश",
-    author: societyData.secretaryMessage.author || "Dhanashwar Kumar Thakur",
+    author: societyData.secretaryMessage.author || "Dhaneshwar Kumar Thakur",
     authorHindi: societyData.secretaryMessage.authorHindi || "धनेश्वर कुमार ठाकुर",
     designation: 'Secretary',
     designationHindi: 'सचिव',
     organization: societyData.secretaryMessage.organization,
-    roleDesc: 'Social Reformer & Managing Trustee • समाज सुधारक एवं प्रबंध न्यासी',
-    image: '/profileHero2.jfif',
+    roleDesc: 'Manju Aryan Educational & Welfare Society',
+    image: '/dhaneswarthakur.jpeg',
     mottoEnglish: societyData.secretaryMessage.mottoEnglish,
     mottoHindi: societyData.secretaryMessage.mottoHindi,
     salutation: societyData.secretaryMessage.salutation,
@@ -80,21 +80,19 @@ export default function SecretaryMessageSection() {
           <div className="flex items-center bg-slate-200/80 p-1.5 rounded-2xl shrink-0 self-start md:self-auto border border-slate-300">
             <button
               onClick={() => setLang('hi')}
-              className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all flex items-center gap-1.5 cursor-pointer ${
-                lang === 'hi'
+              className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all flex items-center gap-1.5 cursor-pointer ${lang === 'hi'
                   ? 'bg-navy-950 text-red-700 shadow-md'
                   : 'text-slate-700 hover:text-navy-950 font-semibold'
-              }`}
+                }`}
             >
               <span>हिंदी संदेश</span>
             </button>
             <button
               onClick={() => setLang('en')}
-              className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all flex items-center gap-1.5 cursor-pointer ${
-                lang === 'en'
+              className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all flex items-center gap-1.5 cursor-pointer ${lang === 'en'
                   ? 'bg-navy-950 text-red-700 shadow-md'
                   : 'text-slate-700 hover:text-navy-950 font-semibold'
-              }`}
+                }`}
             >
               <span>English Message</span>
             </button>
@@ -158,7 +156,7 @@ export default function SecretaryMessageSection() {
             <div className="lg:col-span-8 flex flex-col">
               <div className="p-6 sm:p-8 md:p-9 flex-1 flex flex-col justify-between space-y-4 bg-slate-50/70 rounded-3xl border border-slate-200/80 shadow-sm">
                 <div className="space-y-4">
-                  
+
                   {/* Salutation & Quote Header */}
                   <div className="flex items-start space-x-3 border-b border-slate-200/80 pb-3">
                     <div className="w-10 h-10 rounded-xl bg-gold-500/20 text-[#B91C1C] flex items-center justify-center text-lg shrink-0">

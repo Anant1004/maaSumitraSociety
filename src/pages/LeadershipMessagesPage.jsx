@@ -3,9 +3,10 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FaUserTie, FaQuoteLeft, FaCheckCircle, FaChevronRight } from 'react-icons/fa';
 import { societyData } from '../data/societyData';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function LeadershipMessagesPage() {
-  const [lang, setLang] = useState('en');
+  const { lang } = useLanguage();
   const { presidentMessage, secretaryMessage } = societyData;
   const location = useLocation();
 
@@ -48,32 +49,6 @@ export default function LeadershipMessagesPage() {
 
       {/* Main Container */}
       <div className="max-w-full mx-auto px-4 sm:px-8 lg:px-16 py-12 md:py-16 space-y-16">
-        
-        {/* Language Switcher Bar */}
-        <div className="flex justify-end">
-          <div className="flex items-center bg-slate-200 p-1 rounded-2xl border border-slate-300 shadow-sm">
-            <button
-              onClick={() => setLang('hi')}
-              className={`px-5 py-2 rounded-xl text-xs font-extrabold transition-all ${
-                lang === 'hi'
-                  ? 'bg-navy-950 text-gold-400 shadow'
-                  : 'text-slate-700 hover:text-navy-950'
-              }`}
-            >
-              <span>हिंदी संदेश</span>
-            </button>
-            <button
-              onClick={() => setLang('en')}
-              className={`px-5 py-2 rounded-xl text-xs font-extrabold transition-all ${
-                lang === 'en'
-                  ? 'bg-navy-950 text-gold-400 shadow'
-                  : 'text-slate-700 hover:text-navy-950'
-              }`}
-            >
-              <span>English Messages</span>
-            </button>
-          </div>
-        </div>
 
         {/* SECTION 1: PRESIDENT'S MESSAGE */}
         <section id="president-message" className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200/90 shadow-xl relative overflow-hidden space-y-8">

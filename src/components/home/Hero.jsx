@@ -2,8 +2,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  GraduationCap,
-  Sparkles,
   ChevronLeft,
   ChevronRight,
   ArrowRight
@@ -16,25 +14,25 @@ export default function Hero({ onOpenApplyModal, onScrollToSection }) {
 
   // 3 Society-focused slides featuring Society mandate, healthcare, and women empowerment
   const slides = [
-    {
-      id: 1,
-      name: "Manju Aryan Educational & Welfare Society",
-      slogan: "Registered Society • Reg. No. 13 (2007–08)",
-      tagline: "A premier educational and social welfare society advancing quality school & higher education, student scholarships, and healthcare initiatives across Jharkhand.",
-      badge: "पंजीकरण संख्या: 13 (वर्ष: 2007-08)",
-      image: "/profileHero1.jpg",
-      cardTitle: "Manju Aryan Educational & Welfare Society",
-      cardSubtitle: "Registered Society"
-    },
+    // {
+    //   id: 1,
+    //   name: "Manju Aryan Educational & Welfare Society",
+    //   slogan: "Registered Society • Reg. No. 13 (2007–08)",
+    //   tagline: "A premier educational and social welfare society advancing quality school & higher education, student scholarships, and healthcare initiatives across Jharkhand.",
+    //   badge: "पंजीकरण संख्या: 13 (वर्ष: 2007-08)",
+    //   image: "/profileHero1.jpg",
+    //   cardTitle: "Manju Aryan Educational & Welfare Society",
+    //   cardSubtitle: "Registered Society"
+    // },
     {
       id: 2,
       name: "Founder of the Society",
       slogan: "Dr. Kamlesh Thakur • संस्थापक एवं मुख्य संरक्षक",
       tagline: "Visionary educationist and founder of Manju Aryan Educational & Welfare Society, dedicated to expanding higher learning opportunities, student scholarships, and social welfare across Jharkhand.",
       badge: "संस्थापक • Founder of Society",
-      image: "/profileHero1.jpg",
+      image: "/kamleshthakur2.jpeg",
       cardTitle: "Dr. Kamlesh Thakur",
-      cardSubtitle: "Founder of Society"
+      cardSubtitle: "Founder"
     },
     {
       id: 3,
@@ -42,20 +40,30 @@ export default function Hero({ onOpenApplyModal, onScrollToSection }) {
       slogan: "Akhilanad Prasad • अध्यक्षीय विजन एवं मार्गदर्शन",
       tagline: "Steering academic governance, progressive institution building, and holistic education to empower students with knowledge, moral values, and future leadership skills.",
       badge: "अध्यक्ष • President of Society",
-      image: "/profileHero2.jfif",
-      cardTitle: "Dr. Akhilanad Prasad",
-      cardSubtitle: "President of Society"
+      image: "/akhilprasad3.jpeg",
+      cardTitle: "Akhilanad Prasad",
+      cardSubtitle: "President"
     },
     {
       id: 4,
       name: "Secretary of the Society",
-      slogan: "Dhanashwar Kumar Thakur • सचिव एवं प्रशासनिक नेतृत्व",
+      slogan: "Dhaneshwar Kumar Thakur • सचिव एवं प्रशासनिक नेतृत्व",
       tagline: "Leading grassroots administrative execution across degree colleges, intermediate schooling, free child literacy, and comprehensive community welfare programs across Jharkhand.",
-      badge: "सचिव • Secretary",
-      image: "/profileHero3.jfif",
-      cardTitle: "Dr. Dhanashwar kumar Thakur",
-      cardSubtitle: "Secretary of Society"
-    }
+      badge: "सचिव • Secretary of the Society",
+      image: "/dhaneswarthakur.jpeg",
+      cardTitle: "Dhaneshwar kumar Thakur",
+      cardSubtitle: "Secretary"
+    },
+    {
+      id: 5,
+      name: "Director of the Society",
+      slogan: "Manish Kumar Rishi • Director",
+      tagline: "A premier educational and social welfare society advancing quality school & higher education, student scholarships, and healthcare initiatives across Jharkhand.",
+      badge: "निदेशक • Director of Society",
+      image: "/Mkrishi.jpeg",
+      cardTitle: "Manish Kumar Rishi",
+      cardSubtitle: "Director"
+    },
   ];
 
   // Auto-advance slides every 7 seconds unless hovered
@@ -114,7 +122,7 @@ export default function Hero({ onOpenApplyModal, onScrollToSection }) {
       />
 
       {/* Main Container */}
-      <div className="relative z-10 w-full max-w-8xl mx-auto px-4 sm:px-8 lg:px-12 py-10 sm:py-14 lg:py-16">
+      <div className="relative z-10 w-full max-w-8xl mx-auto px-4 sm:px-8 lg:px-12 sm:pt-14  pb-16 sm:pb-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
           {/* Left Column: Original Text Content with Reference UI Style */}
@@ -130,8 +138,8 @@ export default function Hero({ onOpenApplyModal, onScrollToSection }) {
 
             {/* Slogan / Location Sub-kicker in warm orange */}
             <div>
-              <p className="text-[#8e0604] font-bold text-sm sm:text-base md:text-lg tracking-wide">
-                {activeSlide.slogan} 
+              <p className="text-blue-500 font-bold text-sm sm:text-base md:text-xl tracking-wide">
+                {activeSlide.slogan}
               </p>
             </div>
 
@@ -181,8 +189,8 @@ export default function Hero({ onOpenApplyModal, onScrollToSection }) {
                     onClick={() => setCurrentSlide(index)}
                     aria-label={`Switch to slide ${index + 1}`}
                     className={`transition-all duration-300 rounded-full cursor-pointer ${isActive
-                        ? 'w-7 sm:w-8 h-2 bg-[#8e0604] shadow-sm shadow-orange-500/50'
-                        : 'w-2 h-2 bg-slate-600 hover:bg-slate-400'
+                      ? 'w-7 sm:w-8 h-2 bg-[#8e0604] shadow-sm shadow-orange-500/50'
+                      : 'w-2 h-2 bg-slate-600 hover:bg-slate-400'
                       }`}
                   />
                 );
@@ -227,36 +235,36 @@ export default function Hero({ onOpenApplyModal, onScrollToSection }) {
                   <h3 className="text-white font-bold text-base sm:text-lg tracking-tight leading-snug">
                     {activeSlide.cardTitle}
                   </h3>
-                  <p className="text-[#8e0604] text-xs sm:text-sm font-medium tracking-wide">
+                  <p className="text-yellow-400 text-xs sm:text-sm font-medium tracking-wide">
                     {activeSlide.cardSubtitle}
                   </p>
                 </div>
-              </div>
-
-              {/* Slide Navigation Arrows on desktop */}
-              <div className="hidden sm:flex items-center justify-between absolute -bottom-12 right-2 gap-2">
-                <button
-                  type="button"
-                  onClick={prevSlide}
-                  className="w-8 h-8 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center border border-slate-700 transition-all cursor-pointer"
-                  aria-label="Previous Slide"
-                >
-                  <ChevronLeft size={16} />
-                </button>
-                <button
-                  type="button"
-                  onClick={nextSlide}
-                  className="w-8 h-8 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center border border-slate-700 transition-all cursor-pointer"
-                  aria-label="Next Slide"
-                >
-                  <ChevronRight size={16} />
-                </button>
               </div>
 
             </div>
           </div>
 
         </div>
+      </div>
+
+      {/* Slide Navigation Arrows centered in the whole slider */}
+      <div className="absolute bottom-5 sm:bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center justify-center gap-3">
+        <button
+          type="button"
+          onClick={prevSlide}
+          className="w-9 h-9 rounded-full bg-slate-800/90 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center border border-slate-700 transition-all cursor-pointer shadow-lg hover:border-slate-500"
+          aria-label="Previous Slide"
+        >
+          <ChevronLeft size={18} />
+        </button>
+        <button
+          type="button"
+          onClick={nextSlide}
+          className="w-9 h-9 rounded-full bg-slate-800/90 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center border border-slate-700 transition-all cursor-pointer shadow-lg hover:border-slate-500"
+          aria-label="Next Slide"
+        >
+          <ChevronRight size={18} />
+        </button>
       </div>
     </section>
   );

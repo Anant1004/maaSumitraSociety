@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { LanguageProvider } from './context/LanguageContext';
 
 // Layout & Global Components
 import Navbar from './components/layout/Navbar';
@@ -40,7 +41,8 @@ export default function App() {
   };
 
   return (
-    <Router>
+    <LanguageProvider>
+      <Router>
       {/* Reset Scroll position on route navigation */}
       <ScrollToTop />
 
@@ -148,6 +150,7 @@ export default function App() {
         <FloatingActions />
 
       </div>
-    </Router>
+      </Router>
+    </LanguageProvider>
   );
 }

@@ -35,7 +35,7 @@ export const HERO_SLIDES = [
     id: 3,
     title: "Transforming Rural Lives Through Social Initiatives",
     subtitle: "Free rural healthcare checkup camps, digital literacy drives, and women self-help skill centers across 50+ adopted villages.",
-    bgImage: "/paathshala.jpg",
+    bgImage: "/paathshala.jpeg",
     badge: "Community Impact",
     ctaPrimary: "Our Social Initiatives",
     ctaSecondary: "Support Our Cause",
