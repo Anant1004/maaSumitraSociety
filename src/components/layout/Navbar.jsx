@@ -5,10 +5,26 @@ import {
   Phone, Mail, Award, BookOpen, GraduationCap, Menu, X, Globe, Languages,
   Search, UserCheck, ChevronDown, Bell, Landmark, Home, Image, User, Info, Target, ShieldCheck, HeartHandshake, Atom, LogIn
 } from 'lucide-react';
-import { societyData } from '../../data/societyData';
-import { collegeData } from '../../data/collegeData';
-import { interCollegeData } from '../../data/interCollegeData';
-import { pathshalaData } from '../../data/pathshalaData';
+
+// Inlined institution contact & registration metadata
+const collegeData = {
+  collegeCode: '25014',
+  naacGrade: "Grade 'B+'",
+  ugcStatus: 'UGC Recognized 2(f) & 12(B)',
+  contact: { phone: '+91 94311 25482', email: 'mstdc.bokaro@gmail.com' }
+};
+const interCollegeData = {
+  jacCode: 'CNIC-BK',
+  contact: { phone: '+91 94150 12345', email: 'cnic.bokaro@gmail.com' }
+};
+const pathshalaData = {
+  code: 'MSKP-DIGI',
+  contact: { phone: '+91 94150 12345', email: 'pathshala@maasumitrasociety.edu.in' }
+};
+const societyData = {
+  phone: '+91 94311 25482',
+  email: 'info@maasumitrasociety.edu.in'
+};
 
 export default function Navbar({
   onOpenApplyModal,

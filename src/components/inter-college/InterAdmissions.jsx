@@ -3,7 +3,16 @@ import {
   GraduationCap, FileCheck, Phone, CheckCircle2, 
   HelpCircle, Download, Clock
 } from 'lucide-react';
-import { interCollegeData } from '../../data/interCollegeData';
+
+// Inlined contact phone
+const interCollegeData = {
+  contact: {
+  "phone": "+91 94150 12345",
+  "altPhone": "+91 98390 67890",
+  "email": "cnic.bokaro@gmail.com",
+  "address": "Chhotanagpur Inter College Campus, Dugda, Bokaro, Jharkhand - 828404"
+}
+};
 
 export default function InterAdmissions({ onOpenApplyModal }) {
   const steps = [

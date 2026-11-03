@@ -3,7 +3,49 @@ import {
   GraduationCap, Award, ChevronRight, ChevronLeft, 
   Sparkles, PhoneCall, BookOpen, CheckCircle
 } from 'lucide-react';
-import { interCollegeData } from '../../data/interCollegeData';
+
+// Inlined inter hero metadata
+const interCollegeData = {
+  jacCode: "CNIC-BK",
+  contact: {
+  "phone": "+91 94150 12345",
+  "altPhone": "+91 98390 67890",
+  "email": "cnic.bokaro@gmail.com",
+  "address": "Chhotanagpur Inter College Campus, Dugda, Bokaro, Jharkhand - 828404"
+},
+  stats: [
+  {
+    "label": "JAC Board Pass Rate",
+    "value": "97.8%",
+    "suffix": "Annual Average"
+  },
+  {
+    "label": "Intermediate Students",
+    "value": "1,800+",
+    "suffix": "Class 11 & 12"
+  },
+  {
+    "label": "State Rankers Produced",
+    "value": "25+",
+    "suffix": "Top 100 in JAC"
+  },
+  {
+    "label": "Dedicated Lecturers",
+    "value": "45+",
+    "suffix": "Post-Graduate Teachers"
+  },
+  {
+    "label": "Practical Science Labs",
+    "value": "3",
+    "suffix": "Physics, Chem, Bio"
+  },
+  {
+    "label": "Years of Excellence",
+    "value": "18+",
+    "suffix": "In Bokaro District"
+  }
+]
+};
 
 export default function InterHero({ onOpenApplyModal }) {
   const [currentSlide, setCurrentSlide] = useState(0);

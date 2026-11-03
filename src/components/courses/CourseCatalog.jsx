@@ -3,7 +3,242 @@ import {
   BookOpen, Clock, Users, Award, CheckCircle2, 
   ChevronRight, X, GraduationCap, ArrowUpRight, DollarSign, Info
 } from 'lucide-react';
-import { collegeData } from '../../data/collegeData';
+
+// Inlined courses
+const collegeData = {
+  courses: [
+  {
+    "id": "ba",
+    "code": "UG-BA-01",
+    "title": "Bachelor of Arts (B.A.)",
+    "level": "Undergraduate",
+    "stream": "Arts",
+    "duration": "3 Years (6 Semesters)",
+    "eligibility": "10+2 passed in any stream from recognized Board with minimum 45% marks.",
+    "annualFee": "₹ 8,500 / year",
+    "seats": 420,
+    "description": "A comprehensive humanities program encouraging analytical thinking, cultural awareness, and literary proficiency. Choose major/minor combinations in Literature, History, Political Science, Economics, and Sociology.",
+    "subjects": [
+      "Hindi Literature",
+      "English Literature",
+      "Political Science",
+      "History",
+      "Sociology",
+      "Economics",
+      "Geography",
+      "Psychology"
+    ],
+    "careerOptions": [
+      "Civil Services / State Administrative Services",
+      "Education & Teaching",
+      "Journalism & Content Writing",
+      "Public Administration & Social Sector Organizations",
+      "Higher Studies (M.A., B.Ed., LL.B.)"
+    ]
+  },
+  {
+    "id": "bsc-maths",
+    "code": "UG-BSC-02",
+    "title": "Bachelor of Science (B.Sc. PCM / CS)",
+    "level": "Undergraduate",
+    "stream": "Science",
+    "duration": "3 Years (6 Semesters)",
+    "eligibility": "10+2 passed with Physics, Chemistry & Mathematics (PCM) with minimum 50% aggregate.",
+    "annualFee": "₹ 14,500 / year",
+    "seats": 240,
+    "description": "Rigorous scientific training with state-of-the-art Physics labs, Advanced Mathematics modules, and Computer Programming courses. Designed for research and tech aspirations.",
+    "subjects": [
+      "Physics",
+      "Chemistry",
+      "Mathematics",
+      "Computer Science",
+      "Industrial Electronics"
+    ],
+    "careerOptions": [
+      "Software Engineering & Data Analysis",
+      "Scientific Research Labs",
+      "Defense & Railway Services",
+      "Banking & Actuarial Sciences",
+      "Higher Studies (M.Sc., M.C.A., B.Ed.)"
+    ]
+  },
+  {
+    "id": "bsc-bio",
+    "code": "UG-BSC-03",
+    "title": "Bachelor of Science (B.Sc. ZBC)",
+    "level": "Undergraduate",
+    "stream": "Science",
+    "duration": "3 Years (6 Semesters)",
+    "eligibility": "10+2 passed with Physics, Chemistry & Biology (PCB) with minimum 50% aggregate.",
+    "annualFee": "₹ 14,500 / year",
+    "seats": 180,
+    "description": "In-depth study of biological sciences including Zoology, Botany, and Bio-Chemistry. Features specialized botanical gardens, tissue culture labs, and zoological specimen collections.",
+    "subjects": [
+      "Zoology",
+      "Botany",
+      "Chemistry",
+      "Environmental Science",
+      "Biotechnology Fundamentals"
+    ],
+    "careerOptions": [
+      "Pharmaceutical Industry",
+      "Environmental Consulting",
+      "Agricultural & Forest Services",
+      "Medical Lab Technology",
+      "Higher Studies (M.Sc. Life Sciences, Biotechnology)"
+    ]
+  },
+  {
+    "id": "bcom",
+    "code": "UG-BCOM-04",
+    "title": "Bachelor of Commerce (B.Com. Hons / Gen)",
+    "level": "Undergraduate",
+    "stream": "Commerce",
+    "duration": "3 Years (6 Semesters)",
+    "eligibility": "10+2 passed in Commerce or Science with minimum 48% marks.",
+    "annualFee": "₹ 11,000 / year",
+    "seats": 240,
+    "description": "Comprehensive business degree focusing on Corporate Accounting, Financial Management, Taxation, Business Law, and Tally ERP training.",
+    "subjects": [
+      "Financial Accounting",
+      "Corporate Law",
+      "Income Tax & GST",
+      "Cost Accounting",
+      "Business Economics",
+      "Banking & Insurance",
+      "E-Commerce"
+    ],
+    "careerOptions": [
+      "Chartered Accountancy (CA) / CS Pathway",
+      "Banking & Investment Firms",
+      "Tax Consultancy & Auditing",
+      "Corporate Finance & Risk Analysis",
+      "Higher Studies (M.Com., M.B.A.)"
+    ]
+  },
+  {
+    "id": "bed",
+    "code": "UG-BED-05",
+    "title": "Bachelor of Education (B.Ed.)",
+    "level": "Professional",
+    "stream": "Education",
+    "duration": "2 Years (4 Semesters)",
+    "eligibility": "Graduation (B.A./B.Sc./B.Com.) or Post-Graduation with minimum 50% marks (State CET Qualified).",
+    "annualFee": "₹ 32,000 / year",
+    "seats": 100,
+    "description": "NCTE approved premier teacher preparation program incorporating modern micro-teaching techniques, digital pedagogy, educational psychology, and school internship.",
+    "subjects": [
+      "Childhood & Growing Up",
+      "Contemporary India & Education",
+      "Learning & Teaching",
+      "Pedagogy of School Subjects",
+      "ICT in Education",
+      "School Internship Project"
+    ],
+    "careerOptions": [
+      "Senior Secondary School Teacher (TGT/PGT)",
+      "Educational Administrator",
+      "Curriculum Designer",
+      "Instructional Coordinator",
+      "Competitive Exam Coaching Educator"
+    ]
+  },
+  {
+    "id": "ma-hindi",
+    "code": "PG-MA-06",
+    "title": "Master of Arts in Hindi (M.A.)",
+    "level": "Postgraduate",
+    "stream": "Arts",
+    "duration": "2 Years (4 Semesters)",
+    "eligibility": "Bachelor's Degree with Hindi as a major subject with minimum 50% marks.",
+    "annualFee": "₹ 10,500 / year",
+    "seats": 60,
+    "description": "Advanced study of Classical & Modern Hindi Literature, Literary Criticism, Linguistics, and Translation Studies.",
+    "subjects": [
+      "Hindi Sahitya ka Itihas",
+      "Aadhunik Kavya",
+      "Bhasha Vigyan",
+      "Kavyashastra",
+      "Prayojanmoolak Hindi"
+    ],
+    "careerOptions": [
+      "College Assistant Professorship (NET/SET)",
+      "Official Language Officer (Rajbhasha Adhikari)",
+      "Translation & Media Sector"
+    ]
+  },
+  {
+    "id": "ma-polsci",
+    "code": "PG-MA-07",
+    "title": "Master of Arts in Political Science (M.A.)",
+    "level": "Postgraduate",
+    "stream": "Arts",
+    "duration": "2 Years (4 Semesters)",
+    "eligibility": "Bachelor's Degree in any stream with minimum 50% aggregate.",
+    "annualFee": "₹ 10,500 / year",
+    "seats": 60,
+    "description": "In-depth political analysis, International Relations, Indian Constitution, Political Thought, and Public Policy studies.",
+    "subjects": [
+      "Western & Indian Political Thought",
+      "International Politics",
+      "Indian Government & Politics",
+      "Public Administration"
+    ],
+    "careerOptions": [
+      "Political Analyst & Policy Researcher",
+      "Civil Services",
+      "Academic & College Teaching"
+    ]
+  },
+  {
+    "id": "msc-chem",
+    "code": "PG-MSC-08",
+    "title": "Master of Science in Chemistry (M.Sc.)",
+    "level": "Postgraduate",
+    "stream": "Science",
+    "duration": "2 Years (4 Semesters)",
+    "eligibility": "B.Sc. with Chemistry as major subject with minimum 55% marks.",
+    "annualFee": "₹ 18,000 / year",
+    "seats": 40,
+    "description": "Advanced post-graduate research in Organic, Inorganic, and Physical Chemistry with specialized instrumental analysis labs.",
+    "subjects": [
+      "Organic Chemistry",
+      "Inorganic Synthesis",
+      "Physical & Spectroscopy",
+      "Analytical Chemistry"
+    ],
+    "careerOptions": [
+      "R&D Chemical & Pharma Laboratories",
+      "Quality Assurance Analyst",
+      "Academic Research & Teaching"
+    ]
+  },
+  {
+    "id": "mcom",
+    "code": "PG-MCOM-09",
+    "title": "Master of Commerce (M.Com.)",
+    "level": "Postgraduate",
+    "stream": "Commerce",
+    "duration": "2 Years (4 Semesters)",
+    "eligibility": "B.Com / B.B.A. with minimum 50% aggregate.",
+    "annualFee": "₹ 14,000 / year",
+    "seats": 60,
+    "description": "Advanced master degree in Business Economics, Corporate Governance, Strategic Financial Management, and Quantitative Techniques.",
+    "subjects": [
+      "Advanced Financial Management",
+      "Strategic Cost Accounting",
+      "Managerial Economics",
+      "Research Methodology"
+    ],
+    "careerOptions": [
+      "Financial Consultant",
+      "Corporate Auditor",
+      "Bank Officer",
+      "Assistant Professor (NET Qualified)"
+    ]
+  }
+]
+};
 
 export default function CourseCatalog({ onOpenApplyModal }) {
   const [selectedCourseModal, setSelectedCourseModal] = useState(null);

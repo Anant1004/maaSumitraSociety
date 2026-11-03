@@ -3,7 +3,6 @@ import {
   Phone, Mail, MapPin, Clock, Send, CheckCircle2, 
   GraduationCap, Award, ShieldCheck, UserCheck, BookOpen
 } from 'lucide-react';
-import { interCollegeData } from '../../data/interCollegeData';
 
 export default function InterContact({ onOpenApplyModal }) {
   const [submitted, setSubmitted] = useState(false);

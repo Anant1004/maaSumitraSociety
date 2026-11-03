@@ -3,7 +3,49 @@ import {
   Sparkles, HeartHandshake, BookOpen, Monitor,
   ChevronRight, ChevronLeft, PhoneCall, CheckCircle, Smile
 } from 'lucide-react';
-import { pathshalaData } from '../../data/pathshalaData';
+
+// Inlined pathshala hero metadata
+const pathshalaData = {
+  code: "MSKP-DIGI",
+  contact: {
+  "phone": "+91 94150 12345",
+  "altPhone": "+91 98390 67890",
+  "email": "pathshala@maasumitrasociety.edu.in",
+  "address": "Maa Sumitra Ki Pathshala Learning Center, Bokaro, Jharkhand - 827001"
+},
+  stats: [
+  {
+    "label": "Children Enrolled",
+    "value": "650+",
+    "suffix": "Primary Kids"
+  },
+  {
+    "label": "Free Books & Kits Distributed",
+    "value": "3,500+",
+    "suffix": "Kits"
+  },
+  {
+    "label": "Smart Digital Classrooms",
+    "value": "4",
+    "suffix": "Interactive Audio-Visual"
+  },
+  {
+    "label": "Community Tutors",
+    "value": "18",
+    "suffix": "Dedicated Volunteers"
+  },
+  {
+    "label": "Nutrition & Mid-Day Snacks",
+    "value": "100%",
+    "suffix": "Daily Free Supply"
+  },
+  {
+    "label": "Transition to Middle School",
+    "value": "99%",
+    "suffix": "Formal Retention Rate"
+  }
+]
+};
 
 export default function PathshalaHero({ onOpenApplyModal }) {
   const [currentSlide, setCurrentSlide] = useState(0);

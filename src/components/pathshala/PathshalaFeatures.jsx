@@ -1,6 +1,5 @@
 import React from 'react';
 import { BookOpen, Monitor, HeartHandshake, Clock, CheckCircle, ArrowRight } from 'lucide-react';
-import { pathshalaData } from '../../data/pathshalaData';
 
 export default function PathshalaFeatures({ onOpenApplyModal }) {
   const icons = {

@@ -3,14 +3,42 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FaQuoteLeft, FaCheckCircle, FaChevronDown, FaChevronUp } from 'react-icons/fa';
 import { FaArrowTrendUp } from 'react-icons/fa6';
-import { societyData } from '../../data/societyData';
 import { fadeUp, slideLeft, slideRight } from '../../animations/variants';
+
+// Inlined president message
+const presidentMessage = {
+  "title": "President’s Message (अध्यक्ष का संदेश)",
+  "author": "Akhilanad Prasad",
+  "authorHindi": "अखिलानंद प्रसाद",
+  "designation": "President (अध्यक्ष)",
+  "organization": "Manju Aryan Educational & Welfare Society",
+  "salutation": "Dear Students, Parents, and Esteemed Members of the Community,",
+  "salutationHindi": "प्रिय विद्यार्थियों, अभिभावकों और समाज के प्रबुद्ध नागरिकों,",
+  "greetings": "Greetings.",
+  "greetingsHindi": "नमस्कार।",
+  "paragraphsHindi": [
+    "'मंजू आर्यन एजुकेशनल एंड वेलफेयर सोसाइटी' के अध्यक्ष के रूप में आपके साथ यह संदेश साझा करते हुए मुझे अत्यंत हर्ष और गर्व की अनुभूति हो रही है। हमारी संस्था की स्थापना समाज के हर वर्ग को सशक्त बनाने और एक प्रगतिशील राष्ट्र के निर्माण में योगदान देने के महान संकल्प के साथ हुई थी।",
+    "हमारा दृढ़ विश्वास है कि एक समृद्ध समाज की नींव मजबूत और सुलभ शिक्षा व्यवस्था पर टिकी होती है। इसी ध्येय को पूरा करने के लिए हमारी सोसाइटी निरंतर प्रयासरत है। हमारे शैक्षणिक एवं जनकल्याण प्रकल्प केवल किताबी ज्ञान देने तक सीमित नहीं हैं, बल्कि हम अपने छात्र-छात्राओं और युवाओं में नैतिक मूल्य, अनुशासन और नेतृत्व क्षमता का विकास कर रहे हैं ताकि वे भविष्य के जिम्मेदार नागरिक बन सकें।",
+    "यह पूरी यात्रा हमारे मार्गदर्शकों, समर्पित शिक्षकों, प्रबंध समिति के सदस्यों और शुभचिंतकों के अटूट सहयोग के बिना संभव नहीं थी। मैं आप सभी के प्रति आभार व्यक्त करता हूँ और विश्वास दिलाता हूँ कि हमारी सोसाइटी शिक्षा और समाज कल्याण के अपने इस पवित्र मार्ग पर सदैव अडिग रहेगी।",
+    "आइए, हम सब मिलकर शिक्षा की इस ज्योति को और अधिक प्रज्वलित करें।"
+  ],
+  "paragraphsEnglish": [
+    "It gives me immense pleasure and a deep sense of pride to connect with you as the President of the 'Manju Aryan Educational & Welfare Society'. Our society was founded with a noble vision to empower every section of the community and contribute meaningfully to building a progressive nation.",
+    "We firmly believe that the foundation of a prosperous society rests upon a strong, accessible, and inclusive educational system. Guided by this core philosophy, our Society is constantly striving for academic and social excellence. Our initiatives do not just focus on formal education; we are deeply committed to instilling strong moral values, discipline, and leadership qualities in our youth to prepare them as responsible future citizens.",
+    "This transformative journey would not have been possible without the unwavering support of our mentors, dedicated faculty, management members, and well-wishers. I extend my heartfelt gratitude to everyone and assure you that our society will remain steadfast on this sacred path of education and social welfare.",
+    "Let us all join hands to keep the flame of knowledge burning bright."
+  ],
+  "mottoHindi": "सशक्त शिक्षा, समृद्ध राष्ट्र।",
+  "mottoEnglish": "Empowered Education, Prosperous Nation.",
+  "valedictionHindi": "भविष्य के लिए हार्दिक शुभकामनाएँ।",
+  "valedictionEnglish": "Wishing you all a bright and successful future ahead.",
+  "image": "/profileHero1.jpg"
+};
 
 export default function PresidentMessageSection() {
   const navigate = useNavigate();
   const [lang, setLang] = useState('en'); // 'en' for English, 'hi' for Hindi
   const [isExpanded, setIsExpanded] = useState(false);
-  const { presidentMessage } = societyData;
 
   const currentParagraphs = lang === 'hi' ? presidentMessage.paragraphsHindi : presidentMessage.paragraphsEnglish;
   const displayedParagraphs = isExpanded ? currentParagraphs : currentParagraphs.slice(0, 2);

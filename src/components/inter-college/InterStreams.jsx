@@ -2,7 +2,74 @@ import React, { useState } from 'react';
 import { 
   Atom, TrendingUp, BookOpen, Clock, Users, CheckCircle2, ArrowRight
 } from 'lucide-react';
-import { interCollegeData } from '../../data/interCollegeData';
+
+// Inlined streams data
+const interCollegeData = {
+  streams: [
+  {
+    "id": "science",
+    "title": "Intermediate of Science (I.Sc.)",
+    "shortTitle": "I.Sc. (Class 11 & 12)",
+    "icon": "Atom",
+    "seats": 240,
+    "duration": "2 Years",
+    "eligibility": "10th / Matriculation passed from JAC / CBSE / ICSE with min 50% in Science & Maths.",
+    "compulsorySubjects": [
+      "Core Language (English / Hindi)",
+      "Physics",
+      "Chemistry"
+    ],
+    "optionalSubjects": [
+      "Mathematics",
+      "Biology",
+      "Computer Science / Economics"
+    ],
+    "description": "Rigorous scientific coaching with intensive practical experiments in dedicated physics, chemistry, and biology labs. Includes specialized foundation mentoring for NEET and JEE aspirants."
+  },
+  {
+    "id": "commerce",
+    "title": "Intermediate of Commerce (I.Com.)",
+    "shortTitle": "I.Com. (Class 11 & 12)",
+    "icon": "TrendingUp",
+    "seats": 180,
+    "duration": "2 Years",
+    "eligibility": "10th / Matriculation passed from recognized board with min 45% marks.",
+    "compulsorySubjects": [
+      "Core Language (English / Hindi)",
+      "Accountancy",
+      "Business Studies"
+    ],
+    "optionalSubjects": [
+      "Commercial Arithmetic (CA)",
+      "Economics",
+      "Entrepreneurship / Computer Science"
+    ],
+    "description": "Comprehensive foundation in corporate accounting, financial analysis, business laws, and GST essentials. Ideal groundwork for CA Foundation, CS, CMA, and B.Com. careers."
+  },
+  {
+    "id": "arts",
+    "title": "Intermediate of Arts (I.A.)",
+    "shortTitle": "I.A. (Class 11 & 12)",
+    "icon": "BookOpen",
+    "seats": 300,
+    "duration": "2 Years",
+    "eligibility": "10th / Matriculation passed from JAC or any recognized board.",
+    "compulsorySubjects": [
+      "Core Language (Hindi / English)",
+      "History",
+      "Political Science"
+    ],
+    "optionalSubjects": [
+      "Economics",
+      "Geography",
+      "Sociology",
+      "Psychology",
+      "Philosophy"
+    ],
+    "description": "A wide-ranging humanities curriculum fostering critical thinking, national socio-political awareness, and historical perspectives. Designed to build the foundation for Civil Services, Law, and Teaching."
+  }
+]
+};
 
 export default function InterStreams({ onOpenApplyModal }) {
   const [activeTab, setActiveTab] = useState('all');

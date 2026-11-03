@@ -1,6 +1,60 @@
 import React, { useState } from 'react';
 import { Camera, ZoomIn, X, Award } from 'lucide-react';
-import { collegeData } from '../../data/collegeData';
+
+// Inlined degree gallery
+const collegeData = {
+  name: "Maa Sumitra Degree College",
+  gallery: [
+  {
+    "id": 1,
+    "title": "Main Academic Block Building",
+    "category": "Campus",
+    "image": "/degree-clg.png"
+  },
+  {
+    "id": 2,
+    "title": "Chemistry Research Laboratory",
+    "category": "Labs",
+    "image": "/assets/gallery-15.jpeg"
+  },
+  {
+    "id": 3,
+    "title": "Annual Convocation Ceremony",
+    "category": "Events",
+    "image": "/assets/programme.jpg"
+  },
+  {
+    "id": 4,
+    "title": "Central Library Quiet Reading Zone",
+    "category": "Campus",
+    "image": "/assets/campus-class-2.jpeg"
+  },
+  {
+    "id": 5,
+    "title": "Inter-College Cricket Tournament Final",
+    "category": "Sports",
+    "image": "/assets/gallery-04.jpeg"
+  },
+  {
+    "id": 6,
+    "title": "NSS Green Campus Tree Plantation Drive",
+    "category": "Activities",
+    "image": "/assets/gallery-11.jpeg"
+  },
+  {
+    "id": 7,
+    "title": "Cultural Festival Dance Performance",
+    "category": "Events",
+    "image": "/assets/programme-2.jpeg"
+  },
+  {
+    "id": 8,
+    "title": "Computer Science Programming Lab",
+    "category": "Labs",
+    "image": "/assets/campus-class-1.jpeg"
+  }
+]
+};
 
 export default function DegreeGallery() {
   const [activeCategory, setActiveCategory] = useState('All');

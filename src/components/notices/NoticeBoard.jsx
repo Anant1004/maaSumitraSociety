@@ -3,7 +3,57 @@ import {
   Bell, Calendar, Download, FileText, Search, AlertTriangle,
   ExternalLink, ChevronRight, X
 } from 'lucide-react';
-import { collegeData } from '../../data/collegeData';
+
+// Inlined notices data
+const collegeData = {
+  notices: [
+  {
+    "id": "n-101",
+    "title": "Admission Notification 2026-27: Online Applications Open for UG & PG Courses",
+    "date": "July 24, 2026",
+    "category": "Admissions",
+    "isUrgent": true,
+    "summary": "Online application forms for admission to B.A., B.Sc., B.Com., B.Ed., M.A., M.Sc., and M.Com. for the session 2026-27 are now open. Interested candidates can apply online or visit the campus admission desk.",
+    "pdfUrl": "#"
+  },
+  {
+    "id": "n-102",
+    "title": "Semester Examination Schedule & Form Submission Notice - Even Semester 2026",
+    "date": "July 18, 2026",
+    "category": "Examinations",
+    "isUrgent": true,
+    "summary": "All regular and ex-students are informed that the university online exam forms must be submitted by August 10, 2026 without late fee. Admit cards will be issued through student portal.",
+    "pdfUrl": "#"
+  },
+  {
+    "id": "n-103",
+    "title": "National Seminar on 'Emerging Trends in Artificial Intelligence & Scientific Research'",
+    "date": "July 10, 2026",
+    "category": "Events",
+    "isUrgent": false,
+    "summary": "Department of Computer Science & Physics is organizing a 2-Day National Seminar on August 20-21, 2026. Submissions of research abstracts invited till August 05.",
+    "pdfUrl": "#"
+  },
+  {
+    "id": "n-104",
+    "title": "NSS Special 7-Day Rural Awareness & Cleanliness Camp Registration",
+    "date": "June 28, 2026",
+    "category": "NSS & Sports",
+    "isUrgent": false,
+    "summary": "Enrollment for NSS Volunteers for the upcoming 7-day residential camp is active. Interested undergraduate students can submit their names to NSS Program Coordinator.",
+    "pdfUrl": "#"
+  },
+  {
+    "id": "n-105",
+    "title": "Merit Scholarship Scheme 2026-27 for Meritorious & Sports Achievers",
+    "date": "June 15, 2026",
+    "category": "Scholarship",
+    "isUrgent": false,
+    "summary": "Maa Sumitra Educational Society announces up to 50% tuition fee waiver for students scoring 85%+ in 10+2 board exams and state-level sports medalists.",
+    "pdfUrl": "#"
+  }
+]
+};
 
 export default function NoticeBoard() {
   const [activeCategory, setActiveCategory] = useState('All');

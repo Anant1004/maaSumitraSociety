@@ -3,7 +3,6 @@ import {
   GraduationCap, FileCheck, Phone, CheckCircle2, 
   HelpCircle, Download, Clock
 } from 'lucide-react';
-import { collegeData } from '../../data/collegeData';
 
 export default function DegreeAdmissionsSection({ onOpenApplyModal }) {
   const steps = [

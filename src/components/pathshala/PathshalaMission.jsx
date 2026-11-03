@@ -3,7 +3,17 @@ import {
   Heart, Compass, CheckCircle2, ShieldCheck, 
   Sparkles, Quote, ChevronDown, ChevronUp 
 } from 'lucide-react';
-import { pathshalaData } from '../../data/pathshalaData';
+
+// Inlined head coordinator metadata
+const pathshalaData = {
+  headCoordinator: {
+  "name": "Smt. Shanti Devi & Social Welfare Wing",
+  "designation": "Program Director, Early Child Education & Literacy Drive",
+  "experience": "15+ Years in Community Education & Child Development",
+  "image": "/assets/about.jpeg",
+  "welcomeText": "Every child, regardless of social or economic background, deserves access to clean classrooms, inspiring teachers, and modern digital learning tools. Maa Sumitra Ki Pathshala is our heart project to eradicate foundational learning poverty in rural Bokaro."
+}
+};
 
 export default function PathshalaMission() {
   const [lang, setLang] = useState('en');

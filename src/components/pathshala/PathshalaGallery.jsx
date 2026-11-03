@@ -1,6 +1,48 @@
 import React, { useState } from 'react';
 import { Camera, ZoomIn, X, HeartHandshake, Sparkles, BookOpen } from 'lucide-react';
-import { pathshalaData } from '../../data/pathshalaData';
+
+// Inlined pathshala gallery
+const pathshalaData = {
+  shortName: 'MSKP',
+  gallery: [
+  {
+    "id": 201,
+    "title": "Interactive Smart Digital Learning Class",
+    "category": "Digital",
+    "image": "/assets/gallery-01.jpeg"
+  },
+  {
+    "id": 202,
+    "title": "Joyful Phonics & Story Reading Session",
+    "category": "Activities",
+    "image": "/assets/gallery-02.jpeg"
+  },
+  {
+    "id": 203,
+    "title": "Free School Bags & Book Kit Distribution",
+    "category": "Welfare",
+    "image": "/assets/gallery-07.jpeg"
+  },
+  {
+    "id": 204,
+    "title": "Daily Healthy Fruits & Nutrition Time",
+    "category": "Welfare",
+    "image": "/assets/gallery-12.jpeg"
+  },
+  {
+    "id": 205,
+    "title": "Children Creative Clay & Art Activity",
+    "category": "Activities",
+    "image": "/assets/gallery-17.jpeg"
+  },
+  {
+    "id": 206,
+    "title": "Republic Day Patriotic Assembly",
+    "category": "Events",
+    "image": "/assets/gallery-18.jpeg"
+  }
+]
+};
 
 export default function PathshalaGallery() {
   const [activeCategory, setActiveCategory] = useState('All');

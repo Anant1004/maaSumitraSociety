@@ -3,7 +3,6 @@ import {
   GraduationCap, Award, CheckCircle2, ShieldCheck, BookOpen, 
   ArrowRight, Users, Sparkles, Building, FileText, ChevronRight, UserCheck
 } from 'lucide-react';
-import { collegeData } from '../../data/collegeData';
 
 export default function DegreeCollegeSpotlight({ onOpenApplyModal, onScrollToSection }) {
   return (

@@ -7,9 +7,6 @@ import {
 import {
   FaFacebookF, FaTwitter, FaLinkedinIn, FaInstagram, FaYoutube
 } from 'react-icons/fa';
-import { collegeData } from '../../data/collegeData';
-import { interCollegeData } from '../../data/interCollegeData';
-import { pathshalaData } from '../../data/pathshalaData';
 
 export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
   const location = useLocation();

@@ -6,12 +6,49 @@ import {
   Building2, Monitor, School, HeartPulse, FileText, Hash, Calendar, MapPin
 } from 'lucide-react';
 import { FaQuoteLeft, FaHandPointRight } from 'react-icons/fa';
-import { societyData } from '../data/societyData';
 import { useLanguage } from '../context/LanguageContext';
+
+// Inlined society committee & upcoming projects
+const upcomingSocialProjects = [
+  {
+    "id": "orphanage",
+    "title": "Orphanage (अनाथालय)",
+    "desc": "बेसहारा और अनाथ बच्चों को एक सुरक्षित परिवेश, प्यार और शिक्षा देकर उनके भविष्य को संवारना।"
+  },
+  {
+    "id": "old-age-home",
+    "title": "Old Age Home (वृद्धाश्रम)",
+    "desc": "समाज के उन बुजुर्गों को एक सम्मानजनक, सुरक्षित और स्वास्थ्य सुविधाओं से युक्त आश्रय देना, जिन्हें अपनों का साथ नहीं मिल सका।"
+  },
+  {
+    "id": "gaushala",
+    "title": "Cow Shelter (गौशाला)",
+    "desc": "बेसहारा और बीमार गायों की सुरक्षा, उचित देखभाल और चिकित्सा के लिए एक आधुनिक गौशाला की स्थापना करना।"
+  }
+];
+const governingBody = [
+  {
+    "name": "Akhilanad Prasad",
+    "nameHindi": "अखिलानंद प्रसाद",
+    "designation": "President (अध्यक्ष)",
+    "role": "Eminent Educationist and Social Visionary"
+  },
+  {
+    "name": "Dhaneshwar Kumar Thakur",
+    "nameHindi": "धनेश्वर कुमार ठाकुर",
+    "designation": "Secretary (सचिव)",
+    "role": "Social Reformer and Managing Trustee"
+  },
+  {
+    "name": "Dr. Kamlesh Thakur",
+    "nameHindi": "डॉ. कमलेश ठाकुर",
+    "designation": "Founder and Chief Patron (संस्थापक)",
+    "role": "Visionary Founder and Academic Director"
+  }
+];
 
 export default function AboutSocietyPage() {
   const { lang } = useLanguage();
-  const { upcomingSocialProjects, governingBody } = societyData;
 
   const content = {
     hi: {

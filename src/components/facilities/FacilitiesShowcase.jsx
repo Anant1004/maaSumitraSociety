@@ -3,7 +3,76 @@ import {
   Building, Microscope, Laptop, BookOpen, Tv, Trophy, 
   Bus, Home, CheckCircle2, ShieldCheck, Sparkles
 } from 'lucide-react';
-import { collegeData } from '../../data/collegeData';
+
+// Inlined facilities
+const collegeData = {
+  facilities: [
+  {
+    "id": "labs",
+    "title": "State-of-the-Art Laboratories",
+    "category": "Academic",
+    "icon": "Microscope",
+    "image": "/assets/gallery-15.jpeg",
+    "description": "Fully equipped Physics, Chemistry, Botany, Zoology, and Language laboratories adhering to international safety and experimental standards. Features high-resolution optical microscopes, spectrophotometers, and digital measuring devices."
+  },
+  {
+    "id": "computer-center",
+    "title": "Hi-Tech Digital Computer Center",
+    "category": "Technology",
+    "icon": "Laptop",
+    "image": "/assets/campus-class-1.jpeg",
+    "description": "Over 60 high-performance computer systems with Intel i5 processors, high-speed fiber-optic Wi-Fi, licensed software packages, computer programming environments, and digital skills workstations."
+  },
+  {
+    "id": "library",
+    "title": "Central Digital Library & Reading Hall",
+    "category": "Academic",
+    "icon": "BookOpen",
+    "image": "/assets/campus-class-2.jpeg",
+    "description": "Home to over 25,000 reference books, text books, national/international research journals, e-journals subscription via N-LIST & DELNET, fully automated library management system, and quiet study reading rooms."
+  },
+  {
+    "id": "smart-classrooms",
+    "title": "Interactive Smart Classrooms",
+    "category": "Infrastructure",
+    "icon": "Tv",
+    "image": "/assets/seminar.jpeg",
+    "description": "Spacious, well-ventilated classrooms fitted with interactive smart boards, HD digital projectors, surround audio systems, and ergonomic seating furniture to enable dynamic multimedia learning."
+  },
+  {
+    "id": "sports-complex",
+    "title": "Sports Ground & Gymnasium",
+    "category": "Sports",
+    "icon": "Trophy",
+    "image": "/assets/gallery-04.jpeg",
+    "description": "Extensive outdoor sports grounds for Cricket, Football, Track & Field Athletics, Volleyball, plus indoor facilities for Badminton, Table Tennis, Chess, and a dedicated fitness gymnasium."
+  },
+  {
+    "id": "auditorium",
+    "title": "Grand Auditorium & Seminar Hall",
+    "category": "Infrastructure",
+    "icon": "Building",
+    "image": "/assets/programme.jpg",
+    "description": "Air-conditioned 350-seater multi-purpose auditorium equipped with modern acoustic panels, stage lighting, high-definition projection, and video conferencing capabilities for national seminars & cultural events."
+  },
+  {
+    "id": "transport",
+    "title": "Institutional Transport Fleet",
+    "category": "Facility",
+    "icon": "Bus",
+    "image": "/assets/gallery-10.jpeg",
+    "description": "Dedicated fleet of 12 safety-inspected college buses covering major city routes and surrounding rural corridors within a 45 km radius with GPS tracking and female conductor staff."
+  },
+  {
+    "id": "hostels",
+    "title": "Hostel Residence (Boys & Girls)",
+    "category": "Facility",
+    "icon": "Home",
+    "image": "/assets/campus-main.jpg",
+    "description": "Secure, home-like residential accommodations with 24/7 CCTV surveillance, nutritious hygienic dining mess, Wi-Fi connectivity, hot water facility, study lounge, and resident warden supervision."
+  }
+]
+};
 
 export default function FacilitiesShowcase() {
   const [activeCategory, setActiveCategory] = useState('All');

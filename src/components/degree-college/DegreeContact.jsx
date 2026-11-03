@@ -3,7 +3,6 @@ import {
   Phone, Mail, MapPin, Clock, Send, CheckCircle2, 
   GraduationCap, Award, ShieldCheck, UserCheck
 } from 'lucide-react';
-import { collegeData } from '../../data/collegeData';
 
 export default function DegreeContact({ onOpenApplyModal }) {
   const [submitted, setSubmitted] = useState(false);

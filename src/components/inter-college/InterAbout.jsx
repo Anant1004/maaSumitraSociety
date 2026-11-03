@@ -3,7 +3,18 @@ import {
   Award, Compass, CheckCircle2, BookOpen, Users, 
   Trophy, Quote, ChevronDown, ChevronUp 
 } from 'lucide-react';
-import { interCollegeData } from '../../data/interCollegeData';
+
+// Inlined principal data
+const interCollegeData = {
+  principal: {
+  "name": "Dr. B. K. Sharma",
+  "designation": "Principal-in-Charge, Chhotanagpur Inter College",
+  "qualification": "M.Sc., M.Ed., Ph.D.",
+  "experience": "22+ Years in Intermediate Education & Board Examination Moderation",
+  "image": "/assets/teacher-t1.jpeg",
+  "welcomeText": "At Chhotanagpur Inter College, we bridge the crucial transition between school and university. Our focused guidance in Arts, Science, and Commerce prepares students not just to top the JAC state board exams, but also to excel in JEE, NEET, CUET, and NDA competitive tests."
+}
+};
 
 export default function InterAbout() {
   const [lang, setLang] = useState('en');

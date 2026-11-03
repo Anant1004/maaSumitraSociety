@@ -4,7 +4,45 @@ import {
   Quote, Calendar, Landmark, BookOpen, HeartPulse, Leaf, Home,
   Stethoscope, Activity, Sparkles, MapPin, FileText, Heart, GraduationCap, Video, Globe
 } from 'lucide-react';
-import { societyData } from '../../data/societyData';
+
+// Inlined society overview metadata
+const societyData = {
+  tagline: "Education and Healthcare are the true foundations of lasting social transformation.",
+  presidentMessage: { mottoEnglish: "Empowered Education, Prosperous Nation." },
+  secretaryMessage: { mottoEnglish: "Empowered Education, Prosperous Society." },
+  milestones: [
+  {
+    "year": "2007–08",
+    "title": "Society Registration & Foundation",
+    "desc": "Establishment and official registration of Manju Aryan Educational & Welfare Society (Reg. No. 13) in Jharkhand."
+  },
+  {
+    "year": "2010",
+    "title": "Secondary Education Initiative",
+    "desc": "Expanding educational accessibility and secondary learning for students in rural and semi-urban Bokaro."
+  },
+  {
+    "year": "2015",
+    "title": "Higher Education & Distance Learning Expansion",
+    "desc": "Initiated higher learning and recognized state open university distance learning modules close to home."
+  },
+  {
+    "year": "2018",
+    "title": "Public Healthcare & Environment Drives",
+    "desc": "Initiated statewide awareness and support campaigns for AIDS, TB, Cancer, Leprosy, and tree plantation conservation."
+  },
+  {
+    "year": "2021",
+    "title": "Digital Literacy & Community Learning Drive",
+    "desc": "Launched dedicated digital learning initiatives offering smart classes, video lectures, and digital materials under 'Education at Every Doorstep'."
+  },
+  {
+    "year": "2025–26",
+    "title": "Proposed Social Welfare Projects",
+    "desc": "Proposed establishment of Orphanages, Old-Age Homes, Cow Shelters (Gaushalas), and Healthcare Facilities for marginalized communities."
+  }
+]
+};
 
 export default function SocietyOverview() {
   const [activeLeader, setActiveLeader] = useState(0);

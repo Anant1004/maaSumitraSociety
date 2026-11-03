@@ -3,7 +3,18 @@ import {
   Award, ShieldCheck, BookOpen, Users, Compass, 
   CheckCircle2, Quote, ChevronDown, ChevronUp 
 } from 'lucide-react';
-import { collegeData } from '../../data/collegeData';
+
+// Inlined principal data
+const collegeData = {
+  principal: {
+  "name": "Prof. (Dr.) Harish Chandra Tripathi",
+  "designation": "Principal, Maa Sumitra Degree College",
+  "qualification": "M.Sc., Ph.D., Post-Doc (CSIR Fellow)",
+  "experience": "26+ Years in Higher Education & Academic Governance",
+  "image": "/assets/teacher-t1.jpeg",
+  "welcomeText": "Welcome to Maa Sumitra Degree College. Our goal is to provide a transformative educational experience that combines rigorous academic learning, state-of-the-art laboratory practice, and vibrant co-curricular growth. We nurture our students to become confident professionals, ethical thinkers, and dynamic global citizens."
+}
+};
 
 export default function DegreeAbout() {
   const [lang, setLang] = useState('en');

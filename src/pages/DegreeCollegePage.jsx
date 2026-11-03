@@ -11,7 +11,12 @@ import DegreeFacilities from '../components/degree-college/DegreeFacilities';
 import DegreeAdmissionsSection from '../components/degree-college/DegreeAdmissionsSection';
 import DegreeGallery from '../components/degree-college/DegreeGallery';
 import DegreeContact from '../components/degree-college/DegreeContact';
-import { collegeData } from '../data/collegeData';
+
+// Inlined college contact metadata
+const collegeData = {
+  shortName: 'MSTDC',
+  contact: { phone: '+91 94311 25482', email: 'mstdc.bokaro@gmail.com' }
+};
 
 export default function DegreeCollegePage({ onOpenApplyModal }) {
   return (

@@ -2,12 +2,68 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FaUserTie, FaQuoteLeft, FaCheckCircle, FaChevronRight } from 'react-icons/fa';
-import { societyData } from '../data/societyData';
 import { useLanguage } from '../context/LanguageContext';
+
+// Inlined leadership messages
+const presidentMessage = {
+  "title": "President’s Message (अध्यक्ष का संदेश)",
+  "author": "Akhilanad Prasad",
+  "authorHindi": "अखिलानंद प्रसाद",
+  "designation": "President (अध्यक्ष)",
+  "organization": "Manju Aryan Educational & Welfare Society",
+  "salutation": "Dear Students, Parents, and Esteemed Members of the Community,",
+  "salutationHindi": "प्रिय विद्यार्थियों, अभिभावकों और समाज के प्रबुद्ध नागरिकों,",
+  "greetings": "Greetings.",
+  "greetingsHindi": "नमस्कार।",
+  "paragraphsHindi": [
+    "'मंजू आर्यन एजुकेशनल एंड वेलफेयर सोसाइटी' के अध्यक्ष के रूप में आपके साथ यह संदेश साझा करते हुए मुझे अत्यंत हर्ष और गर्व की अनुभूति हो रही है। हमारी संस्था की स्थापना समाज के हर वर्ग को सशक्त बनाने और एक प्रगतिशील राष्ट्र के निर्माण में योगदान देने के महान संकल्प के साथ हुई थी।",
+    "हमारा दृढ़ विश्वास है कि एक समृद्ध समाज की नींव मजबूत और सुलभ शिक्षा व्यवस्था पर टिकी होती है। इसी ध्येय को पूरा करने के लिए हमारी सोसाइटी निरंतर प्रयासरत है। हमारे शैक्षणिक एवं जनकल्याण प्रकल्प केवल किताबी ज्ञान देने तक सीमित नहीं हैं, बल्कि हम अपने छात्र-छात्राओं और युवाओं में नैतिक मूल्य, अनुशासन और नेतृत्व क्षमता का विकास कर रहे हैं ताकि वे भविष्य के जिम्मेदार नागरिक बन सकें।",
+    "यह पूरी यात्रा हमारे मार्गदर्शकों, समर्पित शिक्षकों, प्रबंध समिति के सदस्यों और शुभचिंतकों के अटूट सहयोग के बिना संभव नहीं थी। मैं आप सभी के प्रति आभार व्यक्त करता हूँ और विश्वास दिलाता हूँ कि हमारी सोसाइटी शिक्षा और समाज कल्याण के अपने इस पवित्र मार्ग पर सदैव अडिग रहेगी।",
+    "आइए, हम सब मिलकर शिक्षा की इस ज्योति को और अधिक प्रज्वलित करें।"
+  ],
+  "paragraphsEnglish": [
+    "It gives me immense pleasure and a deep sense of pride to connect with you as the President of the 'Manju Aryan Educational & Welfare Society'. Our society was founded with a noble vision to empower every section of the community and contribute meaningfully to building a progressive nation.",
+    "We firmly believe that the foundation of a prosperous society rests upon a strong, accessible, and inclusive educational system. Guided by this core philosophy, our Society is constantly striving for academic and social excellence. Our initiatives do not just focus on formal education; we are deeply committed to instilling strong moral values, discipline, and leadership qualities in our youth to prepare them as responsible future citizens.",
+    "This transformative journey would not have been possible without the unwavering support of our mentors, dedicated faculty, management members, and well-wishers. I extend my heartfelt gratitude to everyone and assure you that our society will remain steadfast on this sacred path of education and social welfare.",
+    "Let us all join hands to keep the flame of knowledge burning bright."
+  ],
+  "mottoHindi": "सशक्त शिक्षा, समृद्ध राष्ट्र।",
+  "mottoEnglish": "Empowered Education, Prosperous Nation.",
+  "valedictionHindi": "भविष्य के लिए हार्दिक शुभकामनाएँ।",
+  "valedictionEnglish": "Wishing you all a bright and successful future ahead.",
+  "image": "/profileHero1.jpg"
+};
+const secretaryMessage = {
+  "title": "Secretary’s Message (सचिव का संदेश)",
+  "author": "Dhaneshwar Kumar Thakur",
+  "authorHindi": "धनेश्वर कुमार ठाकुर",
+  "designation": "Secretary (सचिव)",
+  "organization": "Manju Aryan Educational & Welfare Society",
+  "salutation": "Dear Friends, Well-wishers, and Respected Members of the Society,",
+  "salutationHindi": "प्रिय मित्रों, शुभचिंतकों और समाज के सम्मानित अभिभावकों और प्रबुद्ध नागरिकों,",
+  "greetings": "Greetings.",
+  "greetingsHindi": "नमस्कार।",
+  "paragraphsHindi": [
+    "'मंजू आर्यन एजुकेशनल एंड वेलफेयर सोसाइटी' के सचिव के रूप में आपके साथ जुड़ना मेरे लिए अत्यंत गर्व और सौभाग्य की बात है। हमारी संस्था का मुख्य उद्देश्य समाज के हर वर्ग, विशेषकर वंचित और जरूरतमंद परिवारों तक गुणवत्तापूर्ण शिक्षा, स्वास्थ्य सेवाएँ और आत्मनिर्भरता के साधन पहुँचाना है।",
+    "हमारा मानना है कि शिक्षा केवल अक्षरों का ज्ञान नहीं, बल्कि चरित्र निर्माण और समाज में सकारात्मक बदलाव का सबसे सशक्त माध्यम है। इसी सोच के साथ हमारी सोसाइटी द्वारा संचालित शैक्षणिक और सामाजिक अभियानों के माध्यम से हम युवाओं को न केवल उच्च शैक्षणिक और तकनीकी शिक्षा प्रदान कर रहे हैं, बल्कि उन्हें भविष्य की चुनौतियों के लिए कुशल और आत्मनिर्भर भी बना रहे हैं। हमारी संस्था विद्यार्थियों को एक ऐसा आधुनिक शैक्षणिक माहौल देने के लिए प्रतिबद्ध है जहाँ उनके ज्ञान और कौशल का सर्वांगीण विकास हो सके।",
+    "यह यात्रा हमारे सभी सदस्यों, शिक्षकों, स्वयंसेवकों और दानदाताओं के निस्वार्थ सहयोग के बिना संभव नहीं थी। आप सभी का विश्वास ही हमारी असली ताकत है। हम आने वाले समय में अपने इन सेवा कार्यों और शैक्षणिक विज़न को पूरा करने के लिए पूरी तरह प्रतिबद्ध हैं।",
+    "आइए, हम सब मिलकर एक ऐसे समावेशी और समृद्ध समाज का निर्माण करें जहाँ हर व्यक्ति को आगे बढ़ने का समान अवसर मिले।"
+  ],
+  "paragraphsEnglish": [
+    "It is a matter of immense pride and privilege for me to connect with you as the Secretary of the 'Manju Aryan Educational & Welfare Society'. The core mission of our society is to provide quality education, accessible healthcare, and means of self-reliance to every section of society, especially the underprivileged and needy families.",
+    "We firmly believe that education is not just about learning letters, but the most powerful medium for character building and driving positive social change. Guided by this vision, through our comprehensive educational programs and community initiatives, we are empowering the youth with quality education and skill development, preparing them for future challenges. Our Society is deeply committed to fostering an inclusive learning environment that ensures the holistic development of our students.",
+    "This journey would not have been possible without the selfless support and dedication of our board members, faculty, volunteers, and donors. Your trust is our greatest strength. We stand fully committed to expanding our horizons and realizing this grand educational and social vision.",
+    "Let us join hands to build an inclusive and prosperous society where every individual has an equal opportunity to thrive."
+  ],
+  "mottoHindi": "सशक्त शिक्षा, समृद्ध समाज।",
+  "mottoEnglish": "Empowered Education, Prosperous Society.",
+  "valedictionHindi": "धन्यवाद एवं शुभकामनाएँ,",
+  "valedictionEnglish": "With warm regards and best wishes,",
+  "image": "/assets/aboutRight.jpeg"
+};
 
 export default function LeadershipMessagesPage() {
   const { lang } = useLanguage();
-  const { presidentMessage, secretaryMessage } = societyData;
   const location = useLocation();
 
   useEffect(() => {

@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { Search, X, BookOpen, Bell, Building, ArrowRight } from 'lucide-react';
-import { collegeData } from '../../data/collegeData';
 
 export default function SearchModal({ isOpen, onClose, onScrollToSection, onOpenApplyModal }) {
   const [query, setQuery] = useState('');

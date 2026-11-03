@@ -3,7 +3,16 @@ import {
   HeartHandshake, Phone, Mail, MapPin, 
   Sparkles, CheckCircle2, Gift
 } from 'lucide-react';
-import { pathshalaData } from '../../data/pathshalaData';
+
+// Inlined pathshala enrollment contact
+const pathshalaData = {
+  contact: {
+  "phone": "+91 94150 12345",
+  "altPhone": "+91 98390 67890",
+  "email": "pathshala@maasumitrasociety.edu.in",
+  "address": "Maa Sumitra Ki Pathshala Learning Center, Bokaro, Jharkhand - 827001"
+}
+};
 
 export default function PathshalaEnrollment({ onOpenApplyModal }) {
   return (

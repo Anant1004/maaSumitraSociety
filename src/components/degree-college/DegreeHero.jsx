@@ -3,7 +3,43 @@ import {
   GraduationCap, BookOpen, Award, CheckCircle,
   ChevronRight, ChevronLeft, Sparkles, Download, PhoneCall
 } from 'lucide-react';
-import { collegeData } from '../../data/collegeData';
+
+// Inlined degree hero metadata
+const collegeData = {
+  collegeCode: "MSDC-104",
+  stats: [
+  {
+    "label": "Academic Programs",
+    "value": "15+",
+    "suffix": "Degree Courses"
+  },
+  {
+    "label": "Enrolled Students",
+    "value": "4,500+",
+    "suffix": "Active Learners"
+  },
+  {
+    "label": "Pass Percentage",
+    "value": "98.4%",
+    "suffix": "University Results"
+  },
+  {
+    "label": "Faculty Members",
+    "value": "120+",
+    "suffix": "Ph.D. & UGC-NET Qualified"
+  },
+  {
+    "label": "Campus Area",
+    "value": "15+",
+    "suffix": "Acres Lush Green"
+  },
+  {
+    "label": "Central Library Books",
+    "value": "25,000+",
+    "suffix": "Volumes & e-Resources"
+  }
+]
+};
 
 export default function DegreeHero({ onOpenApplyModal }) {
   const [currentSlide, setCurrentSlide] = useState(0);

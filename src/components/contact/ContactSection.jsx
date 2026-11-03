@@ -3,7 +3,35 @@ import {
   Phone, Mail, MapPin, Clock, Send, CheckCircle2,
   ShieldCheck, Users, Landmark, UserCheck, BookOpen, Stethoscope, HeartHandshake, Sparkles
 } from 'lucide-react';
-import { societyData } from '../../data/societyData';
+
+// Inlined society contact & governing body
+const societyData = {
+  name: "Manju Aryan Educational & Welfare Society",
+  phone: "+91 94150 12345 / +91 98390 67890",
+  altPhone: undefined,
+  email: "info@maasumitrasociety.edu.in",
+  headquarters: "Main Office Campus, Bokaro, Jharkhand - 827001",
+  governingBody: [
+  {
+    "name": "Akhilanad Prasad",
+    "nameHindi": "अखिलानंद प्रसाद",
+    "designation": "President (अध्यक्ष)",
+    "role": "Eminent Educationist and Social Visionary"
+  },
+  {
+    "name": "Dhaneshwar Kumar Thakur",
+    "nameHindi": "धनेश्वर कुमार ठाकुर",
+    "designation": "Secretary (सचिव)",
+    "role": "Social Reformer and Managing Trustee"
+  },
+  {
+    "name": "Dr. Kamlesh Thakur",
+    "nameHindi": "डॉ. कमलेश ठाकुर",
+    "designation": "Founder and Chief Patron (संस्थापक)",
+    "role": "Visionary Founder and Academic Director"
+  }
+]
+};
 
 export default function ContactSection() {
   const [selectedDesk, setSelectedDesk] = useState('all');

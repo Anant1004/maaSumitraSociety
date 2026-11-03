@@ -3,7 +3,36 @@ import {
   Building2, FlaskConical, Monitor, BookOpen, 
   HelpCircle, Shield, Bus, Award
 } from 'lucide-react';
-import { interCollegeData } from '../../data/interCollegeData';
+
+// Inlined facilities data
+const interCollegeData = {
+  facilities: [
+  {
+    "title": "JAC Board Practical Science Labs",
+    "desc": "Fully compliant individual laboratories for Physics, Chemistry, and Biology with high-grade optical benches, chemical reagents, and botanical microscopes."
+  },
+  {
+    "title": "Class 11 & 12 Digital Smart Rooms",
+    "desc": "Equipped with interactive smart touch panels and audio-visual modules to demonstrate 3D physics simulations and biology models."
+  },
+  {
+    "title": "Intermediate Reference Library",
+    "desc": "Stocked with over 12,000 reference books, previous 15 years' JAC solved question banks, NCERT guides, and monthly competitive journals."
+  },
+  {
+    "title": "Special Coaching for Remedial Students",
+    "desc": "Free weekend doubt-clearing sessions and bilingual revision batches specifically tailored for vernacular medium students."
+  },
+  {
+    "title": "Career & Competitive Exam Cell",
+    "desc": "Free orientation sessions for CUET-UG, NDA, Polytechnic entrance, SSC CHSL, and state scholarship exams."
+  },
+  {
+    "title": "Safe Transport & CCTV Monitored Campus",
+    "desc": "Safe bus connectivity across Dugda, Chandrapura, and Bokaro with 24/7 camera surveillance and separate common rooms for girls."
+  }
+]
+};
 
 export default function InterFacilities() {
   const icons = [

@@ -3,7 +3,6 @@ import {
   Phone, Mail, MapPin, Clock, Send, CheckCircle2, 
   HeartHandshake, BookOpen, Users, Sparkles, ShieldCheck
 } from 'lucide-react';
-import { pathshalaData } from '../../data/pathshalaData';
 
 export default function PathshalaContact({ onOpenApplyModal }) {
   const [submitted, setSubmitted] = useState(false);

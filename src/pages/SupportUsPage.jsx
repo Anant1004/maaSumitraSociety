@@ -4,7 +4,25 @@ import {
   Heart, GraduationCap, HeartPulse, Users, ShieldCheck,
   Award, CheckCircle2, Copy, Check, ArrowRight, Landmark, Mail, Phone, MapPin, QrCode, Sparkles
 } from 'lucide-react';
-import { societyData } from '../data/societyData';
+
+// Inlined society bank & branding data
+const societyData = {
+  name: "Manju Aryan Educational & Welfare Society",
+  nameHindi: "मंजू आर्यन एजुकेशनल एंड वेल्फेयर सोसाइटी",
+  slogan: "An Educated Society, An Empowered Nation",
+  sloganHindi: "शिक्षित समाज, सशक्त राष्ट्र",
+  taglineHindi: "शिक्षा, चिकित्सा और जनकल्याण को समर्पित एक नाम एवं गौरवशाली सफर",
+  bankDetails: {
+  "accountName": "Manju Aryan Educational & Welfare Society",
+  "accountNameHindi": "मंजू आर्यन एजुकेशनल एंड वेल्फेयर सोसाइटी",
+  "bankName": "State Bank of India (SBI)",
+  "accountNumber": "39820194812",
+  "ifscCode": "SBIN0001234",
+  "branch": "Main Branch, Bokaro, Jharkhand - 827001",
+  "upiId": "manjuaryan@sbi",
+  "qrTitle": "Scan to Donate via GPay / PhonePe / Paytm / BHIM"
+}
+};
 
 export default function SupportUsPage() {
   const [copiedAccount, setCopiedAccount] = useState(false);

@@ -1,6 +1,48 @@
 import React, { useState } from 'react';
 import { Camera, ZoomIn, X, Award, Atom, BookOpen, Trophy } from 'lucide-react';
-import { interCollegeData } from '../../data/interCollegeData';
+
+// Inlined gallery data
+const interCollegeData = {
+  shortName: 'CNIC',
+  gallery: [
+  {
+    "id": 101,
+    "title": "Physics Practical Laboratory Session",
+    "category": "Labs",
+    "image": "/assets/gallery-15.jpeg"
+  },
+  {
+    "id": 102,
+    "title": "Class 11 Science & Maths Classroom",
+    "category": "Campus",
+    "image": "/assets/campus-class-1.jpeg"
+  },
+  {
+    "id": 103,
+    "title": "Annual Sports Meet Volleyball Match",
+    "category": "Sports",
+    "image": "/assets/gallery-04.jpeg"
+  },
+  {
+    "id": 104,
+    "title": "JAC Board Solved Question Reference Bank",
+    "category": "Library",
+    "image": "/assets/campus-class-2.jpeg"
+  },
+  {
+    "id": 105,
+    "title": "Science Exhibition & Model Competition",
+    "category": "Events",
+    "image": "/assets/seminar.jpeg"
+  },
+  {
+    "id": 106,
+    "title": "Independence Day Cultural Program",
+    "category": "Events",
+    "image": "/assets/programme-2.jpeg"
+  }
+]
+};
 
 export default function InterGallery() {
   const [activeCategory, setActiveCategory] = useState('All');
