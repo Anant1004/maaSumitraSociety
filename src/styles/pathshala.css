@@ -1,0 +1,1156 @@
+/* =========================================================================
+   Maa Sumitra Ki Pathshala / Sahibganj Digital Gyan Kendra Complete Stylesheet
+   Faithfully replicated from https://sahibganj.wellnesshospital.org/
+   ========================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Public+Sans:ital,wght@0,300..900;1,300..900&family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200');
+
+/* Prevent Google Translate from corrupting icon font ligatures */
+.notranslate,
+.material-symbols-outlined {
+  translate: no !important;
+  font-family: 'Material Symbols Outlined' !important;
+  font-weight: normal !important;
+  font-style: normal !important;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none !important;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Master Pathshala Scope */
+.pathshala-wrapper {
+  font-family: 'Public Sans', 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #1e293b;
+  background-color: #ffffff;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.pathshala-wrapper *,
+.pathshala-wrapper *::before,
+.pathshala-wrapper *::after {
+  box-sizing: border-box;
+}
+
+.pathshala-wrapper h1,
+.pathshala-wrapper h2,
+.pathshala-wrapper h3,
+.pathshala-wrapper h4,
+.pathshala-wrapper h5,
+.pathshala-wrapper h6 {
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* 0. Top Society Integration Banner */
+.society-back-banner {
+  background: #081120;
+  color: #e2e8f0;
+  font-size: 11px;
+  padding: 7px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  z-index: 1050;
+  position: relative;
+}
+
+.society-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #fbbf24;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  transition: all 0.2s ease;
+}
+
+.society-back-btn:hover {
+  background: #fbbf24;
+  color: #0f172a;
+}
+
+/* 1. Official Government Top Bar */
+.gov-top-bar {
+  background: #0f432b;
+  color: #ffffff;
+  padding: 7px 0;
+  font-size: 0.85rem;
+  width: 100%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.gov-branding {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.2px;
+}
+
+.gov-seal-sm {
+  height: 22px;
+  width: auto;
+  filter: brightness(0) invert(1);
+}
+
+.gov-top-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.lang-selector {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+/* 2. Main Navigation Header */
+.gov-main-header {
+  background: #ffffff;
+  padding: 12px 0;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.header-logos {
+  display: flex;
+  align-items: center;
+}
+
+.logo-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.main-logo {
+  height: 52px;
+  width: auto;
+  object-fit: contain;
+}
+
+.logo-divider {
+  width: 1px;
+  height: 42px;
+  background: #e2e8f0;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.dept-name {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #1e293b;
+  line-height: 1.25;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.prog-name {
+  font-size: 0.82rem;
+  color: #047857;
+  font-weight: 700;
+  margin-top: 2px;
+  letter-spacing: 0.5px;
+}
+
+.gov-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-item {
+  color: #475569;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 8px 0;
+  border-bottom: 3px solid transparent;
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  cursor: pointer;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  color: #0f432b;
+  border-bottom-color: #0f432b;
+}
+
+.header-auth {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-gov-outline {
+  background: transparent;
+  border: 2px solid #2e7d32;
+  color: #2e7d32;
+  padding: 7px 20px;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-gov-outline:hover {
+  background: #2e7d32;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(46, 125, 50, 0.25);
+}
+
+.btn-gov-primary-sm {
+  background: #ff8f00;
+  color: #ffffff;
+  border: none;
+  padding: 8px 22px;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-gov-primary-sm:hover {
+  background: #e65100;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(230, 81, 0, 0.3);
+}
+
+.mobile-toggle {
+  background: transparent;
+  border: none;
+  color: #1e293b;
+  padding: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Mobile Drawer */
+.mobile-drawer-gov {
+  position: fixed;
+  inset: 0;
+  background: #ffffff;
+  z-index: 2000;
+  padding: 24px;
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow-y: auto;
+}
+
+.mobile-drawer-gov.open {
+  transform: translateX(0);
+}
+
+.drawer-header-gov {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.close-btn-gov {
+  background: transparent;
+  border: none;
+  color: #1e293b;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.drawer-nav-gov {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.drawer-nav-gov button,
+.drawer-nav-gov a {
+  font-size: 1.15rem;
+  color: #1e293b;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 8px 0;
+  text-align: left;
+  border: none;
+  background: transparent;
+}
+
+.drawer-nav-gov button.active,
+.drawer-nav-gov a.active {
+  color: #0f432b;
+  font-weight: 800;
+}
+
+.btn-gov-primary {
+  background: #0f432b;
+  color: #ffffff;
+  border: none;
+  padding: 14px 20px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  width: 100%;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-gov-primary:hover {
+  background: #0a301e;
+}
+
+/* 3. Hero Section */
+.gov-hero {
+  background: #E8F5E9;
+  background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+  position: relative;
+  padding: 40px 0;
+  overflow: hidden;
+  min-height: 340px;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+}
+
+.hero-content-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  width: 100%;
+}
+
+.hero-left {
+  flex: 1;
+}
+
+.lms-badge {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.lms-circle {
+  width: 110px;
+  height: 110px;
+  background: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  flex-shrink: 0;
+}
+
+.lms-circle .material-symbols-outlined {
+  font-size: 3.2rem !important;
+  color: #2e7d32;
+}
+
+.lms-arc {
+  position: absolute;
+  inset: -8px;
+  border: 3px solid #FF8F00;
+  border-radius: 50%;
+  border-right-color: transparent;
+  border-bottom-color: transparent;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.lms-text h2 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #1b5e20;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.lms-text p {
+  font-size: 1.15rem;
+  color: #2e7d32;
+  margin: 6px 0 0;
+  font-weight: 700;
+}
+
+.hero-right {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.students-img {
+  max-width: 100%;
+  max-height: 310px;
+  height: auto;
+  object-fit: contain;
+}
+
+.hero-waves {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.wave-circle {
+  position: absolute;
+  border: 2px solid rgba(0, 137, 123, 0.1);
+  border-radius: 50%;
+}
+
+.wc1 {
+  width: 700px;
+  height: 700px;
+  top: -150px;
+  left: -150px;
+  animation: pulseWave 6s infinite ease-in-out;
+}
+
+.wc2 {
+  width: 900px;
+  height: 900px;
+  top: -250px;
+  left: -250px;
+  animation: pulseWave 8s infinite ease-in-out 1s;
+}
+
+.wc3 {
+  width: 1100px;
+  height: 1100px;
+  top: -350px;
+  left: -350px;
+  animation: pulseWave 10s infinite ease-in-out 2s;
+}
+
+@keyframes pulseWave {
+  0% { transform: scale(0.96); opacity: 0.8; }
+  50% { transform: scale(1.04); opacity: 0.35; }
+  100% { transform: scale(0.96); opacity: 0.8; }
+}
+
+/* 4. Section Headers */
+.gov-section {
+  background: #ffffff;
+  width: 100%;
+}
+
+.section-header-gov {
+  margin-bottom: 28px;
+  position: relative;
+}
+
+.section-title-gov {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #1a1a1a;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.title-accent {
+  width: 50px;
+  height: 4px;
+  background: #00897B;
+  margin-top: 10px;
+  border-radius: 2px;
+}
+
+/* 5. Leadership Spotlight Card */
+.leadership-card-row {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  background: #f8fafc;
+  padding: 36px;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+}
+
+.leader-image-box {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.leader-photo {
+  width: 175px;
+  height: 215px;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.quote-badge {
+  position: absolute;
+  bottom: -12px;
+  right: -12px;
+  background: #00897B;
+  color: #ffffff;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 137, 123, 0.35);
+}
+
+.quote-badge .material-symbols-outlined {
+  font-size: 22px !important;
+}
+
+.leader-message {
+  flex-grow: 1;
+}
+
+.leader-msg-text {
+  font-size: 1.15rem;
+  font-style: italic;
+  color: #334155;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.leader-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.leader-name {
+  font-weight: 800;
+  color: #0f172a;
+  font-size: 1.1rem;
+}
+
+.leader-rank {
+  color: #00897b;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+/* 6. Course Cards Grid */
+.course-card {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid #f1f5f9;
+}
+
+.course-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.1);
+  border-color: #00897b;
+}
+
+.course-image-wrapper {
+  width: 100%;
+  height: 185px;
+  overflow: hidden;
+  background: #f1f5f9;
+  position: relative;
+}
+
+.course-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.course-card:hover .course-image-wrapper img {
+  transform: scale(1.05);
+}
+
+.course-body {
+  padding: 18px 20px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.course-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0;
+  color: #0f172a;
+  line-height: 1.4;
+}
+
+.course-footer {
+  padding: 12px 20px;
+  border-top: 1px solid #f1f5f9;
+  background: #fafafa;
+}
+
+.explore-link {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #00897b;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+/* 7. Sidebar Section */
+.gov-sidebar-section {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+}
+
+.sidebar-header-gov {
+  background: #f8fafc;
+  padding: 16px 20px;
+  font-weight: 800;
+  color: #1e293b;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 0.95rem;
+}
+
+.announcements-list-gov {
+  padding: 0;
+}
+
+.notice-item-premium {
+  display: flex;
+  gap: 16px;
+  padding: 18px 20px;
+  border-bottom: 1px solid #f1f5f9;
+  transition: background-color 0.2s ease;
+}
+
+.notice-item-premium:hover {
+  background-color: #f8fafc;
+}
+
+.notice-calendar-box {
+  flex-shrink: 0;
+  width: 72px;
+  height: 82px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.cal-day {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #ff5722;
+  line-height: 1;
+}
+
+.cal-month {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #475569;
+  margin: 2px 0;
+  text-transform: uppercase;
+}
+
+.cal-year {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #ff5722;
+  line-height: 1;
+}
+
+.notice-content-area {
+  flex-grow: 1;
+}
+
+.notice-title-premium {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #0f432b;
+  margin-bottom: 6px;
+  line-height: 1.35;
+}
+
+.notice-desc-premium {
+  font-size: 0.85rem;
+  color: #475569;
+  margin-bottom: 12px;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.notice-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+.footer-link-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.small-text {
+  font-size: 0.78rem;
+}
+
+.text-orange { color: #ff5722; }
+.text-green { color: #2e7d32; }
+
+/* 8. Pathways Section */
+.pathways-section {
+  background: #f8fafc;
+  padding: 56px 0;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.learning-path-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  padding: 28px 24px;
+  border-radius: 16px;
+  transition: all 0.3s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.learning-path-card:hover {
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
+  transform: translateY(-5px);
+  border-color: #00897b;
+}
+
+.path-icon-top {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.path-icon-top.blue { background: #E3F2FD; color: #1976d2; }
+.path-icon-top.green { background: #E8F5E9; color: #388e3c; }
+.path-icon-top.amber { background: #FEF3C7; color: #D97706; }
+.path-icon-top.purple { background: #F3E8FF; color: #7E22CE; }
+
+.learning-path-card h4 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #0f172a;
+}
+
+.learning-path-card p {
+  color: #64748b;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+  flex: 1;
+  line-height: 1.6;
+}
+
+/* 9. Testimonials */
+.testimonials-section {
+  background: #ffffff;
+  padding: 60px 0;
+}
+
+.testimonial-card {
+  background: #ffffff;
+  padding: 36px 28px;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #f1f5f9;
+  transition: all 0.3s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
+  border-color: #00897b;
+}
+
+.quote-icon-wrap {
+  color: #00897b;
+  opacity: 0.25;
+  margin-bottom: 16px;
+}
+
+.quote-icon-wrap .material-symbols-outlined {
+  font-size: 2.8rem !important;
+}
+
+.testimonial-text {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #475569;
+  font-style: italic;
+  margin-bottom: 24px;
+  flex-grow: 1;
+}
+
+.testimonial-user {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.user-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 2px solid #e2e8f0;
+}
+
+.user-name {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+/* 10. Mega Footer */
+.pw-footer {
+  background: #ffffff;
+  color: #1e293b;
+  font-family: 'Inter', sans-serif;
+  border-top: 1px solid #e2e8f0;
+  width: 100%;
+}
+
+.footer-top-section {
+  padding: 64px 0 48px;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-logo {
+  height: 46px;
+  width: auto;
+}
+
+.footer-brand-name {
+  font-weight: 800;
+  font-size: 1.25rem;
+  margin: 0;
+  color: #0f172a;
+}
+
+.brand-desc {
+  color: #64748b;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  max-width: 360px;
+}
+
+.app-links {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.app-btn img {
+  height: 38px;
+  transition: transform 0.25s ease;
+}
+
+.app-btn img:hover {
+  transform: scale(1.05);
+}
+
+.footer-heading {
+  font-weight: 800;
+  margin-bottom: 16px;
+  color: #0f172a;
+  font-size: 1rem;
+}
+
+.footer-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-list li {
+  margin-bottom: 10px;
+}
+
+.social-icons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.social-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff !important;
+  font-size: 16px;
+  transition: transform 0.25s ease;
+  text-decoration: none;
+}
+
+.social-icon:hover {
+  transform: translateY(-3px);
+}
+
+.social-icon.insta { background: #e4405f; }
+.social-icon.yt { background: #ff0000; }
+.social-icon.fb { background: #1877f2; }
+.social-icon.tg { background: #0088cc; }
+
+.footer-mega-section {
+  background: #f8fafc;
+  padding: 56px 0;
+  border-top: 1px solid #f1f5f9;
+}
+
+.mega-title {
+  font-weight: 800;
+  font-size: 1.25rem;
+  margin-bottom: 24px;
+  position: relative;
+  color: #0f172a;
+}
+
+.mega-title::after {
+  content: "";
+  width: 48px;
+  height: 3px;
+  background: #0d6efd;
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+}
+
+.mega-subtitle {
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #1e293b;
+  font-size: 0.92rem;
+}
+
+.mega-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.mega-list li {
+  margin-bottom: 8px;
+}
+
+.mega-list button,
+.mega-list a {
+  font-size: 0.85rem;
+  color: #64748b;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.mega-list button:hover,
+.mega-list a:hover {
+  color: #0f432b;
+}
+
+.footer-text-section {
+  padding: 48px 0;
+  background: #ffffff;
+  border-top: 1px solid #f1f5f9;
+}
+
+.text-block-title {
+  font-weight: 800;
+  margin-bottom: 8px;
+  color: #0f172a;
+  font-size: 1.05rem;
+}
+
+.text-block-content {
+  color: #64748b;
+  font-size: 0.88rem;
+  line-height: 1.75;
+}
+
+.footer-bottom-bar {
+  border-top: 1px solid #e2e8f0;
+  padding: 20px 0;
+  background: #ffffff;
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+/* 11. Modal Components */
+.pathshala-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.pathshala-modal-card {
+  background: #ffffff;
+  border-radius: 20px;
+  max-width: 520px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.3);
+  position: relative;
+  animation: modalFadeIn 0.25s ease-out;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; transform: scale(0.96) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Responsive Breakpoints matching reference website */
+@media (max-width: 991.98px) {
+  .hero-content-row {
+    flex-direction: column;
+    text-align: center;
+    gap: 32px;
+  }
+  .lms-badge {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .hero-right {
+    justify-content: center;
+  }
+  .students-img {
+    max-height: 250px;
+    margin: 0 auto;
+  }
+  .leadership-card-row {
+    flex-direction: column;
+    text-align: center;
+    padding: 28px 20px;
+  }
+  .leader-photo {
+    width: 140px;
+    height: 175px;
+    margin: 0 auto 16px;
+  }
+  .quote-badge {
+    bottom: 8px;
+    right: 8px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .gov-top-bar {
+    display: none;
+  }
+  .logo-text {
+    display: none;
+  }
+  .lms-text h2 {
+    font-size: 1.65rem;
+  }
+  .lms-text p {
+    font-size: 1rem;
+  }
+  .section-title-gov {
+    font-size: 1.45rem;
+  }
+}
