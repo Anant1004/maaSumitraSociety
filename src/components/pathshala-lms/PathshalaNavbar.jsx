@@ -1,0 +1,326 @@
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { 
+  Landmark, GraduationCap, Award, BookOpen, 
+  Globe, Home, Info, Phone, LogIn, Shield, Menu, X, ArrowRight
+} from 'lucide-react';
+import { pathshalaLmsData } from '../../data/pathshalaLmsData';
+
+export default function PathshalaNavbar({
+  activeTab,
+  setActiveTab,
+  onOpenLoginModal,
+  onOpenAdminModal
+}) {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [currentLang, setCurrentLang] = useState('English');
+  const [isLangDropdownOpen, setIsLangDropdownOpen] = useState(false);
+
+  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
+
+  const handleNavClick = (tab) => {
+    setActiveTab(tab);
+    setIsMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
+    <header className="w-full relative z-40">
+      {/* 0. Top Society Institutional Bridge Bar */}
+      <div className="bg-[#081120] text-slate-200 text-xs py-2 px-4 sm:px-8 border-b border-white/10 flex items-center justify-between gap-3 flex-wrap">
+        <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
+          <span className="font-semibold text-slate-300 flex items-center gap-1.5">
+            <Landmark size={13} className="text-amber-400" />
+            <span className="hidden sm:inline">Manju Aryan Educational &amp; Welfare Society •</span>
+            <span>Institutions:</span>
+          </span>
+          <Link
+            to="/degree-college"
+            className="text-slate-300 hover:text-white hover:underline transition-colors text-[11px] flex items-center gap-1"
+          >
+            <Award size={12} className="text-amber-400" />
+            <span>Degree College</span>
+          </Link>
+          <span className="text-slate-600">•</span>
+          <Link
+            to="/inter-college"
+            className="text-slate-300 hover:text-white hover:underline transition-colors text-[11px] flex items-center gap-1"
+          >
+            <GraduationCap size={12} className="text-blue-400" />
+            <span>Chhotanagpur Inter College</span>
+          </Link>
+          <span className="text-slate-600">•</span>
+          <span className="text-emerald-400 font-bold flex items-center gap-1 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-800/60">
+            <BookOpen size={11} />
+            <span>Maa Sumitra Ki Pathshala</span>
+          </span>
+        </div>
+
+        <Link
+          to="/"
+          className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-300 hover:text-amber-200 bg-amber-500/15 border border-amber-500/30 px-2.5 py-1 rounded transition-colors"
+          title="Return to Society Main Portal"
+        >
+          <span>← Society Portal</span>
+        </Link>
+      </div>
+
+      {/* 1. Official Government Top Bar */}
+      <div className="bg-[#0f432b] text-white py-1.5 px-4 sm:px-8 border-b border-white/10">
+        <div className="max-w-7xl mx-auto flex items-center justify-between text-xs sm:text-[13px]">
+          <div className="flex items-center gap-2.5 font-semibold tracking-wide">
+            <img
+              src="/assets/img/stumbh.png"
+              alt="Gov Seal"
+              className="h-5 w-auto brightness-0 invert"
+              onError={(e) => {
+                e.target.onerror = null;
+                e.target.src = "/paathshala.jpeg";
+              }}
+            />
+            <span>{pathshalaLmsData.portalInfo.district}</span>
+          </div>
+
+          <div className="relative">
+            <button
+              onClick={() => setIsLangDropdownOpen(!isLangDropdownOpen)}
+              className="flex items-center gap-1.5 font-semibold text-white/95 hover:text-white transition-colors cursor-pointer bg-transparent border-0 p-0 text-xs sm:text-[13px]"
+            >
+              <Globe size={14} />
+              <span>{currentLang}</span>
+            </button>
+
+            {isLangDropdownOpen && (
+              <div className="absolute right-0 top-full mt-1.5 bg-white text-slate-800 shadow-xl rounded-lg py-1 z-50 text-xs w-28 border border-slate-200">
+                <button
+                  onClick={() => {
+                    setCurrentLang('English');
+                    setIsLangDropdownOpen(false);
+                  }}
+                  className={`w-full text-left px-3 py-1.5 hover:bg-emerald-50 ${currentLang === 'English' ? 'font-bold text-emerald-700 bg-emerald-50' : ''}`}
+                >
+                  English
+                </button>
+                <button
+                  onClick={() => {
+                    setCurrentLang('हिन्दी');
+                    setIsLangDropdownOpen(false);
+                  }}
+                  className={`w-full text-left px-3 py-1.5 hover:bg-emerald-50 ${currentLang === 'हिन्दी' ? 'font-bold text-emerald-700 bg-emerald-50' : ''}`}
+                >
+                  हिन्दी
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* 2. Main Navigation Header (Sticky) */}
+      <div className="sticky top-0 z-40 bg-white border-b border-slate-100 shadow-[0_4px_20px_rgba(0,0,0,0.06)]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+          <div className="flex items-center justify-between gap-4">
+            {/* Left: Branding & Logos */}
+            <div
+              onClick={() => handleNavClick('home')}
+              className="flex items-center gap-3 sm:gap-4 cursor-pointer select-none group min-w-0"
+            >
+              <img
+                src="/assets/img/logo1.png"
+                alt="LMS Logo"
+                className="h-11 sm:h-13 w-auto object-contain transition-transform group-hover:scale-105 shrink-0"
+                onError={(e) => {
+                  e.target.onerror = null;
+                  e.target.src = "/paathshala.jpeg";
+                }}
+              />
+              <div className="hidden min-[420px]:block w-[1px] h-9 bg-slate-200 shrink-0"></div>
+              <div className="flex flex-col min-w-0">
+                <span className="text-xs sm:text-base font-extrabold text-slate-900 leading-tight font-serif tracking-tight truncate">
+                  {pathshalaLmsData.portalInfo.hindiTitle}
+                </span>
+                <span className="text-[11px] sm:text-xs font-bold text-emerald-700 tracking-wider truncate uppercase">
+                  {pathshalaLmsData.portalInfo.englishTitle}
+                </span>
+              </div>
+            </div>
+
+            {/* Center: Desktop Navigation Bar */}
+            <nav className="hidden lg:flex items-center gap-7">
+              <button
+                onClick={() => handleNavClick('home')}
+                className={`py-1.5 font-semibold text-sm transition-colors border-b-2 flex items-center gap-1.5 cursor-pointer bg-transparent border-t-0 border-l-0 border-r-0 ${
+                  activeTab === 'home'
+                    ? 'text-[#0f432b] border-[#0f432b] font-bold'
+                    : 'text-slate-600 border-transparent hover:text-[#0f432b]'
+                }`}
+              >
+                <Home size={16} />
+                <span>Home</span>
+              </button>
+
+              <button
+                onClick={() => handleNavClick('about')}
+                className={`py-1.5 font-semibold text-sm transition-colors border-b-2 flex items-center gap-1.5 cursor-pointer bg-transparent border-t-0 border-l-0 border-r-0 ${
+                  activeTab === 'about'
+                    ? 'text-[#0f432b] border-[#0f432b] font-bold'
+                    : 'text-slate-600 border-transparent hover:text-[#0f432b]'
+                }`}
+              >
+                <span>About Us</span>
+              </button>
+
+              <button
+                onClick={() => handleNavClick('catalog')}
+                className={`py-1.5 font-semibold text-sm transition-colors border-b-2 flex items-center gap-1.5 cursor-pointer bg-transparent border-t-0 border-l-0 border-r-0 ${
+                  activeTab === 'catalog'
+                    ? 'text-[#0f432b] border-[#0f432b] font-bold'
+                    : 'text-slate-600 border-transparent hover:text-[#0f432b]'
+                }`}
+              >
+                <span>LMS Initiatives</span>
+              </button>
+
+              <button
+                onClick={() => handleNavClick('contact')}
+                className={`py-1.5 font-semibold text-sm transition-colors border-b-2 flex items-center gap-1.5 cursor-pointer bg-transparent border-t-0 border-l-0 border-r-0 ${
+                  activeTab === 'contact'
+                    ? 'text-[#0f432b] border-[#0f432b] font-bold'
+                    : 'text-slate-600 border-transparent hover:text-[#0f432b]'
+                }`}
+              >
+                <span>Contact Us</span>
+              </button>
+            </nav>
+
+            {/* Right: Auth Action Buttons */}
+            <div className="hidden lg:flex items-center gap-3 shrink-0">
+              <button
+                onClick={onOpenLoginModal}
+                className="px-5 py-1.5 rounded-full border-2 border-[#2e7d32] text-[#2e7d32] hover:bg-[#2e7d32] hover:text-white font-bold text-xs uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5"
+              >
+                <LogIn size={14} />
+                <span>Login</span>
+              </button>
+              <button
+                onClick={onOpenAdminModal}
+                className="px-5 py-2 rounded-full bg-[#ff8f00] hover:bg-[#e65100] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-sm cursor-pointer flex items-center gap-1.5"
+              >
+                <Shield size={14} />
+                <span>Access</span>
+              </button>
+            </div>
+
+            {/* Mobile Hamburger Toggle Button */}
+            <button
+              onClick={toggleMenu}
+              className="lg:hidden p-2 text-slate-800 hover:bg-slate-100 rounded-xl cursor-pointer"
+              aria-label="Toggle navigation"
+            >
+              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* 3. Mobile Navigation Drawer */}
+      {isMenuOpen && (
+        <div className="fixed inset-0 bg-black/50 z-50 lg:hidden flex justify-end" onClick={toggleMenu}>
+          <div
+            className="w-80 max-w-[85vw] h-full bg-white p-6 shadow-2xl flex flex-col justify-between overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div>
+              <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-6">
+                <img
+                  src="/assets/img/logo1.png"
+                  alt="LMS Logo"
+                  className="h-10 w-auto object-contain"
+                  onError={(e) => {
+                    e.target.onerror = null;
+                    e.target.src = "/paathshala.jpeg";
+                  }}
+                />
+                <button
+                  onClick={toggleMenu}
+                  className="p-1 rounded-full text-slate-500 hover:bg-slate-100"
+                >
+                  <X size={22} />
+                </button>
+              </div>
+
+              <nav className="flex flex-col gap-3">
+                <button
+                  onClick={() => handleNavClick('home')}
+                  className={`text-left px-3 py-2 rounded-lg font-semibold text-sm transition-colors flex items-center gap-2 ${
+                    activeTab === 'home' ? 'bg-emerald-50 text-emerald-800 font-bold' : 'text-slate-700 hover:bg-slate-50'
+                  }`}
+                >
+                  <Home size={18} className="text-emerald-700" />
+                  <span>Home</span>
+                </button>
+                <button
+                  onClick={() => handleNavClick('about')}
+                  className={`text-left px-3 py-2 rounded-lg font-semibold text-sm transition-colors flex items-center gap-2 ${
+                    activeTab === 'about' ? 'bg-emerald-50 text-emerald-800 font-bold' : 'text-slate-700 hover:bg-slate-50'
+                  }`}
+                >
+                  <Info size={18} className="text-emerald-700" />
+                  <span>About Us</span>
+                </button>
+                <button
+                  onClick={() => handleNavClick('catalog')}
+                  className={`text-left px-3 py-2 rounded-lg font-semibold text-sm transition-colors flex items-center gap-2 ${
+                    activeTab === 'catalog' ? 'bg-emerald-50 text-emerald-800 font-bold' : 'text-slate-700 hover:bg-slate-50'
+                  }`}
+                >
+                  <BookOpen size={18} className="text-emerald-700" />
+                  <span>LMS Initiatives</span>
+                </button>
+                <button
+                  onClick={() => handleNavClick('contact')}
+                  className={`text-left px-3 py-2 rounded-lg font-semibold text-sm transition-colors flex items-center gap-2 ${
+                    activeTab === 'contact' ? 'bg-emerald-50 text-emerald-800 font-bold' : 'text-slate-700 hover:bg-slate-50'
+                  }`}
+                >
+                  <Phone size={18} className="text-emerald-700" />
+                  <span>Contact Us</span>
+                </button>
+              </nav>
+
+              <hr className="my-6 border-slate-200" />
+
+              <div className="space-y-3">
+                <button
+                  onClick={() => {
+                    toggleMenu();
+                    onOpenLoginModal();
+                  }}
+                  className="w-full py-2.5 rounded-xl bg-[#0f432b] text-white font-bold text-xs uppercase tracking-wider shadow"
+                >
+                  Student Portal Login
+                </button>
+                <button
+                  onClick={() => {
+                    toggleMenu();
+                    onOpenAdminModal();
+                  }}
+                  className="w-full py-2.5 rounded-xl bg-[#ff8f00] text-white font-bold text-xs uppercase tracking-wider shadow"
+                >
+                  Staff / Admin Access
+                </button>
+              </div>
+            </div>
+
+            <div className="pt-6 border-t border-slate-100 text-xs text-slate-500">
+              <Link to="/" onClick={toggleMenu} className="text-emerald-700 font-bold block mb-1">
+                ← Return to Society Portal
+              </Link>
+              <span>© 2025 Sahibganj Digital Library</span>
+            </div>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}

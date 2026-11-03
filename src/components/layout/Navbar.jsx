@@ -25,7 +25,7 @@ export default function Navbar({
 
   const isDegreeCollege = location.pathname.startsWith('/degree-college');
   const isInterCollege = location.pathname.startsWith('/inter-college');
-  const isPathshala = location.pathname.startsWith('/pathshala');
+  const isPathshala = location.pathname.startsWith('/pathshala') || location.pathname.startsWith('/institution/maa-sumitra-ki-pathshala');
   const isAnyInstitution = isDegreeCollege || isInterCollege || isPathshala;
 
   useEffect(() => {
@@ -117,7 +117,7 @@ export default function Navbar({
       : 'text-white/90 hover:text-white hover:bg-[#202B6D]'
     }`;
 
-  const isInstitutionsActive = ['/degree-college', '/inter-college', '/pathshala'].includes(location.pathname);
+  const isInstitutionsActive = ['/degree-college', '/inter-college', '/pathshala', '/institution/maa-sumitra-ki-pathshala'].some(p => location.pathname.startsWith(p));
 
   // Dynamic Contact info
   const currentPhone = isDegreeCollege
@@ -294,7 +294,7 @@ export default function Navbar({
                 </div>
               </Link>
             ) : isPathshala ? (
-              <Link to="/pathshala" className="flex items-center gap-2.5 sm:gap-4 min-w-0 flex-1 group">
+              <Link to="/institution/maa-sumitra-ki-pathshala" className="flex items-center gap-2.5 sm:gap-4 min-w-0 flex-1 group">
                 <img
                   src="/paathshala.jpeg"
                   alt="Maa Sumitra Ki Pathshala"
@@ -432,7 +432,7 @@ export default function Navbar({
 
                         {/* 3. Maa Sumitra Ki Pathshala */}
                         <Link
-                          to="/pathshala"
+                          to="/institution/maa-sumitra-ki-pathshala"
                           onClick={() => setInstitutionsOpen(false)}
                           className="flex items-center gap-3.5 px-4 py-2.5 text-xs text-slate-800 hover:bg-slate-50 font-medium transition-colors group"
                         >
@@ -592,7 +592,7 @@ export default function Navbar({
 
                         {/* 3. Maa Sumitra Ki Pathshala */}
                         <Link
-                          to="/pathshala"
+                          to="/institution/maa-sumitra-ki-pathshala"
                           onClick={() => setInstitutionsOpen(false)}
                           className="flex items-center gap-3.5 px-4 py-2.5 text-xs text-slate-800 hover:bg-slate-50 font-medium transition-colors group"
                         >
@@ -690,7 +690,7 @@ export default function Navbar({
               /* C. Maa Sumitra Ki Pathshala Navigation */
               <>
                 <div className="flex items-center">
-                  <NavLink to="/pathshala" end className={navLinkClass}>
+                  <NavLink to="/institution/maa-sumitra-ki-pathshala" end className={navLinkClass}>
                     Home
                   </NavLink>
 
@@ -899,7 +899,7 @@ export default function Navbar({
 
                         {/* 3. Maa Sumitra Ki Pathshala */}
                         <Link
-                          to="/pathshala"
+                          to="/institution/maa-sumitra-ki-pathshala"
                           onClick={() => setInstitutionsOpen(false)}
                           className="flex items-center gap-3.5 px-4 py-2.5 text-xs text-slate-800 hover:bg-slate-50 font-medium transition-colors group"
                         >
@@ -1048,7 +1048,7 @@ export default function Navbar({
 
                 {/* 3. Maa Sumitra Ki Pathshala */}
                 <Link
-                  to="/pathshala"
+                  to="/institution/maa-sumitra-ki-pathshala"
                   onClick={() => setMobileMenuOpen(false)}
                   className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-800 hover:bg-slate-50 flex items-center gap-2"
                 >
@@ -1172,7 +1172,7 @@ export default function Navbar({
 
                 {/* 3. Maa Sumitra Ki Pathshala */}
                 <Link
-                  to="/pathshala"
+                  to="/institution/maa-sumitra-ki-pathshala"
                   onClick={() => setMobileMenuOpen(false)}
                   className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-800 hover:bg-slate-50 flex items-center gap-2"
                 >
@@ -1253,7 +1253,7 @@ export default function Navbar({
               </div>
 
               <Link
-                to="/pathshala"
+                to="/institution/maa-sumitra-ki-pathshala"
                 onClick={() => setMobileMenuOpen(false)}
                 className="px-4 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-[#047857] hover:text-white flex items-center gap-2"
               >
@@ -1402,7 +1402,7 @@ export default function Navbar({
 
                 {/* 3. Maa Sumitra Ki Pathshala */}
                 <Link
-                  to="/pathshala"
+                  to="/institution/maa-sumitra-ki-pathshala"
                   onClick={() => setMobileMenuOpen(false)}
                   className="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-800 hover:bg-slate-50 flex items-center gap-2"
                 >

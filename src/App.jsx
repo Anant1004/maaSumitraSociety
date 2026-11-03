@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { LanguageProvider } from './context/LanguageContext';
 
 // Layout & Global Components
@@ -29,7 +29,10 @@ import AdmissionWizard from './components/admissions/AdmissionWizard';
 import StudentPortalModal from './components/common/StudentPortalModal';
 import SearchModal from './components/common/SearchModal';
 
-export default function App() {
+function AppContent() {
+  const location = useLocation();
+  const isPathshala = location.pathname.startsWith('/institution/maa-sumitra-ki-pathshala') || location.pathname.startsWith('/pathshala');
+
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
   const [isPortalModalOpen, setIsPortalModalOpen] = useState(false);
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
@@ -41,115 +44,127 @@ export default function App() {
   };
 
   return (
-    <LanguageProvider>
-      <Router>
+    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans selection:bg-gold-500 selection:text-navy-950 flex flex-col justify-between">
       {/* Reset Scroll position on route navigation */}
       <ScrollToTop />
 
-      <div className="min-h-screen bg-slate-50 text-slate-900 font-sans selection:bg-gold-500 selection:text-navy-950 flex flex-col justify-between">
-        
-        {/* Navigation Header */}
+      {/* Navigation Header (Only on standard Society pages; Pathshala has its own complete header) */}
+      {!isPathshala && (
         <Navbar 
           onOpenApplyModal={() => handleOpenApplyModal()}
           onOpenPortalModal={() => setIsPortalModalOpen(true)}
           onOpenSearchModal={() => setIsSearchModalOpen(true)}
         />
+      )}
 
-        {/* Multi-Page Routes */}
-        <main className="flex-grow">
-          <Routes>
-            <Route 
-              path="/" 
-              element={<HomePage onOpenApplyModal={(c) => handleOpenApplyModal(c)} />} 
-            />
-            <Route 
-              path="/about-society" 
-              element={<AboutSocietyPage />} 
-            />
-            <Route 
-              path="/leadership-messages" 
-              element={<LeadershipMessagesPage />} 
-            />
-            <Route 
-              path="/vision-mission" 
-              element={<VisionMissionPage />} 
-            />
-            <Route 
-              path="/degree-college" 
-              element={<DegreeCollegePage onOpenApplyModal={(c) => handleOpenApplyModal(c)} />} 
-            />
-            <Route 
-              path="/inter-college" 
-              element={<InterCollegePage onOpenApplyModal={(c) => handleOpenApplyModal(c)} />} 
-            />
-            <Route 
-              path="/pathshala" 
-              element={<PathshalaPage onOpenApplyModal={(c) => handleOpenApplyModal(c)} />} 
-            />
-            {/* <Route 
-              path="/courses" 
-              element={<CoursesPage onOpenApplyModal={(c) => handleOpenApplyModal(c)} />} 
-            /> */}
-            {/* <Route 
-              path="/admissions" 
-              element={<AdmissionsPage onOpenApplyModal={(c) => handleOpenApplyModal(c)} />} 
-            /> */}
-            <Route 
-              path="/facilities" 
-              element={<FacilitiesPage />} 
-            />
-            <Route 
-              path="/notices" 
-              element={<NoticesPage />} 
-            />
-            <Route 
-              path="/gallery" 
-              element={<GalleryPage />} 
-            />
-            <Route 
-              path="/contact" 
-              element={<ContactPage />} 
-            />
-            <Route 
-              path="/support-us" 
-              element={<SupportUsPage />} 
-            />
-          </Routes>
-        </main>
+      {/* Multi-Page Routes */}
+      <main className="flex-grow">
+        <Routes>
+          <Route 
+            path="/" 
+            element={<HomePage onOpenApplyModal={(c) => handleOpenApplyModal(c)} />} 
+          />
+          <Route 
+            path="/about-society" 
+            element={<AboutSocietyPage />} 
+          />
+          <Route 
+            path="/leadership-messages" 
+            element={<LeadershipMessagesPage />} 
+          />
+          <Route 
+            path="/vision-mission" 
+            element={<VisionMissionPage />} 
+          />
+          <Route 
+            path="/degree-college" 
+            element={<DegreeCollegePage onOpenApplyModal={(c) => handleOpenApplyModal(c)} />} 
+          />
+          <Route 
+            path="/inter-college" 
+            element={<InterCollegePage onOpenApplyModal={(c) => handleOpenApplyModal(c)} />} 
+          />
 
-        {/* Global Institutional Footer */}
+          {/* Maa Sumitra Ki Pathshala (Replicating https://sahibganj.wellnesshospital.org/) */}
+          <Route 
+            path="/institution/maa-sumitra-ki-pathshala" 
+            element={<PathshalaPage onOpenApplyModal={(c) => handleOpenApplyModal(c)} />} 
+          />
+          <Route 
+            path="/institution/maa-sumitra-ki-pathshala/:subpage" 
+            element={<PathshalaPage onOpenApplyModal={(c) => handleOpenApplyModal(c)} />} 
+          />
+          <Route 
+            path="/pathshala" 
+            element={<PathshalaPage onOpenApplyModal={(c) => handleOpenApplyModal(c)} />} 
+          />
+          <Route 
+            path="/pathshala/:subpage" 
+            element={<PathshalaPage onOpenApplyModal={(c) => handleOpenApplyModal(c)} />} 
+          />
+
+          <Route 
+            path="/facilities" 
+            element={<FacilitiesPage />} 
+          />
+          <Route 
+            path="/notices" 
+            element={<NoticesPage />} 
+          />
+          <Route 
+            path="/gallery" 
+            element={<GalleryPage />} 
+          />
+          <Route 
+            path="/contact" 
+            element={<ContactPage />} 
+          />
+          <Route 
+            path="/support-us" 
+            element={<SupportUsPage />} 
+          />
+        </Routes>
+      </main>
+
+      {/* Global Institutional Footer (Only on standard Society pages; Pathshala has its own complete footer) */}
+      {!isPathshala && (
         <Footer 
           onOpenApplyModal={() => handleOpenApplyModal()}
           onOpenPortalModal={() => setIsPortalModalOpen(true)}
-
         />
+      )}
 
-        {/* Global Interactive Modals */}
-        <AdmissionWizard 
-          isOpen={isApplyModalOpen}
-          onClose={() => setIsApplyModalOpen(false)}
-          initialCourse={initialCourse}
-        />
+      {/* Global Interactive Modals */}
+      <AdmissionWizard 
+        isOpen={isApplyModalOpen}
+        onClose={() => setIsApplyModalOpen(false)}
+        initialCourse={initialCourse}
+      />
 
-        <StudentPortalModal 
-          isOpen={isPortalModalOpen}
-          onClose={() => setIsPortalModalOpen(false)}
-          onOpenApplyModal={(course) => handleOpenApplyModal(course)}
-        />
+      <StudentPortalModal 
+        isOpen={isPortalModalOpen}
+        onClose={() => setIsPortalModalOpen(false)}
+        onOpenApplyModal={(course) => handleOpenApplyModal(course)}
+      />
 
-        <SearchModal 
-          isOpen={isSearchModalOpen}
-          onClose={() => setIsSearchModalOpen(false)}
-          onScrollToSection={() => {}}
-          onOpenApplyModal={(course) => handleOpenApplyModal(course)}
-        />
+      <SearchModal 
+        isOpen={isSearchModalOpen}
+        onClose={() => setIsSearchModalOpen(false)}
+        onScrollToSection={() => {}}
+        onOpenApplyModal={(course) => handleOpenApplyModal(course)}
+      />
 
-        
+      {/* Global Floating Action Bar (Only on Society pages) */}
+      {!isPathshala && <FloatingActions />}
+    </div>
+  );
+}
 
-        {/* Global Floating Action Bar */}
-        <FloatingActions />
-
-      </div>
+export default function App() {
+  return (
+    <LanguageProvider>
+      <Router>
+        <AppContent />
       </Router>
     </LanguageProvider>
   );
