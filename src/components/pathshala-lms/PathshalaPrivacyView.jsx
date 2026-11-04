@@ -39,7 +39,7 @@ export default function PathshalaPrivacyView({ setActiveTab }) {
         </div>
 
         <p className="text-slate-700 leading-relaxed text-sm sm:text-base mb-8">
-          Welcome to <strong>Sahibganj Digital Library</strong>. Your privacy is paramount to us. This Privacy Policy details how we collect, utilize, and protect your student data when you access or interact with our learning management system.
+          Welcome to <strong>Maa Sumitra Ki Pathshala</strong>. Your privacy is paramount to us. This Privacy Policy details how we collect, utilize, and protect your student data when you access or interact with our learning management system.
         </p>
 
         <div className="space-y-6 text-slate-700 text-sm sm:text-base leading-relaxed">

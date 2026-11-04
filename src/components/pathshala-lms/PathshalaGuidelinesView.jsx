@@ -32,7 +32,7 @@ export default function PathshalaGuidelinesView({ setActiveTab }) {
       <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         <div className="mb-6">
           <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 font-serif tracking-tight">
-            Welcome to Sahibganj Digital Library Guidelines
+            Welcome to Maa Sumitra Ki Pathshala Guidelines
           </h2>
           <div className="w-14 h-1 bg-[#00897B] mt-2 rounded-full"></div>
         </div>

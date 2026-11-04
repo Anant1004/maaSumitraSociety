@@ -33,7 +33,7 @@ export default function PathshalaStudentPortalModal({ isOpen, onClose }) {
   };
 
   const fillDemo = () => {
-    setRegNo('DEMO-SAHIBGANJ-2026');
+    setRegNo('MSKP-STUDENT-2026');
     setPassword('student@123');
   };
 
@@ -60,7 +60,7 @@ export default function PathshalaStudentPortalModal({ isOpen, onClose }) {
             <div className="text-center mb-6">
               <img
                 src="/assets/img/logo1.png"
-                alt="Sahibganj LMS Logo"
+                alt="Maa Sumitra Ki Pathshala Logo"
                 className="h-14 mx-auto mb-3 object-contain"
                 onError={(e) => {
                   e.target.onerror = null;
@@ -119,7 +119,7 @@ export default function PathshalaStudentPortalModal({ isOpen, onClose }) {
                   href="#"
                   onClick={(e) => {
                     e.preventDefault();
-                    alert("Please contact the District Administration Helpdesk or center coordinator to reset credentials.");
+                    alert("Please contact the Pathshala Helpdesk or center coordinator to reset credentials.");
                   }}
                   className="text-emerald-700 hover:underline font-semibold"
                 >

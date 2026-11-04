@@ -44,7 +44,7 @@ export default function PathshalaAdminLoginModal({ isOpen, onClose }) {
             LMS Administration &amp; Staff Access
           </h2>
           <p className="text-slate-500 text-xs mt-1">
-            District Administration &amp; Center Management Desk
+            Society Administration &amp; Pathshala Management Desk
           </p>
         </div>
 
@@ -103,7 +103,7 @@ export default function PathshalaAdminLoginModal({ isOpen, onClose }) {
         </form>
 
         <div className="mt-5 text-center text-xs text-slate-400">
-          Government of Jharkhand • District Administration Sahibganj
+          Manju Aryan Educational & Welfare Society • माँ सुमित्रा की पाठशाला
         </div>
       </div>
     </div>

@@ -85,7 +85,7 @@ function AppContent() {
             element={<InterCollegePage onOpenApplyModal={(c) => handleOpenApplyModal(c)} />} 
           />
 
-          {/* Maa Sumitra Ki Pathshala (Replicating https://sahibganj.wellnesshospital.org/) */}
+          {/* Maa Sumitra Ki Pathshala LMS */}
           <Route 
             path="/institution/maa-sumitra-ki-pathshala" 
             element={<PathshalaPage onOpenApplyModal={(c) => handleOpenApplyModal(c)} />} 
@@ -103,11 +103,7 @@ function AppContent() {
             element={<PathshalaPage onOpenApplyModal={(c) => handleOpenApplyModal(c)} />} 
           />
 
-          <Route 
-            path="/facilities" 
-            element={<FacilitiesPage />} 
-          />
-          <Route 
+                    <Route 
             path="/notices" 
             element={<NoticesPage />} 
           />

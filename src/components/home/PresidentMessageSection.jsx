@@ -133,7 +133,7 @@ export default function PresidentMessageSection() {
                   <h3 className="font-serif font-extrabold text-xl sm:text-2xl text-white">
                     {lang === 'hi' ? presidentMessage.authorHindi : presidentMessage.author}
                   </h3>
-                  <p className="text-[11px] text-red-700 font-semibold uppercase tracking-wider">
+                  <p className="text-[17px] text-red-700 font-semibold uppercase tracking-wider">
                     {presidentMessage.organization}
                   </p>
                   <p className="text-[11px] text-slate-300 font-sans pt-0.5">

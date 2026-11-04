@@ -486,6 +486,7 @@ export default function Navbar({
                   </a>
 
                   {/* <a
+                  {/* <a
                     href="#facilities"
                     className="px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
                   >

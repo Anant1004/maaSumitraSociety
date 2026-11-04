@@ -39,14 +39,14 @@ export default function PathshalaTermsView({ setActiveTab }) {
         </div>
 
         <p className="text-slate-700 leading-relaxed text-sm sm:text-base mb-8">
-          Welcome to <strong>Sahibganj Digital Library / Digital Gyan Kendra</strong>. By accessing or using our website, you agree to comply with and be bound by the following Terms and Conditions. If you do not agree with these terms, please do not use this portal.
+          Welcome to <strong>Maa Sumitra Ki Pathshala</strong>. By accessing or using our website, you agree to comply with and be bound by the following Terms and Conditions. If you do not agree with these terms, please do not use this portal.
         </p>
 
         <div className="space-y-6 text-slate-700 text-sm sm:text-base leading-relaxed">
           <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
             <h3 className="font-bold text-base sm:text-lg text-slate-900 mb-2 font-serif">1. Introduction &amp; Scope</h3>
             <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-0">
-              Sahibganj Digital Library is an online platform that provides access to digital educational resources such as books, notes, study materials, research content, and structured learning courses. The purpose of this website is to support education, research, and knowledge sharing for students and citizens across the district.
+              Maa Sumitra Ki Pathshala is an online platform that provides access to digital educational resources such as books, notes, study materials, and structured learning courses. The purpose of this portal is to support education, knowledge sharing, and academic empowerment for students and citizens across Jharkhand.
             </p>
           </div>
 
@@ -60,7 +60,7 @@ export default function PathshalaTermsView({ setActiveTab }) {
           <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
             <h3 className="font-bold text-base sm:text-lg text-slate-900 mb-2 font-serif">3. Intellectual Property Rights</h3>
             <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-0">
-              All content provided on this platform—including videos, logos, practice questionnaires, and software—is the property of the District Administration, associated educational partners, or used under permissible educational licenses. Unauthorized reproduction or commercial redistribution is strictly prohibited.
+              All content provided on this platform—including videos, logos, practice questionnaires, and software—is the property of Manju Aryan Educational & Welfare Society, associated educational partners, or used under permissible educational licenses. Unauthorized reproduction or commercial redistribution is strictly prohibited.
             </p>
           </div>
 

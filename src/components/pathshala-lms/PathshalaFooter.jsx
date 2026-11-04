@@ -20,7 +20,7 @@ export default function PathshalaFooter({ setActiveTab, onOpenLoginModal }) {
             <div className="flex items-center gap-3">
               <img
                 src="/assets/img/logo1.png"
-                alt="Sahibganj LMS"
+                alt="Maa Sumitra Ki Pathshala LMS"
                 className="h-12 w-auto object-contain"
                 onError={(e) => {
                   e.target.onerror = null;
@@ -42,7 +42,7 @@ export default function PathshalaFooter({ setActiveTab, onOpenLoginModal }) {
                 href="#"
                 onClick={(e) => {
                   e.preventDefault();
-                  alert("Sahibganj Digital Library Mobile App is available via District Portal.");
+                  alert("Maa Sumitra Ki Pathshala Mobile App is available via Student Portal.");
                 }}
                 className="inline-block hover:opacity-85 transition-opacity"
                 title="Google Play Store"
@@ -140,12 +140,12 @@ export default function PathshalaFooter({ setActiveTab, onOpenLoginModal }) {
               </li>
               <li>
                 <a
-                  href="https://sahibganj.nic.in/"
+                  href="/"
                   target="_blank"
                   rel="noreferrer"
                   className="text-slate-600 hover:text-emerald-700 transition-colors"
                 >
-                  Sahibganj Portal
+                  Society Portal
                 </a>
               </li>
               <li>
@@ -165,7 +165,7 @@ export default function PathshalaFooter({ setActiveTab, onOpenLoginModal }) {
           <div className="lg:col-span-3 space-y-3">
             <h5 className="font-bold text-slate-900 text-sm tracking-wide uppercase">Let's Get Social</h5>
             <p className="text-xs text-slate-500 leading-relaxed">
-              Follow Sahibganj Digital Library updates, examination notices, and special weekend lecture announcements.
+              Follow Maa Sumitra Ki Pathshala updates, examination notices, and special online lecture announcements.
             </p>
             <div className="flex items-center gap-2 pt-1">
               <a
@@ -205,7 +205,7 @@ export default function PathshalaFooter({ setActiveTab, onOpenLoginModal }) {
             </div>
 
             <div className="pt-3 border-t border-slate-200 text-xs text-slate-500">
-              <div className="font-bold text-slate-700">Digital Library Sahibganj</div>
+              <div className="font-bold text-slate-700">माँ सुमित्रा की पाठशाला</div>
               <div className="mt-0.5">{portalInfo.address}</div>
             </div>
           </div>
@@ -213,7 +213,7 @@ export default function PathshalaFooter({ setActiveTab, onOpenLoginModal }) {
       </div>
 
       {/* 2. Mega Menu / Learning Resources Directory */}
-      <div className="bg-slate-100/70 border-t border-slate-200 py-10">
+      {/* <div className="bg-slate-100/70 border-t border-slate-200 py-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {footerCategories.map((cat, cIdx) => (
             <div key={cIdx} className="mb-8 last:mb-0">
@@ -244,7 +244,7 @@ export default function PathshalaFooter({ setActiveTab, onOpenLoginModal }) {
             </div>
           ))}
         </div>
-      </div>
+      </div> */}
 
       {/* 3. Comprehensive Informational Text Blocks */}
       <div className="bg-[#f1f5f9] border-t border-slate-200 py-8 text-xs text-slate-600">
@@ -289,7 +289,7 @@ export default function PathshalaFooter({ setActiveTab, onOpenLoginModal }) {
           </div>
 
           <div className="text-slate-300 text-center sm:text-right">
-            © 2025 Sahibganj Digital Library • District Administration Sahibganj
+            © 2026 Maa Sumitra Ki Pathshala • Manju Aryan Educational & Welfare Society
           </div>
         </div>
       </div>

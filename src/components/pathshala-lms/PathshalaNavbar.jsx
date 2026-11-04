@@ -316,7 +316,7 @@ export default function PathshalaNavbar({
               <Link to="/" onClick={toggleMenu} className="text-emerald-700 font-bold block mb-1">
                 ← Return to Society Portal
               </Link>
-              <span>© 2025 Sahibganj Digital Library</span>
+              <span>© 2026 Maa Sumitra Ki Pathshala</span>
             </div>
           </div>
         </div>

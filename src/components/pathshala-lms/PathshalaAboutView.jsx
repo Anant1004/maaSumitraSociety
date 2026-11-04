@@ -50,7 +50,7 @@ export default function PathshalaAboutView({ setActiveTab }) {
 
           <div className="space-y-4 text-base sm:text-lg text-slate-700 leading-relaxed max-w-4xl">
             <p className="font-medium text-slate-800 text-lg sm:text-xl">
-              Sahibganj Digital Gyan Kendra (LMS) is a flagship digital initiative of the <strong>फुलो-झानो डिजिटल ज्ञान केंद्र, साहेबगंज</strong>, designed to democratize access to quality education and skill development.
+              Maa Sumitra Ki Pathshala (LMS) is a flagship digital initiative of <strong>माँ सुमित्रा की पाठशाला</strong> under <strong>मंजू आर्यन एजुकेशनल एंड वेल्फेयर सोसाइटी</strong>, designed to democratize access to quality education and skill development.
             </p>
             <p>
               In an era where digital literacy is paramount, we recognized the need for a centralized, accessible, and robust platform that caters to students, educators, and lifelong learners across the district. Our initiative aims to bridge the rural-urban digital divide, providing every citizen with the tools they need to thrive in the modern economy.
@@ -70,7 +70,7 @@ export default function PathshalaAboutView({ setActiveTab }) {
               </div>
               <h3 className="text-xl font-bold text-slate-900 mb-2 font-serif">Our Vision</h3>
               <p className="text-slate-700 leading-relaxed text-sm sm:text-base">
-                To establish Sahibganj as a hub for digital excellence and knowledge-based empowerment, where every individual has the opportunity to learn, grow, and contribute to the nation's progress.
+                To establish Bokaro and Jharkhand as a hub for digital excellence and knowledge-based empowerment, ensuring 'शिक्षा सबके द्वार' reaches every child and aspiring student.
               </p>
             </div>
           </div>

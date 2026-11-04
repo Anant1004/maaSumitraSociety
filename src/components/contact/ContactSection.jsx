@@ -92,7 +92,7 @@ export default function ContactSection() {
       address: 'Medical Relief Cell, Dugda, Bokaro, Jharkhand - 828404',
       hours: 'Mon – Sat: 09:00 AM – 05:30 PM',
       actionText: 'Explore Health Initiatives →',
-      portalLink: '/facilities'
+      portalLink: '/vision-mission#healthcare-programs'
     },
     {
       id: 'education',
@@ -108,7 +108,7 @@ export default function ContactSection() {
       address: 'Educational Support Desk, Dugda, Bokaro, Jharkhand - 828404',
       hours: 'Mon – Sat: 09:30 AM – 05:00 PM',
       actionText: 'Explore Educational Programs →',
-      portalLink: '/facilities'
+      portalLink: '/vision-mission#educational-initiatives'
     },
     {
       id: 'welfare',
@@ -124,7 +124,7 @@ export default function ContactSection() {
       address: 'Community Outreach Wing, Bokaro, Jharkhand - 828404',
       hours: 'Mon – Sat: 10:00 AM – 04:30 PM',
       actionText: 'Explore Welfare Initiatives →',
-      portalLink: '/facilities'
+      portalLink: '/vision-mission#women-empowerment'
     }
   ];
 

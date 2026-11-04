@@ -98,7 +98,7 @@ export default function PathshalaSidebar({ onSelectNotice, setActiveTab }) {
             <div className="w-8 h-8 rounded-lg bg-amber-100/60 text-amber-800 flex items-center justify-center shrink-0">
               <Mail size={16} />
             </div>
-            <span>Contact District Administration</span>
+            <span>Contact Pathshala Administration</span>
           </button>
         </div>
       </div>

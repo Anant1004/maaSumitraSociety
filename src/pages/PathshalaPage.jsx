@@ -124,7 +124,7 @@ export default function PathshalaPage({ onOpenApplyModal }) {
             }}
           />
 
-          {/* D. Voices of Sahibganj / Testimonials */}
+          {/* D. Voices of Students & Learners / Testimonials */}
           <PathshalaTestimonials />
         </div>
       )}

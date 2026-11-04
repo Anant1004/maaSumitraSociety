@@ -60,10 +60,10 @@ export default function PathshalaCatalogView({ setActiveTab, onSelectCourse }) {
 
               <div className="space-y-3 text-slate-700 leading-relaxed text-base sm:text-lg">
                 <p className="font-semibold text-slate-900 text-lg">
-                  Empowering the youth of Sahibganj through accessible, high-quality digital learning resources.
+                  Empowering students and rural youth across Jharkhand through accessible, high-quality digital learning resources.
                 </p>
                 <p>
-                  The Sahibganj Digital Library Catalog is designed to provide a transparent view of all available educational pathways, from primary school support to advanced competitive exam preparation and vocational skill development.
+                  The Maa Sumitra Ki Pathshala Learning Catalog is designed to provide a transparent view of all available educational pathways, from primary school support to advanced competitive exam preparation and vocational skill development.
                 </p>
                 <p>
                   Our platform aggregates the best local and national resources, ensuring that every student in the district has an equal opportunity to excel, regardless of their location.
@@ -75,7 +75,7 @@ export default function PathshalaCatalogView({ setActiveTab, onSelectCourse }) {
               <div className="rounded-2xl overflow-hidden shadow-lg border border-slate-200">
                 <img
                   src="/assets/img/school_building.jpeg"
-                  alt="Sahibganj Learning Infrastructure"
+                  alt="Maa Sumitra Digital Learning Infrastructure"
                   className="w-full h-72 object-cover"
                   onError={(e) => {
                     e.target.onerror = null;
@@ -136,7 +136,7 @@ export default function PathshalaCatalogView({ setActiveTab, onSelectCourse }) {
             <div className="lg:col-span-8">
               <h3 className="text-xl font-bold text-slate-900 mb-3 font-serif">Implementation Overview</h3>
               <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-4">
-                The LMS implementation in Sahibganj follows a multi-phase approach, beginning with pilot programs in urban centers and gradually expanding to rural blocks. Our framework focuses on integration with existing school infrastructure and local community centers.
+                The LMS implementation of Maa Sumitra Ki Pathshala follows an inclusive multi-phase approach, integrating digital literacy with community centers to bridge the foundational educational divide.
               </p>
               <ul className="space-y-2.5 text-xs sm:text-sm text-slate-700">
                 <li className="flex items-center gap-2.5">
@@ -162,7 +162,7 @@ export default function PathshalaCatalogView({ setActiveTab, onSelectCourse }) {
                   Detailed overview of our digital framework, objectives, and district impact goals.
                 </p>
                 <button
-                  onClick={() => alert("Downloading Sahibganj LMS Project Profile PDF...")}
+                  onClick={() => alert("Downloading Maa Sumitra Ki Pathshala Project Profile PDF...")}
                   className="bg-white text-emerald-900 hover:bg-slate-100 font-bold px-4 py-2.5 rounded-xl text-xs uppercase tracking-wider w-full shadow cursor-pointer transition-all border-0"
                 >
                   Download Project Brief (PDF)
@@ -180,7 +180,7 @@ export default function PathshalaCatalogView({ setActiveTab, onSelectCourse }) {
                 Explore Available Learning Modules
               </h3>
               <p className="text-slate-500 text-xs sm:text-sm mt-1">
-                Browse our complete course repository designed for learners of Sahibganj.
+                Browse our complete course repository designed for all learners and students.
               </p>
             </div>
 

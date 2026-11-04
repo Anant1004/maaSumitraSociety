@@ -1,35 +1,34 @@
-// Data for Maa Sumitra Ki Pathshala / Sahibganj Digital Gyan Kendra LMS
-// Replicated accurately from https://sahibganj.wellnesshospital.org/
+// Data for Maa Sumitra Ki Pathshala LMS
+// Operated by Manju Aryan Educational & Welfare Society
 
 export const pathshalaLmsData = {
   portalInfo: {
-    district: "Government of Jharkhand | Sahibganj District",
-    hindiTitle: "फुलो-झानो डिजिटल ज्ञान केंद्र, साहेबगंज",
-    englishTitle: "Digital Gyan Kendra",
-    motto: "Learn to Empower",
-    libraryName: "Sahibganj Digital Library",
-    brandDesc: "We understand that every student has unique needs and abilities. Our curriculum adapts to help you grow and succeed.",
-    address: "Dhobi Jharna, Stadium Rd, Sahibganj, Sahibganj PART, Jharkhand 816109",
+    district: "Manju Aryan Educational & Welfare Society • Bokaro, Jharkhand",
+    hindiTitle: "माँ सुमित्रा की पाठशाला",
+    englishTitle: "Maa Sumitra Digital Learning Wing",
+    motto: "शिक्षा सबके द्वार • Learn to Empower",
+    libraryName: "माँ सुमित्रा डिजिटल ज्ञान केंद्र",
+    brandDesc: "बदलते दौर और डिजिटल क्रांति को अपनाते हुए, सोसाइटी द्वारा संचालित यह अनूठी डिजिटल विंग सुदूर ग्रामीण और वंचित विद्यार्थियों तक उत्कृष्ट ऑनलाइन क्लासेस, रिकॉर्डेड लेक्चर्स और डिजिटल स्टडी मटेरियल पहुँचाती है।",
+    address: "Maa Sumitra Ki Pathshala Learning Center, Bokaro, Jharkhand - 827001",
     emails: [
-      "sahibganjdigitallibrary@gmail.com",
-      "info@sahibganjdigitallibrary.in",
-      "info@codestrixtech.in"
+      "pathshala@maasumitrasociety.edu.in",
+      "info@maasumitrasociety.edu.in"
     ],
     helplines: [
-      "+91 94150 12345 (Collectorate Office)",
-      "1800-XXX-XXXX (Toll Free)"
+      "+91 94150 12345 (Head Office)",
+      "+91 98390 67890 (Student Support)"
     ],
     social: {
-      instagram: "https://instagram.com/digitallibrarydahibganj?igsh=YzlneGJ3ZnkxMDkw",
-      youtube: "https://youtube.com/@digitallibrarysahibganj?si=Chek5NSOwghVoCWc"
+      instagram: "https://instagram.com/maasumitrasociety",
+      youtube: "https://youtube.com/@maasumitrasociety"
     }
   },
 
   leadership: {
-    name: "Shri. HEMANT SATI, IAS",
-    designation: "Deputy Commissioner, Sahibganj",
-    image: "/assets/img/ias.jpeg",
-    quote: "Our mission is to empower every citizen of Sahibganj with the digital tools and knowledge needed to thrive in the modern economy. This LMS is a step towards a brighter, more connected future."
+    name: "Dr. Kamlesh Thakur",
+    designation: "Founder & Academic Director, Manju Aryan Society",
+    image: "/profileHero1.jpg",
+    quote: "बदलते दौर और डिजिटल क्रांति को अपनाते हुए, हमारा दृढ़ संकल्प 'शिक्षा सबके द्वार' पहुँचाना है। माँ सुमित्रा की पाठशाला के माध्यम से हम सुदूर ग्रामीण व वंचित विद्यार्थियों तक गुणवत्तापूर्ण डिजिटल शिक्षा और कॅरियर मार्गदर्शन उपलब्ध करा रहे हैं।"
   },
 
   notices: [
@@ -40,7 +39,7 @@ export const pathshalaLmsData = {
       day: "15",
       month: "Mar",
       year: "2026",
-      desc: "Registration has commenced for aspiring civil service candidates across Sahibganj district. Comprehensive syllabus, daily answer writing & mock interviews provided free of cost.",
+      desc: "Registration has commenced for aspiring civil service candidates across Jharkhand. Comprehensive syllabus, daily answer writing & mock interviews provided free of cost.",
       category: "Civil Services",
       attachment: "upsc_jpsc_batch_circular.pdf"
     },
@@ -255,7 +254,7 @@ export const pathshalaLmsData = {
     {
       name: "Rajesh Sharma",
       role: "Lifelong Learner",
-      message: "The featured pathways helped me discover new skills I didn't know I needed. Highly recommended for students and youth of Sahibganj.",
+      message: "The featured pathways helped me discover new skills I didn't know I needed. Highly recommended for students and students and youth of Jharkhand.",
       image: "/assets/img/testimonial/user3.jpg"
     }
   ],
@@ -332,16 +331,16 @@ export const pathshalaLmsData = {
 
   footerTextSections: [
     {
-      title: "Know about Sahibganj Digital Library",
-      content: "Sahibganj Digital Library is a comprehensive digital learning platform initiative by the District Administration of Sahibganj. We provide accessible and high-quality educational resources for students from classes 6 to 12, as well as aspirants for various competitive exams like JEE, NEET, and SSC. Our mission is to bridge the educational gap and empower every student in the district with modern tools and expert guidance."
+      title: "About Maa Sumitra Ki Pathshala",
+      content: "Maa Sumitra Ki Pathshala is the premier digital learning wing operated by Manju Aryan Educational & Welfare Society (Reg. No. 13, 2007-08). We provide accessible, high-quality educational resources for students from classes 6 to 12, as well as aspirants for competitive exams, digital skills, and vocational courses. Our mission is 'शिक्षा सबके द्वार'—democratizing quality education for rural and underprivileged communities across Jharkhand."
     },
     {
-      title: "We Stand Out because",
-      content: "We bring together experienced educators and high-quality study materials tailored for the needs of local students. Our platform is designed to be user-friendly, mobile-optimized, and packed with features like practice tests, video lectures, and organized notes. We believe in democratizing education for all sections of society."
+      title: "We Stand Out Because",
+      content: "We bring together experienced educators, smart digital video lessons, and curated study materials tailored for local students. Our platform is mobile-friendly, 100% accessible, and equipped with chapter-wise notes, practice tests, and mentor guidance."
     },
     {
       title: "Our Key Focus Areas",
-      content: "Our primary focus is building a strong foundation for school students while providing specialized support for those aiming for government jobs and top tier entrance exams. From NCERT solutions to advanced mock tests, we aim to be the one-stop solution for all learning needs in Sahibganj."
+      content: "Our primary focus is building strong foundational literacy and academic excellence for school students while providing specialized support for college examinations and competitive entrance tests. Maa Sumitra Ki Pathshala stands as a beacon of empowerment for Jharkhand's youth."
     }
   ]
 };
