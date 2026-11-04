@@ -10,7 +10,7 @@ export default function PathshalaTestimonials() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-serif tracking-tight">
-            Voices of Sahibganj
+            Voices of Students & Learners
           </h3>
           <p className="text-slate-600 mt-2 text-sm sm:text-base">
             Hear from our students and learners who are shaping their future with us

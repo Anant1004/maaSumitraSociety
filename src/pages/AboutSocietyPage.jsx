@@ -509,15 +509,15 @@ export default function AboutSocietyPage() {
                     <Users size={26} />
                   </div>
                   <div className="space-y-1">
-                    <span className="text-[11px] font-extrabold text-[#8e0604] uppercase tracking-wider block">
+                    <span className="text-[15px] font-extrabold text-[#8e0604] uppercase tracking-wider block">
                       {member.designation}
                     </span>
                     <h3 className="font-serif font-bold text-2xl text-[#030C1B]">
                       {member.name}
                     </h3>
-                    <p className="text-sm font-serif font-semibold text-slate-600">
+                    {/* <p className="text-sm font-serif font-semibold text-slate-600">
                       {member.nameHindi}
-                    </p>
+                    </p> */}
                   </div>
                   <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed">
                     <span className="font-bold text-[#030C1B] block mb-0.5">Role &amp; Mandate:</span>

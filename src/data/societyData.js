@@ -34,10 +34,10 @@ export const societyData = {
   // Governing Body Committee Members (संस्था की कार्यकारिणी समिति)
   governingBody: [
     {
-      name: "Akhilanad Prasad",
-      nameHindi: "अखिलानंद प्रसाद",
-      designation: "President (अध्यक्ष)",
-      role: "Eminent Educationist and Social Visionary"
+      name: "Dr. Kamlesh Thakur",
+      nameHindi: "डॉ. कमलेश ठाकुर",
+      designation: "Founder and Chief Patron (संस्थापक)",
+      role: "Visionary Founder and Academic Director"
     },
     {
       name: "Dhaneshwar Kumar Thakur",
@@ -46,11 +46,12 @@ export const societyData = {
       role: "Social Reformer and Managing Trustee"
     },
     {
-      name: "Dr. Kamlesh Thakur",
-      nameHindi: "डॉ. कमलेश ठाकुर",
-      designation: "Founder and Chief Patron (संस्थापक)",
-      role: "Visionary Founder and Academic Director"
+      name: "Akhilanad Prasad",
+      nameHindi: "अखिलानंद प्रसाद",
+      designation: "President (अध्यक्ष)",
+      role: "Eminent Educationist and Social Visionary"
     }
+
   ],
 
   // Official Bank Details for Donation
@@ -84,7 +85,7 @@ export const societyData = {
     author: "Dhaneshwar Kumar Thakur",
     authorHindi: "धनेश्वर कुमार ठाकुर",
     designation: "Secretary (सचिव)",
-    organization: "Manju Aryan Educational & Welfare Society",
+    organization: "Secretary",
     salutation: "Dear Friends, Well-wishers, and Respected Members of the Society,",
     salutationHindi: "प्रिय मित्रों, शुभचिंतकों और समाज के सम्मानित अभिभावकों और प्रबुद्ध नागरिकों,",
     greetings: "Greetings.",
@@ -113,7 +114,7 @@ export const societyData = {
     author: "Akhilanad Prasad",
     authorHindi: "अखिलानंद प्रसाद",
     designation: "President (अध्यक्ष)",
-    organization: "Manju Aryan Educational & Welfare Society",
+    organization: "President",
     salutation: "Dear Students, Parents, and Esteemed Members of the Community,",
     salutationHindi: "प्रिय विद्यार्थियों, अभिभावकों और समाज के प्रबुद्ध नागरिकों,",
     greetings: "Greetings.",
@@ -134,7 +135,7 @@ export const societyData = {
     mottoEnglish: "Empowered Education, Prosperous Nation.",
     valedictionHindi: "भविष्य के लिए हार्दिक शुभकामनाएँ।",
     valedictionEnglish: "Wishing you all a bright and successful future ahead.",
-    image: "/profileHero1.jpg"
+    image: "/akhilprasad3.jpeg"
   },
 
   // Detailed Initiatives under Vision & Mission
@@ -183,9 +184,21 @@ export const societyData = {
 
   // Upcoming Social Projects
   upcomingSocialProjects: [
-    { id: "orphanage", title: "Orphanage (अनाथालय)", desc: "बेसहारा और अनाथ बच्चों को एक सुरक्षित परिवेश, प्यार और शिक्षा देकर उनके भविष्य को संवारना।" },
-    { id: "old-age-home", title: "Old Age Home (वृद्धाश्रम)", desc: "समाज के उन बुजुर्गों को एक सम्मानजनक, सुरक्षित और स्वास्थ्य सुविधाओं से युक्त आश्रय देना, जिन्हें अपनों का साथ नहीं मिल सका।" },
-    { id: "gaushala", title: "Cow Shelter (गौशाला)", desc: "बेसहारा और बीमार गायों की सुरक्षा, उचित देखभाल और चिकित्सा के लिए एक आधुनिक गौशाला की स्थापना करना।" }
+    {
+      id: "orphanage",
+      title: "Orphanage",
+      desc: "To shape the future of destitute and orphan children by providing them a safe environment, love and education."
+    },
+    {
+      id: "old-age-home",
+      title: "Old Age Home",
+      desc: "To provide a respectable, safe and health-equipped shelter to those elderly people of the society who could not get the support of their loved ones."
+    },
+    {
+      id: "cow-shelter",
+      title: "Cow Shelter",
+      desc: "To establish a modern cowshed for the protection, proper care and treatment of destitute and sick cows."
+    }
   ],
 
   institutions: [

@@ -19,13 +19,13 @@ export default function PathshalaHero() {
               {/* Headings */}
               <div>
                 <h1 className="text-2xl sm:text-4xl lg:text-[40px] font-extrabold text-[#1b5e20] leading-tight font-serif tracking-tight">
-                  Digital Gyan Kendra
+                  Maa Sumitra Ki Pathshala
                 </h1>
                 <p className="text-base sm:text-xl font-bold text-[#2e7d32] mt-1 sm:mt-1.5 tracking-wide">
-                  Learn to Empower
+                  माँ सुमित्रा की पाठशाला • शिक्षा सबके द्वार
                 </p>
                 <div className="inline-flex items-center gap-2 mt-2 px-3 py-1 rounded-full bg-emerald-700/10 text-emerald-900 text-xs font-semibold">
-                  <span>फुलो-झानो डिजिटल ज्ञान केंद्र, साहेबगंज पहल</span>
+                  <span>मंजू आर्यन एजुकेशनल एंड वेल्फेयर सोसाइटी की डिजिटल विंग</span>
                 </div>
               </div>
             </div>

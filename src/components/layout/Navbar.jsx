@@ -469,12 +469,12 @@ export default function Navbar({
                     Admissions
                   </a>
 
-                  <a
+                  {/* <a
                     href="#facilities"
                     className="px-3.5 py-2.5 text-xs xl:text-sm font-semibold transition-colors flex items-center gap-1 whitespace-nowrap text-white/90 hover:text-white hover:bg-[#202B6D]"
                   >
                     Facilities
-                  </a>
+                  </a> */}
 
                   <a
                     href="#governance"
@@ -923,10 +923,7 @@ export default function Navbar({
                     Admissions
                   </NavLink> */}
 
-                  <NavLink to="/facilities" className={navLinkClass}>
-                    Facilities
-                  </NavLink>
-
+                  
                   <NavLink to="/gallery" className={navLinkClass}>
                     Gallery
                   </NavLink>
@@ -1427,14 +1424,7 @@ export default function Navbar({
                 <GraduationCap size={18} className="text-[#161F4C]" /> Admissions
               </NavLink> */}
 
-              <NavLink
-                to="/facilities"
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-4 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-[#161F4C] hover:text-white flex items-center gap-2"
-              >
-                <Award size={18} className="text-[#161F4C]" /> Facilities
-              </NavLink>
-
+              
               <NavLink
                 to="/gallery"
                 onClick={() => setMobileMenuOpen(false)}

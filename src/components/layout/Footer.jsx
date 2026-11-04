@@ -25,84 +25,76 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
   return (
     <footer className="bg-[#0B1028] text-slate-200 border-t border-white/10 relative overflow-hidden font-sans">
 
-      {/* 1. Top Call-to-Action Banner */}
-      <div className="bg-[#0e163856] py-8 px-4 sm:px-8 border-b border-white/5 relative">
-        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-6 relative z-10">
+      {/* 1. Top Call-to-Action Banner (Hidden on Welfare Society main pages, shown only on institution wings) */}
+      {(isDegreeCollege || isInterCollege || isPathshala) && (
+        <div className="bg-[#0e163856] py-8 px-4 sm:px-8 border-b border-white/5 relative">
+          <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-6 relative z-10">
 
-          <div className="space-y-1.5 text-center lg:text-left">
-            <span className={`inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider border ${isPathshala
-                ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
-                : isDegreeCollege
-                  ? 'bg-red-500/15 text-red-300 border-red-500/30'
-                  : isInterCollege
-                    ? 'bg-blue-500/15 text-blue-300 border-blue-500/30'
-                    : 'bg-amber-500/15 text-amber-300 border-amber-500/25'
-              }`}>
-              {isPathshala ? <Heart size={13} className="text-emerald-400" /> : <ShieldCheck size={13} className="text-amber-400" />}
-              <span>
-                {isDegreeCollege
-                  ? 'BBMKU Affiliated • UG Admissions Active 2026-27'
-                  : isInterCollege
-                    ? 'JAC Recognized • Class 11 Admissions Open 2026-27'
-                    : isPathshala
-                      ? '100% Free Child Literacy • Smart Digital Primary School'
-                      : 'Social Welfare & Education • Jharkhand'}
-              </span>
-            </span>
-            <h3 className="font-serif font-bold text-xl sm:text-2xl text-white tracking-tight">
-              {isDegreeCollege
-                ? 'Begin Your Higher Education at Maa Sumitra Thakur Degree College'
-                : isInterCollege
-                  ? 'Shape Your Career with Premier Intermediate (+2) Education'
-                  : isPathshala
-                    ? 'Empowering Young Minds at Maa Sumitra Ki Pathshala'
-                    : 'Empowering Society Through Education & Welfare'}
-            </h3>
-            <p className="text-xs text-slate-300 max-w-2xl">
-              {isDegreeCollege
-                ? 'Apply online for B.A., B.Sc., B.Com., and Professional Degree programs with scholarships and comprehensive placement support.'
-                : isInterCollege
-                  ? 'Apply for Intermediate in Science (I.Sc.), Commerce (I.Com.), and Arts (I.A.) under Jharkhand Academic Council (JAC).'
-                  : isPathshala
-                    ? 'Providing completely free primary schooling, smart audio-visual digital classrooms, books, uniform kits, and daily nutrition in Bokaro.'
-                    : 'Join hands with Manju Aryan Educational & Welfare Society in our mission to promote quality education, healthcare relief, and community welfare.'}
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
-            <button
-              onClick={onOpenApplyModal}
-              className={`font-bold px-5 py-2.5 rounded-xl text-xs uppercase tracking-wider shadow-md flex items-center gap-2 cursor-pointer transition-transform hover:scale-105 ${isPathshala
-                  ? 'bg-emerald-400 hover:bg-emerald-300 text-slate-950'
+            <div className="space-y-1.5 text-center lg:text-left">
+              <span className={`inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider border ${
+                isPathshala
+                  ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
                   : isDegreeCollege
-                    ? 'bg-red-600 hover:bg-red-500 text-white'
+                    ? 'bg-red-500/15 text-red-300 border-red-500/30'
+                    : 'bg-blue-500/15 text-blue-300 border-blue-500/30'
+              }`}>
+                {isPathshala ? <Heart size={13} className="text-emerald-400" /> : <ShieldCheck size={13} className="text-amber-400" />}
+                <span>
+                  {isDegreeCollege
+                    ? 'BBMKU Affiliated • UG Admissions Active 2026-27'
                     : isInterCollege
-                      ? 'bg-blue-600 hover:bg-blue-500 text-white'
-                      : 'bg-amber-500 hover:bg-amber-400 text-slate-950'
-                }`}
-            >
-              <GraduationCap size={15} />
-              <span>
-                {isDegreeCollege
-                  ? 'Apply for Degree'
-                  : isInterCollege
-                    ? 'Apply Class 11'
-                    : isPathshala
-                      ? 'Free Child Admission'
-                      : 'Support Society'}
+                      ? 'JAC Recognized • Class 11 Admissions Open 2026-27'
+                      : '100% Free Child Literacy • Smart Digital Primary School'}
+                </span>
               </span>
-            </button>
-            <button
-              onClick={onOpenPortalModal}
-              className="bg-white/10 hover:bg-white/20 text-white font-medium px-4 py-2.5 rounded-xl text-xs border border-white/20 flex items-center gap-2 transition-all cursor-pointer"
-            >
-              <Building2 size={14} className={isPathshala ? 'text-emerald-400' : 'text-amber-400'} />
-              <span>{isPathshala ? 'Society Portal' : isDegreeCollege ? 'Applicant Login' : 'Admin Portal'}</span>
-            </button>
-          </div>
+              <h3 className="font-serif font-bold text-xl sm:text-2xl text-white tracking-tight">
+                {isDegreeCollege
+                  ? 'Begin Your Higher Education at Maa Sumitra Thakur Degree College'
+                  : isInterCollege
+                    ? 'Shape Your Career with Premier Intermediate (+2) Education'
+                    : 'Empowering Young Minds at Maa Sumitra Ki Pathshala'}
+              </h3>
+              <p className="text-xs text-slate-300 max-w-2xl">
+                {isDegreeCollege
+                  ? 'Apply online for B.A., B.Sc., B.Com., and Professional Degree programs with scholarships and comprehensive placement support.'
+                  : isInterCollege
+                    ? 'Apply for Intermediate in Science (I.Sc.), Commerce (I.Com.), and Arts (I.A.) under Jharkhand Academic Council (JAC).'
+                    : 'Providing completely free primary schooling, smart audio-visual digital classrooms, books, uniform kits, and daily nutrition in Bokaro.'}
+              </p>
+            </div>
 
+            <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
+              <button
+                onClick={onOpenApplyModal}
+                className={`font-bold px-5 py-2.5 rounded-xl text-xs uppercase tracking-wider shadow-md flex items-center gap-2 cursor-pointer transition-transform hover:scale-105 ${
+                  isPathshala
+                    ? 'bg-emerald-400 hover:bg-emerald-300 text-slate-950'
+                    : isDegreeCollege
+                      ? 'bg-red-600 hover:bg-red-500 text-white'
+                      : 'bg-blue-600 hover:bg-blue-500 text-white'
+                }`}
+              >
+                <GraduationCap size={15} />
+                <span>
+                  {isDegreeCollege
+                    ? 'Apply for Degree'
+                    : isInterCollege
+                      ? 'Apply Class 11'
+                      : 'Free Child Admission'}
+                </span>
+              </button>
+              <button
+                onClick={onOpenPortalModal}
+                className="bg-white/10 hover:bg-white/20 text-white font-medium px-4 py-2.5 rounded-xl text-xs border border-white/20 flex items-center gap-2 transition-all cursor-pointer"
+              >
+                <Building2 size={14} className={isPathshala ? 'text-emerald-400' : 'text-amber-400'} />
+                <span>{isPathshala ? 'Society Portal' : isDegreeCollege ? 'Applicant Login' : 'Admin Portal'}</span>
+              </button>
+            </div>
+
+          </div>
         </div>
-      </div>
+      )}
 
       {/* 2. Main 4-Column Footer Section */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
@@ -592,12 +584,7 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
                     Admissions 2026-27
                   </Link>
                 </li> */}
-                <li>
-                  <Link to="/facilities" className="hover:text-red-500 hover:translate-x-1 inline-block transition-all">
-                    Facilities &amp; Campus
-                  </Link>
-                </li>
-                <li>
+                                <li>
                   <Link to="/gallery" className="hover:text-red-500 hover:translate-x-1 inline-block transition-all">
                     Gallery
                   </Link>

@@ -47,7 +47,7 @@ export default function PathshalaContactView({ setActiveTab }) {
       <section className="py-8 sm:py-12 bg-gradient-to-r from-emerald-50 via-teal-50 to-slate-50 border-b border-emerald-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-3xl sm:text-4xl font-extrabold text-[#1b5e20] mb-2 font-serif tracking-tight">
-            Contact District Administration
+            Contact Society & Pathshala Administration
           </h1>
           <nav aria-label="breadcrumb">
             <ol className="flex items-center gap-2 text-xs sm:text-sm text-slate-500 m-0 p-0 list-none">
@@ -76,7 +76,7 @@ export default function PathshalaContactView({ setActiveTab }) {
               <div>
                 <h3 className="text-2xl font-bold text-slate-900 font-serif">Get in Touch</h3>
                 <p className="text-slate-600 text-xs sm:text-sm mt-2 leading-relaxed">
-                  Have questions about our digital learning initiatives, study halls, or course enrollments? Reach out to the District Administration support team.
+                  Have questions about our digital learning initiatives, online classes, or course enrollments? Reach out to the Maa Sumitra Ki Pathshala support team.
                 </p>
 
                 <div className="space-y-4 mt-6">
@@ -143,7 +143,7 @@ export default function PathshalaContactView({ setActiveTab }) {
               {/* District Notice Note */}
               <div className="p-4 rounded-2xl bg-white border border-emerald-200/60 text-xs text-slate-600 leading-relaxed shadow-sm">
                 <span className="font-bold text-emerald-900 block mb-1">Official Inquiry Desk</span>
-                Inquiries submitted via this portal are monitored directly by the Sahibganj Education &amp; Library Cell.
+                Inquiries submitted via this portal are monitored directly by the Maa Sumitra Ki Pathshala Academic &amp; Digital Wing.
               </div>
             </div>
           </div>
@@ -161,7 +161,7 @@ export default function PathshalaContactView({ setActiveTab }) {
                   <CheckCircle2 size={42} className="mx-auto text-emerald-600" />
                   <h4 className="text-lg font-bold text-emerald-900 font-serif">Message Dispatched Successfully!</h4>
                   <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">
-                    Thank you for contacting Sahibganj Digital Gyan Kendra. Your reference ticket has been logged and our team will respond shortly.
+                    Thank you for contacting Maa Sumitra Ki Pathshala. Your reference ticket has been logged and our academic team will respond shortly.
                   </p>
                   <button
                     onClick={() => setIsSubmitted(false)}
