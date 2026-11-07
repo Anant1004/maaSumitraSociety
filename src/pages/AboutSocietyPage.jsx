@@ -64,7 +64,7 @@ export default function AboutSocietyPage() {
             "करियर मार्गदर्शन एवं परामर्श",
             "सुरक्षित एवं संरक्षित वातावरण",
           ],
-          link: "/inter-college",
+          link: "/institutions/chhotanagpur-inter-college",
           linkText: "छोटानागपुर इंटर कॉलेज पोर्टल देखें"
         },
         {
@@ -165,7 +165,7 @@ export default function AboutSocietyPage() {
             "Disciplined, value-based, and career-oriented academic environment",
             "Modern science laboratories, central library & board mentoring"
           ],
-          link: "/inter-college",
+          link: "/institutions/chhotanagpur-inter-college",
           linkText: "Explore Chhotanagpur Inter College Portal"
         },
         {
