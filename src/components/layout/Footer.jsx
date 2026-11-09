@@ -428,7 +428,7 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
                 <li><a href="#features" className="hover:text-emerald-400 hover:translate-x-1 inline-block transition-all">Nutrition &amp; Health Camps</a></li>
                 <li><Link to="/" className="hover:text-amber-400 hover:translate-x-1 inline-block transition-all text-amber-300/90 font-medium">← Society Main Portal</Link></li>
                 <li><Link to="/degree-college" className="hover:text-amber-400 hover:translate-x-1 inline-block transition-all">MSTD Degree College</Link></li>
-                <li><Link to="/inter-college" className="hover:text-amber-400 hover:translate-x-1 inline-block transition-all">Chhotanagpur Inter College</Link></li>
+                <li><Link to="/institutions/chhotanagpur-inter-college" className="hover:text-amber-400 hover:translate-x-1 inline-block transition-all">Chhotanagpur Inter College</Link></li>
                 <li><a href="#contact" className="hover:text-emerald-400 hover:translate-x-1 inline-block transition-all">Contact Pathshala Desk</a></li>
               </ul>
             </div>
@@ -618,7 +618,7 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
                   </Link>
                 </li>
                 <li>
-                  <Link to="/inter-college" className="hover:text-red-500 hover:translate-x-1 inline-block transition-all">
+                  <Link to="/institutions/chhotanagpur-inter-college" className="hover:text-red-500 hover:translate-x-1 inline-block transition-all">
                     Chhotanagpur Inter College (+2)
                   </Link>
                 </li>

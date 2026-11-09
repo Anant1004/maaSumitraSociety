@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   Landmark, GraduationCap, Award, BookOpen, 
-  Globe, Home, Info, Phone, LogIn, Shield, Menu, X, ArrowRight
+  Globe, Home, Info, Phone, LogIn, Shield, Menu, X, ArrowRight, ChevronDown
 } from 'lucide-react';
 import { pathshalaLmsData } from '../../data/pathshalaLmsData';
 
@@ -15,6 +15,7 @@ export default function PathshalaNavbar({
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [currentLang, setCurrentLang] = useState('English');
   const [isLangDropdownOpen, setIsLangDropdownOpen] = useState(false);
+  const [isInstitutionsOpen, setIsInstitutionsOpen] = useState(false);
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
 
@@ -43,7 +44,7 @@ export default function PathshalaNavbar({
           </Link>
           <span className="text-slate-600">•</span>
           <Link
-            to="/inter-college"
+            to="/institutions/chhotanagpur-inter-college"
             className="text-slate-300 hover:text-white hover:underline transition-colors text-[11px] flex items-center gap-1"
           >
             <GraduationCap size={12} className="text-blue-400" />
@@ -170,6 +171,91 @@ export default function PathshalaNavbar({
                 <span>About Us</span>
               </button>
 
+              {/* Institutions Dropdown */}
+              <div 
+                className="relative"
+                onMouseEnter={() => setIsInstitutionsOpen(true)}
+                onMouseLeave={() => setIsInstitutionsOpen(false)}
+              >
+                <button
+                  onClick={() => setIsInstitutionsOpen(!isInstitutionsOpen)}
+                  className="py-1.5 font-semibold text-sm transition-colors border-b-2 flex items-center gap-1.5 cursor-pointer bg-transparent border-t-0 border-l-0 border-r-0 text-slate-700 hover:text-[#0f432b] border-transparent"
+                >
+                  <span className="font-bold text-amber-700">Institution</span>
+                  <ChevronDown size={14} className={isInstitutionsOpen ? "rotate-180 transition-transform text-amber-700" : "transition-transform text-amber-700"} />
+                </button>
+
+                {isInstitutionsOpen && (
+                  <div className="absolute top-full left-0 w-84 bg-white rounded-xl shadow-2xl border border-slate-200 py-2 mt-0.5 z-50 text-slate-800 space-y-1">
+                    <div className="px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-amber-700 bg-amber-50/80 border-b border-amber-100 flex items-center justify-between">
+                      <span>Institutions (संस्थान)</span>
+                      <span className="text-[10px] text-slate-500 font-semibold">3 Campuses</span>
+                    </div>
+
+                    <div className="p-1 space-y-1">
+                      {/* 1. Maa Sumitra Ki Pathshala (Current) */}
+                      <Link
+                        to="/institution/maa-sumitra-ki-pathshala"
+                        onClick={() => setIsInstitutionsOpen(false)}
+                        className="flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium bg-emerald-50/80 border border-emerald-200"
+                      >
+                        <div className="w-8 h-8 rounded-lg bg-emerald-100 border border-emerald-200 flex items-center justify-center shrink-0">
+                          <BookOpen size={16} className="text-emerald-700" />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center justify-between gap-1">
+                            <span className="font-bold text-emerald-900 text-xs sm:text-[13px] truncate">Maa Sumitra Ki Pathshala</span>
+                            <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-emerald-700 text-white shrink-0">Active</span>
+                          </div>
+                          <div className="text-[11px] text-slate-500 truncate">Code: MSKP-DIGI • Primary Smart School</div>
+                        </div>
+                      </Link>
+
+                      {/* 2. Chhotanagpur Inter College */}
+                      <Link
+                        to="/institutions/chhotanagpur-inter-college"
+                        onClick={() => setIsInstitutionsOpen(false)}
+                        className="flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium hover:bg-slate-50 text-slate-800 border border-transparent group"
+                      >
+                        <div className="w-8 h-8 rounded-lg bg-blue-100 border border-blue-200 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                          <GraduationCap size={16} className="text-blue-700" />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <div className="font-bold text-slate-900 text-xs sm:text-[13px] group-hover:text-blue-600 transition-colors truncate">Chhotanagpur Inter College</div>
+                          <div className="text-[11px] text-slate-500 truncate">JAC Code: CNIC-BK • Intermediate (+2)</div>
+                        </div>
+                      </Link>
+
+                      {/* 3. Degree College */}
+                      <Link
+                        to="/degree-college"
+                        onClick={() => setIsInstitutionsOpen(false)}
+                        className="flex items-center gap-3 px-3 py-2 rounded-lg text-xs font-medium hover:bg-slate-50 text-slate-800 border border-transparent group"
+                      >
+                        <div className="w-8 h-8 rounded-lg bg-amber-100 border border-amber-200 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                          <Award size={16} className="text-amber-600" />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <div className="font-bold text-slate-900 text-xs sm:text-[13px] group-hover:text-amber-600 transition-colors truncate">Degree College</div>
+                          <div className="text-[11px] text-slate-500 truncate">Maa Sumitra Thakur Degree College • BBMKU</div>
+                        </div>
+                      </Link>
+                    </div>
+
+                    <div className="pt-1.5 border-t border-slate-100 px-2 pb-1">
+                      <Link
+                        to="/"
+                        onClick={() => setIsInstitutionsOpen(false)}
+                        className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:text-red-700 hover:bg-red-50 transition-colors group"
+                      >
+                        <Landmark size={14} className="text-red-700 shrink-0" />
+                        <span className="truncate">← Return to Society Main Portal</span>
+                      </Link>
+                    </div>
+                  </div>
+                )}
+              </div>
+
               <button
                 onClick={() => handleNavClick('catalog')}
                 className={`py-1.5 font-semibold text-sm transition-colors border-b-2 flex items-center gap-1.5 cursor-pointer bg-transparent border-t-0 border-l-0 border-r-0 ${
@@ -231,7 +317,7 @@ export default function PathshalaNavbar({
             onClick={(e) => e.stopPropagation()}
           >
             <div>
-              <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-6">
+              <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-4">
                 <img
                   src="/assets/img/logo1.png"
                   alt="LMS Logo"
@@ -247,6 +333,40 @@ export default function PathshalaNavbar({
                 >
                   <X size={22} />
                 </button>
+              </div>
+
+              {/* Institutions Mobile Switcher */}
+              <div className="mb-4 p-3 bg-slate-50 rounded-xl border border-slate-200">
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-amber-700 block mb-2">
+                  Institutions (संस्थान)
+                </span>
+                <div className="space-y-1">
+                  <Link
+                    to="/institution/maa-sumitra-ki-pathshala"
+                    onClick={toggleMenu}
+                    className="flex items-center gap-2 p-1.5 rounded-lg text-xs font-bold text-emerald-800 bg-emerald-100/60"
+                  >
+                    <BookOpen size={14} className="text-emerald-700" />
+                    <span>Maa Sumitra Ki Pathshala</span>
+                    <span className="ml-auto text-[9px] bg-emerald-700 text-white px-1.5 py-0.2 rounded font-bold">Active</span>
+                  </Link>
+                  <Link
+                    to="/institutions/chhotanagpur-inter-college"
+                    onClick={toggleMenu}
+                    className="flex items-center gap-2 p-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white"
+                  >
+                    <GraduationCap size={14} className="text-blue-700" />
+                    <span>Chhotanagpur Inter College</span>
+                  </Link>
+                  <Link
+                    to="/degree-college"
+                    onClick={toggleMenu}
+                    className="flex items-center gap-2 p-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white"
+                  >
+                    <Award size={14} className="text-amber-600" />
+                    <span>Degree College</span>
+                  </Link>
+                </div>
               </div>
 
               <nav className="flex flex-col gap-3">

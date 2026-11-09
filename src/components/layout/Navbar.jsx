@@ -133,7 +133,7 @@ export default function Navbar({
       : 'text-white/90 hover:text-white hover:bg-[#202B6D]'
     }`;
 
-  const isInstitutionsActive = ['/degree-college', '/inter-college', '/pathshala', '/institution/maa-sumitra-ki-pathshala'].some(p => location.pathname.startsWith(p));
+  const isInstitutionsActive = ['/degree-college', '/inter-college', '/institutions/chhotanagpur-inter-college', '/pathshala', '/institution/maa-sumitra-ki-pathshala'].some(p => location.pathname.startsWith(p));
 
   // Dynamic Contact info
   const currentPhone = isDegreeCollege
@@ -433,7 +433,7 @@ export default function Navbar({
 
                         {/* 2. Chhotanagpur Inter College */}
                         <Link
-                          to="/inter-college"
+                          to="/institutions/chhotanagpur-inter-college"
                           onClick={() => setInstitutionsOpen(false)}
                           className="flex items-center gap-3.5 px-4 py-2.5 text-xs text-slate-800 hover:bg-slate-50 font-medium transition-colors border-b border-slate-100 group"
                         >
@@ -747,7 +747,7 @@ export default function Navbar({
 
                         {/* 2. Chhotanagpur Inter College */}
                         <Link
-                          to="/inter-college"
+                          to="/institutions/chhotanagpur-inter-college"
                           onClick={() => setInstitutionsOpen(false)}
                           className="flex items-center gap-3.5 px-4 py-2.5 text-xs text-slate-800 hover:bg-slate-50 font-medium transition-colors border-b border-slate-100 group"
                         >
@@ -886,7 +886,7 @@ export default function Navbar({
 
                         {/* 1. Chhotanagpur Inter College */}
                         <Link
-                          to="https://cnintercollege.vercel.app/"
+                          to="/institutions/chhotanagpur-inter-college"
                           onClick={() => setInstitutionsOpen(false)}
                           className="flex items-center gap-3.5 px-4 py-2.5 text-xs text-slate-800 hover:bg-slate-50 font-medium transition-colors border-b border-slate-100 group"
                         >
@@ -1055,7 +1055,7 @@ export default function Navbar({
 
                 {/* 2. Chhotanagpur Inter College */}
                 <Link
-                  to="/inter-college"
+                  to="/institutions/chhotanagpur-inter-college"
                   onClick={() => setMobileMenuOpen(false)}
                   className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-800 hover:bg-slate-50 flex items-center gap-2"
                 >
@@ -1295,7 +1295,7 @@ export default function Navbar({
 
                 {/* 2. Chhotanagpur Inter College */}
                 <Link
-                  to="/inter-college"
+                  to="/institutions/chhotanagpur-inter-college"
                   onClick={() => setMobileMenuOpen(false)}
                   className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-800 hover:bg-slate-50 flex items-center gap-2"
                 >
@@ -1399,7 +1399,7 @@ export default function Navbar({
 
                 {/* 1. Chhotanagpur Inter College */}
                 <Link
-                  to="/inter-college"
+                  to="/institutions/chhotanagpur-inter-college"
                   onClick={() => setMobileMenuOpen(false)}
                   className="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-800 hover:bg-slate-50 flex items-center gap-2"
                 >

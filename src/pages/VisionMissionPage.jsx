@@ -46,7 +46,7 @@ export default function VisionMissionPage() {
           badge: "JAC मान्यता प्राप्त • दुगदा (बोकारो)",
           icon: FaSchool,
           desc: "ग्रामीण और शहरी युवाओं को उच्च माध्यमिक स्तर (11वीं और 12वीं - कला, विज्ञान एवं वाणिज्य) पर सुदृढ़, अनुशासित और भविष्योन्मुखी शैक्षणिक आधार प्रदान करना।",
-          link: "/inter-college",
+          link: "/institutions/chhotanagpur-inter-college",
           linkText: "इंटर कॉलेज पोर्टल देखें"
         },
         {
@@ -207,7 +207,7 @@ export default function VisionMissionPage() {
           badge: "Permanently JAC Recognized • Dugda, Bokaro",
           icon: FaSchool,
           desc: "Providing a robust, disciplined, and goal-oriented academic foundation at the Intermediate (+2 / Classes 11 & 12 in Arts, Science, and Commerce) level for rural and urban youth.",
-          link: "/inter-college",
+          link: "/institutions/chhotanagpur-inter-college",
           linkText: "Explore Inter College Portal"
         },
         {

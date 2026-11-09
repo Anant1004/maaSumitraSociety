@@ -13,6 +13,7 @@ import HomePage from './pages/HomePage';
 import AboutSocietyPage from './pages/AboutSocietyPage';
 import DegreeCollegePage from './pages/DegreeCollegePage';
 import InterCollegePage from './pages/InterCollegePage';
+import ChhotanagpurInterCollegePage from './pages/ChhotanagpurInterCollegePage';
 import PathshalaPage from './pages/PathshalaPage';
 // import CoursesPage from './pages/CoursesPage';
 // import AdmissionsPage from './pages/AdmissionsPage';
@@ -32,6 +33,8 @@ import SearchModal from './components/common/SearchModal';
 function AppContent() {
   const location = useLocation();
   const isPathshala = location.pathname.startsWith('/institution/maa-sumitra-ki-pathshala') || location.pathname.startsWith('/pathshala');
+  const isCollege = location.pathname.startsWith('/institutions/chhotanagpur-inter-college') || location.pathname.startsWith('/inter-college');
+  const isStandalonePortal = isPathshala || isCollege;
 
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
   const [isPortalModalOpen, setIsPortalModalOpen] = useState(false);
@@ -48,8 +51,8 @@ function AppContent() {
       {/* Reset Scroll position on route navigation */}
       <ScrollToTop />
 
-      {/* Navigation Header (Only on standard Society pages; Pathshala has its own complete header) */}
-      {!isPathshala && (
+      {/* Navigation Header (Only on standard Society pages; College & Pathshala have their own complete headers) */}
+      {!isStandalonePortal && (
         <Navbar 
           onOpenApplyModal={() => handleOpenApplyModal()}
           onOpenPortalModal={() => setIsPortalModalOpen(true)}
@@ -80,9 +83,15 @@ function AppContent() {
             path="/degree-college" 
             element={<DegreeCollegePage onOpenApplyModal={(c) => handleOpenApplyModal(c)} />} 
           />
+
+          {/* Chhotanagpur Inter College Dedicated Replicated Website */}
           <Route 
-            path="/inter-college" 
-            element={<InterCollegePage onOpenApplyModal={(c) => handleOpenApplyModal(c)} />} 
+            path="/institutions/chhotanagpur-inter-college/*" 
+            element={<ChhotanagpurInterCollegePage />} 
+          />
+          <Route 
+            path="/inter-college/*" 
+            element={<ChhotanagpurInterCollegePage />} 
           />
 
           {/* Maa Sumitra Ki Pathshala LMS */}
@@ -122,8 +131,8 @@ function AppContent() {
         </Routes>
       </main>
 
-      {/* Global Institutional Footer (Only on standard Society pages; Pathshala has its own complete footer) */}
-      {!isPathshala && (
+      {/* Global Institutional Footer (Only on standard Society pages; College & Pathshala have their own complete footers) */}
+      {!isStandalonePortal && (
         <Footer 
           onOpenApplyModal={() => handleOpenApplyModal()}
           onOpenPortalModal={() => setIsPortalModalOpen(true)}
@@ -151,7 +160,7 @@ function AppContent() {
       />
 
       {/* Global Floating Action Bar (Only on Society pages) */}
-      {!isPathshala && <FloatingActions />}
+      {!isStandalonePortal && <FloatingActions />}
     </div>
   );
 }
