@@ -11,7 +11,7 @@ import polscienceLeadImg from "@/assets/Pwn.jpg";
 import commerceLeadImg from "@/assets/rakhi.jpeg";
 import compscienceLeadImg from "@/assets/Pwn.jpg";
 import rakhi from '@/assets/rakhi.jpeg'
-import rks from '@/assets/rks.jpg'
+import rks from '@/assets/Rks.jpg'
 import roy from '@/assets/roy.jpeg'
 import subhash from '@/assets/subhash.jpeg'
 import surendar from '@/assets/surendra.png'

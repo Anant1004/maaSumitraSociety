@@ -519,6 +519,8 @@ export default function AboutSocietyPage() {
 
       </section>
 
+
+
       {/* 6. Governing Body Committee (संस्था की कार्यकारिणी समिति) */}
       <section id="governing-body" className="py-16 sm:py-20 bg-slate-100/70 border-t border-slate-200 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
