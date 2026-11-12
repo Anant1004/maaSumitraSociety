@@ -3,7 +3,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
   Phone, Mail, Award, BookOpen, GraduationCap, Menu, X, Globe, Languages,
-  Search, UserCheck, ChevronDown, Bell, Landmark, Home, Image, User, Info, Target, ShieldCheck, HeartHandshake, Atom, LogIn
+  Search, UserCheck, ChevronDown, Bell, Landmark, Home, Image, User, Users, Info, Target, ShieldCheck, HeartHandshake, Atom, LogIn
 } from 'lucide-react';
 
 // Inlined institution contact & registration metadata
@@ -865,6 +865,10 @@ export default function Navbar({
                     Vision &amp; Mission
                   </NavLink>
 
+                  <NavLink to="/committee-members" className={navLinkClass}>
+                    {lang === 'hi' ? 'समिति सदस्य' : 'Committee Members'}
+                  </NavLink>
+
                   {/* Institutions Dropdown (All 3 items) */}
                   <div className="relative" ref={institutionsRef}>
                     <button
@@ -1390,6 +1394,14 @@ export default function Navbar({
                 className="px-4 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-[#161F4C] hover:text-white flex items-center gap-2"
               >
                 <Target size={18} className="text-[#161F4C]" /> Vision &amp; Mission
+              </NavLink>
+
+              <NavLink
+                to="/committee-members"
+                onClick={() => setMobileMenuOpen(false)}
+                className="px-4 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-[#161F4C] hover:text-white flex items-center gap-2"
+              >
+                <Users size={18} className="text-[#161F4C]" /> {lang === 'hi' ? 'समिति सदस्य' : 'Committee Members'}
               </NavLink>
 
               <div className="border-y border-slate-100 my-1 py-2 space-y-1">

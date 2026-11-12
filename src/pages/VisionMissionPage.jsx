@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
-import { 
-  FaEye, FaBullseye, FaHandsHelping, FaGraduationCap, 
-  FaHospitalUser, FaUserNurse, FaUniversity, FaChild, 
-  FaHome, FaPaw, FaChevronRight, FaCheckCircle, 
-  FaFemale, FaRunning, FaMusic, FaComments, FaHeartbeat, 
+import {
+  FaEye, FaBullseye, FaHandsHelping, FaGraduationCap,
+  FaHospitalUser, FaUserNurse, FaUniversity, FaChild,
+  FaHome, FaPaw, FaChevronRight, FaCheckCircle,
+  FaFemale, FaRunning, FaMusic, FaComments, FaHeartbeat,
   FaBookOpen, FaSchool, FaLaptopCode, FaArrowRight, FaShieldAlt
 } from 'react-icons/fa';
 
@@ -150,7 +150,7 @@ export default function VisionMissionPage() {
         },
         {
           title: "विश्वविद्यालय (University) की स्थापना",
-          badge: "Apex Academic Mandate",
+          badge: "  Academic Mandate",
           icon: FaUniversity,
           desc: "सुदूर क्षेत्रों के गरीब और असहाय विद्यार्थियों को एक ही छत के नीचे बेहद किफायती खर्च पर उच्च शोध और डिग्री शिक्षा प्रदान करने के लिए एक स्वायत्त विश्वविद्यालय (University) की स्थापना करना सोसाइटी का अंतिम लक्ष्य है।"
         }
@@ -311,7 +311,7 @@ export default function VisionMissionPage() {
         },
         {
           title: "Establishment of an Autonomous University",
-          badge: "Apex Academic Mandate",
+          badge: "  Academic Mandate",
           icon: FaUniversity,
           desc: "The ultimate vision of the Society is to establish an autonomous university delivering affordable, high-quality higher education, advanced degrees, and research opportunities under one roof for rural and remote students."
         }
@@ -352,12 +352,12 @@ export default function VisionMissionPage() {
 
   return (
     <div className="bg-slate-50 min-h-screen text-[#111827]">
-      
+
       {/* 1. Page Header Banner */}
       <div className="bg-[#091122] text-white py-14 sm:py-20 px-4 border-b border-slate-800 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
-        
+
         <div className="max-w-7xl mx-auto space-y-4 text-center relative z-10">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/15 text-amber-400 text-xs sm:text-sm font-bold uppercase tracking-wider border border-amber-500/30">
             <FaBullseye /> <span>{activeContent.headerBadge}</span>
@@ -434,7 +434,7 @@ export default function VisionMissionPage() {
                 </p>
               </div>
             </div>
-            <a 
+            <a
               href="#educational-initiatives"
               className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 text-xs font-bold uppercase tracking-wider transition-colors shrink-0"
             >
@@ -465,8 +465,8 @@ export default function VisionMissionPage() {
             {activeContent.currentInstitutions.map((inst, idx) => {
               const IconComp = inst.icon;
               return (
-                <div 
-                  key={idx} 
+                <div
+                  key={idx}
                   className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-md hover:shadow-xl transition-all flex flex-col justify-between space-y-4 group hover:border-blue-300"
                 >
                   <div className="space-y-3">
@@ -486,7 +486,7 @@ export default function VisionMissionPage() {
                     </p>
                   </div>
                   <div className="pt-3 border-t border-slate-100">
-                    <Link 
+                    <Link
                       to={inst.link}
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-[#8e0604] hover:text-[#B91C1C] transition-colors"
                     >
@@ -520,8 +520,8 @@ export default function VisionMissionPage() {
             {activeContent.healthInitiatives.map((item, idx) => {
               const IconComp = item.icon;
               return (
-                <div 
-                  key={idx} 
+                <div
+                  key={idx}
                   className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-md hover:shadow-xl transition-all space-y-4 flex flex-col justify-between"
                 >
                   <div className="space-y-3">
@@ -591,8 +591,8 @@ export default function VisionMissionPage() {
             {activeContent.sportsActivities.map((act, idx) => {
               const IconComp = act.icon;
               return (
-                <div 
-                  key={idx} 
+                <div
+                  key={idx}
                   className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-md hover:shadow-xl transition-all space-y-3 flex flex-col justify-between"
                 >
                   <div className="space-y-3">
@@ -625,7 +625,7 @@ export default function VisionMissionPage() {
               {/* Image Section */}
               <div className="md:col-span-5 relative">
                 <div className="rounded-2xl overflow-hidden shadow-lg border border-slate-200/90 bg-slate-100 aspect-[4/3] group-hover:scale-[1.02] transition-transform duration-500">
-                  <img 
+                  <img
                     src={activeContent.seminarSpotlight.image}
                     alt={activeContent.seminarSpotlight.title}
                     className="w-full h-full object-cover"
@@ -700,8 +700,8 @@ export default function VisionMissionPage() {
             {activeContent.upcomingInstitutions.map((goal, idx) => {
               const IconComp = goal.icon;
               return (
-                <div 
-                  key={idx} 
+                <div
+                  key={idx}
                   className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-md hover:shadow-xl transition-all space-y-3 flex flex-col justify-between group"
                 >
                   <div className="space-y-3">
@@ -750,8 +750,8 @@ export default function VisionMissionPage() {
             {activeContent.upcomingSocialProjects.map((proj, idx) => {
               const IconComp = proj.icon;
               return (
-                <div 
-                  key={idx} 
+                <div
+                  key={idx}
                   className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-md hover:shadow-xl transition-all space-y-4 flex flex-col justify-between"
                 >
                   <div className="space-y-3">
@@ -788,7 +788,7 @@ export default function VisionMissionPage() {
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/20 text-amber-400 text-xs font-bold uppercase tracking-widest border border-amber-500/30">
               <FaHandsHelping /> <span>{activeContent.joinTitle}</span>
             </div>
-            
+
             <h2 className="text-2xl sm:text-4xl font-serif font-extrabold text-white tracking-tight">
               {activeContent.joinTitle}
             </h2>
@@ -798,14 +798,14 @@ export default function VisionMissionPage() {
             </p>
 
             <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
-              <Link 
+              <Link
                 to="/support-us"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold text-sm tracking-wide shadow-lg hover:shadow-xl transition-all"
               >
                 <span>{activeContent.joinCta}</span>
                 <FaArrowRight />
               </Link>
-              <Link 
+              <Link
                 to="/contact"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-sm tracking-wide transition-all"
               >

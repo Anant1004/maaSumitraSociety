@@ -24,6 +24,7 @@ import ContactPage from './pages/ContactPage';
 import SupportUsPage from './pages/SupportUsPage';
 import LeadershipMessagesPage from './pages/LeadershipMessagesPage';
 import VisionMissionPage from './pages/VisionMissionPage';
+import CommitteeMembersPage from './pages/CommitteeMembersPage';
 
 // Modals
 import AdmissionWizard from './components/admissions/AdmissionWizard';
@@ -78,6 +79,14 @@ function AppContent() {
           <Route 
             path="/vision-mission" 
             element={<VisionMissionPage />} 
+          />
+          <Route 
+            path="/committee-members" 
+            element={<CommitteeMembersPage />} 
+          />
+          <Route 
+            path="/committee" 
+            element={<CommitteeMembersPage />} 
           />
           <Route 
             path="/degree-college" 

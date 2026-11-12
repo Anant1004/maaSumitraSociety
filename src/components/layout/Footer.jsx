@@ -598,6 +598,11 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
                     Leadership Messages
                   </Link>
                 </li>
+                <li>
+                  <Link to="/committee-members" className="hover:text-red-500 hover:translate-x-1 inline-block transition-all">
+                    Committee Members
+                  </Link>
+                </li>
                 {/* <li>
                   <Link to="/courses" className="hover:text-red-500 hover:translate-x-1 inline-block transition-all">
                     Courses &amp; Programs

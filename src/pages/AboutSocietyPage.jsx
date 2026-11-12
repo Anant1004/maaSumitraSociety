@@ -567,6 +567,17 @@ export default function AboutSocietyPage() {
             ))}
           </div>
 
+          <div className="text-center pt-2">
+            <Link
+              to="/committee-members"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-[#030C1B] hover:bg-slate-800 text-amber-400 font-bold text-xs uppercase tracking-wider transition-all shadow-md group border border-amber-500/30"
+            >
+              <Users size={16} />
+              <span>{lang === 'hi' ? 'विस्तृत कार्यकारिणी एवं प्रबंध समिति देखें' : 'View Full Committee & Governance Page'}</span>
+              <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </div>
+
         </div>
       </section>
 

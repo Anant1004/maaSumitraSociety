@@ -12,25 +12,25 @@ const societyData = {
   email: "info@maasumitrasociety.edu.in",
   headquarters: "Main Office Campus, Bokaro, Jharkhand - 827001",
   governingBody: [
-  {
-    "name": "Akhilanad Prasad",
-    "nameHindi": "अखिलानंद प्रसाद",
-    "designation": "President (अध्यक्ष)",
-    "role": "Eminent Educationist and Social Visionary"
-  },
-  {
-    "name": "Dhaneshwar Kumar Thakur",
-    "nameHindi": "धनेश्वर कुमार ठाकुर",
-    "designation": "Secretary (सचिव)",
-    "role": "Social Reformer and Managing Trustee"
-  },
-  {
-    "name": "Dr. Kamlesh Thakur",
-    "nameHindi": "डॉ. कमलेश ठाकुर",
-    "designation": "Founder and Chief Patron (संस्थापक)",
-    "role": "Visionary Founder and Academic Director"
-  }
-]
+    {
+      "name": "Akhilanad Prasad",
+      "nameHindi": "अखिलानंद प्रसाद",
+      "designation": "President (अध्यक्ष)",
+      "role": "Eminent Educationist and Social Visionary"
+    },
+    {
+      "name": "Dhaneshwar Kumar Thakur",
+      "nameHindi": "धनेश्वर कुमार ठाकुर",
+      "designation": "Secretary (सचिव)",
+      "role": "Social Reformer and Managing Trustee"
+    },
+    {
+      "name": "Dr. Kamlesh Thakur",
+      "nameHindi": "डॉ. कमलेश ठाकुर",
+      "designation": "Founder and Chief Patron (संस्थापक)",
+      "role": "Visionary Founder and Academic Director"
+    }
+  ]
 };
 
 export default function ContactSection() {
@@ -69,7 +69,7 @@ export default function ContactSection() {
       code: 'Reg. No. 13 (2007–08)',
       badge: 'bg-amber-500 text-slate-950 font-bold',
       icon: Landmark,
-      desc: 'Apex Executive Leadership, Governance & Administration',
+      desc: '  Executive Leadership, Governance & Administration',
       phone: societyData.phone || '+91 94311 25482',
       altPhone: societyData.altPhone || '+91 98351 44520',
       email: societyData.email || 'info@maasumitrasociety.edu.in',
@@ -258,7 +258,7 @@ export default function ContactSection() {
                 संस्था की कार्यकारिणी समिति (Governing Body)
               </h3>
               <p className="text-xs text-slate-400 mt-1">
-                Apex administration overseeing all educational initiatives, healthcare programs, and community welfare projects.
+                administration overseeing all educational initiatives, healthcare programs, and community welfare projects.
               </p>
             </div>
 
