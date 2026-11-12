@@ -59,28 +59,7 @@ export default function InterAbout() {
           </div>
 
           {/* Language Switcher Toggle */}
-          <div className="flex items-center bg-slate-200/80 p-1.5 rounded-2xl shrink-0 self-start md:self-auto border border-slate-300">
-            <button
-              onClick={() => setLang('hi')}
-              className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all flex items-center gap-1.5 cursor-pointer ${
-                lang === 'hi'
-                  ? 'bg-[#161F4C] text-amber-400 shadow-md'
-                  : 'text-slate-700 hover:text-slate-900 font-semibold'
-              }`}
-            >
-              <span>हिंदी संदेश</span>
-            </button>
-            <button
-              onClick={() => setLang('en')}
-              className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all flex items-center gap-1.5 cursor-pointer ${
-                lang === 'en'
-                  ? 'bg-[#161F4C] text-amber-400 shadow-md'
-                  : 'text-slate-700 hover:text-slate-900 font-semibold'
-              }`}
-            >
-              <span>English Message</span>
-            </button>
-          </div>
+          
         </div>
 
         {/* Principal Welcome Section (Rich Layout) */}

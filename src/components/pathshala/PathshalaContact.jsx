@@ -4,6 +4,18 @@ import {
   HeartHandshake, BookOpen, Users, Sparkles, ShieldCheck
 } from 'lucide-react';
 
+const pathshalaData = {
+  name: "Maa Sumitra Ki Pathshala",
+  shortName: "MSKP",
+  code: "MSKP-DIGI",
+  contact: {
+    phone: "+91 94150 12345",
+    altPhone: "+91 98390 67890",
+    email: "pathshala@maasumitrasociety.edu.in",
+    address: "Maa Sumitra Ki Pathshala Learning Center, Bokaro, Jharkhand - 827001"
+  }
+};
+
 export default function PathshalaContact({ onOpenApplyModal }) {
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({

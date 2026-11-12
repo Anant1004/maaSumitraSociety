@@ -1,6 +1,43 @@
 import React from 'react';
 import { BookOpen, Monitor, HeartHandshake, Clock, CheckCircle, ArrowRight } from 'lucide-react';
 
+const pathshalaData = {
+  programs: [
+    {
+      id: "foundational-literacy",
+      title: "Foundational Literacy & Numeracy (FLN)",
+      grades: "Nursery to Class 5",
+      icon: "BookOpen",
+      description: "Strengthening early Hindi, English, and basic arithmetic using playful phonics, interactive story cards, and abacus counting.",
+      highlights: ["Phonics-based reading modules", "Mental arithmetic worksheets", "Bilingual activity charts"]
+    },
+    {
+      id: "smart-digital-class",
+      title: "Smart Digital e-Learning Sessions",
+      grades: "Age 6 to 12 Years",
+      icon: "Monitor",
+      description: "Introducing children from disadvantaged backgrounds to digital tablets, educational animated video series, and foundational computer awareness.",
+      highlights: ["Educational cartoon-based learning", "Touchscreen spelling games", "Basic typing and digital hygiene"]
+    },
+    {
+      id: "values-cultural",
+      title: "Value Education, Arts & Life Skills",
+      grades: "All Students",
+      icon: "HeartHandshake",
+      description: "Instilling deep respect for elders, civic sanitation habits, yoga, dance, drama, and patriotic values through experiential morning assemblies.",
+      highlights: ["Daily yoga & physical PT", "Hand-washing & personal hygiene drills", "Traditional festivals & practical arts"]
+    },
+    {
+      id: "remedial-support",
+      title: "Evening Remedial & Homework Clinic",
+      grades: "Class 1 to 8",
+      icon: "Clock",
+      description: "Free after-school tutoring for first-generation learners whose parents cannot assist with daily school homework or exam revisions.",
+      highlights: ["1-on-1 tutor assistance", "Zero tuition fees", "Safe study environment with solar lighting"]
+    }
+  ]
+};
+
 export default function PathshalaFeatures({ onOpenApplyModal }) {
   const icons = {
     "foundational-literacy": <BookOpen size={26} className="text-blue-500" />,

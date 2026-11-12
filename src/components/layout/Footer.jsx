@@ -8,6 +8,33 @@ import {
   FaFacebookF, FaTwitter, FaLinkedinIn, FaInstagram, FaYoutube
 } from 'react-icons/fa';
 
+const collegeData = {
+  collegeCode: "25014",
+  naacGrade: "Accredited Grade 'A' Institution",
+  contact: {
+    phone: "+91 94311 25482",
+    altPhone: "+91 94313 72005",
+    email: "mstdc.bokaro@gmail.com"
+  }
+};
+
+const interCollegeData = {
+  jacCode: "CNIC-BK",
+  contact: {
+    phone: "+91 94150 12345",
+    email: "cnic.bokaro@gmail.com"
+  }
+};
+
+const pathshalaData = {
+  code: "MSKP-DIGI",
+  contact: {
+    address: "Maa Sumitra Ki Pathshala Learning Center, Bokaro, Jharkhand - 827001",
+    phone: "+91 94150 12345",
+    email: "pathshala@maasumitrasociety.edu.in"
+  }
+};
+
 export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
   const location = useLocation();
   const currentPath = (location.pathname || '').toLowerCase();

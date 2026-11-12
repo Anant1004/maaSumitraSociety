@@ -4,6 +4,23 @@ import {
   ArrowRight, Users, Sparkles, Building, FileText, ChevronRight, UserCheck
 } from 'lucide-react';
 
+const collegeData = {
+  name: "Maa Sumitra Thakur Degree College",
+  shortName: "MSTDC",
+  affiliation: "Affiliated to BBMKU Dhanbad",
+  ugcStatus: "Recognized by UGC under Section 2(f) & 12(B)",
+  naacGrade: "Accredited Grade 'A' Institution",
+  collegeCode: "25014",
+  principal: {
+    name: "Prof. (Dr.) Harish Chandra Tripathi",
+    designation: "Principal, Maa Sumitra Degree College",
+    qualification: "M.Sc., Ph.D., Post-Doc (CSIR Fellow)",
+    experience: "26+ Years in Higher Education & Academic Governance",
+    image: "/assets/teacher-t1.jpeg",
+    welcomeText: "Welcome to Maa Sumitra Degree College. Our goal is to provide a transformative educational experience that combines rigorous academic learning, state-of-the-art laboratory practice, and vibrant co-curricular growth. We nurture our students to become confident professionals, ethical thinkers, and dynamic global citizens."
+  }
+};
+
 export default function DegreeCollegeSpotlight({ onOpenApplyModal, onScrollToSection }) {
   return (
     <section id="degree-college" className="py-20 bg-gradient-to-b from-navy-900 via-navy-950 to-navy-900 text-white relative overflow-hidden">

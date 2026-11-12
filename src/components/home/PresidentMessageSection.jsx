@@ -71,34 +71,7 @@ export default function PresidentMessageSection() {
           </div>
 
           {/* Language Switcher Toggle */}
-          <motion.div 
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-            className="flex items-center bg-slate-200/80 p-1.5 rounded-2xl shrink-0 self-start md:self-auto border border-slate-300"
-          >
-            <button
-              onClick={() => setLang('hi')}
-              className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all flex items-center gap-1.5 cursor-pointer ${
-                lang === 'hi'
-                  ? 'bg-navy-950 text-red-700 shadow-md'
-                  : 'text-slate-700 hover:text-navy-950 font-semibold'
-              }`}
-            >
-              <span>हिंदी संदेश</span>
-            </button>
-            <button
-              onClick={() => setLang('en')}
-              className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all flex items-center gap-1.5 cursor-pointer ${
-                lang === 'en'
-                  ? 'bg-navy-950 text-red-700 shadow-md'
-                  : 'text-slate-700 hover:text-navy-950 font-semibold'
-              }`}
-            >
-              <span>English Message</span>
-            </button>
-          </motion.div>
+          
         </div>
 
         {/* Grid Content Layout */}

@@ -4,6 +4,25 @@ import {
   GraduationCap, Award, ShieldCheck, UserCheck
 } from 'lucide-react';
 
+const collegeData = {
+  name: "Maa Sumitra Thakur Degree College",
+  shortName: "MSTDC",
+  collegeCode: "25014",
+  contact: {
+    address: "Dugda, Bokaro, Jharkhand - 828404",
+    phone: "+91 94311 25482",
+    altPhone: "+91 94313 72005",
+    email: "mstdc.bokaro@gmail.com"
+  },
+  principal: {
+    name: "Prof. (Dr.) Harish Chandra Tripathi",
+    designation: "Principal, Maa Sumitra Degree College",
+    qualification: "M.Sc., Ph.D., Post-Doc (CSIR Fellow)",
+    experience: "26+ Years in Higher Education & Academic Governance",
+    image: "/assets/teacher-t1.jpeg"
+  }
+};
+
 export default function DegreeContact({ onOpenApplyModal }) {
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({
