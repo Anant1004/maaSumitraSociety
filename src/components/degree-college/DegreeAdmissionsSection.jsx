@@ -36,7 +36,7 @@ export default function DegreeAdmissionsSection({ onOpenApplyModal }) {
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold uppercase tracking-wider">
             <GraduationCap size={14} className="text-emerald-600" />
-            <span>Admissions 2026-27 (प्रवेश प्रक्रिया)</span>
+            <span>Admissions 2026-27</span>
           </div>
           <h2 className="text-2xl sm:text-4xl font-serif font-extrabold text-slate-900 tracking-tight">
             Seamless &amp; Transparent Admission Process

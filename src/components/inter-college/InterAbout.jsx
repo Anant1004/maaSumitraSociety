@@ -17,7 +17,6 @@ const interCollegeData = {
 };
 
 export default function InterAbout() {
-  const [lang, setLang] = useState('en');
   const [isExpanded, setIsExpanded] = useState(false);
 
   const paragraphsEnglish = [
@@ -26,43 +25,30 @@ export default function InterAbout() {
     "With a stellar 97%+ board pass rate, numerous state-rank holders, and specialized coaching for JEE, NEET, and CUET foundation, we ensure that every student transitions seamlessly into top degree universities and professional careers."
   ];
 
-  const paragraphsHindi = [
-    "छोटानागपुर इंटर कॉलेज, दुगदा में आप सभी का हार्दिक स्वागत है। विद्यालय से उच्च शिक्षा की ओर संक्रमण काल यानी 11वीं और 12वीं (+2 इंटरमीडिएट) किसी भी छात्र के जीवन का सबसे महत्वपूर्ण मोड़ होता है। झारखंड एकेडमिक काउंसिल (JAC) रांची से मान्यता प्राप्त यह संस्थान 2008 से अनुशासित व संस्कारवान शिक्षा दे रहा है।",
-    "विज्ञान (I.Sc.), वाणिज्य (I.Com.) और कला (I.A.) तीनों संकायों में नियमित कक्षाएं, सुसज्जित प्रयोगशाला अभ्यास और अध्यायवार टेस्ट सीरीज आयोजित की जाती हैं। इसके साथ ही JEE, NEET, CUET एवं NDA की आधारभूत तैयारी भी कराई जाती है।",
-    "हमारे 97%+ बोर्ड परीक्षा परिणाम और जिला व राज्य स्तर पर टॉप करने वाले मेधावी छात्र हमारे समर्पित अध्यापन का प्रमाण हैं। हम हर छात्र को उसकी पूरी क्षमता से खिलने का अवसर प्रदान करते हैं।"
-  ];
-
-  const currentParagraphs = lang === 'hi' ? paragraphsHindi : paragraphsEnglish;
+  const currentParagraphs = paragraphsEnglish;
   const displayedParagraphs = isExpanded ? currentParagraphs : currentParagraphs.slice(0, 2);
 
   return (
     <section id="principal" className="py-16 sm:py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         
-        {/* Section Header with Bilingual Switcher */}
+        {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200/80 pb-4">
           <div className="space-y-1.5">
             <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-blue-50 text-[#161F4C] border border-blue-200 text-xs font-bold uppercase tracking-wider">
               <Compass size={14} className="text-[#161F4C]" />
-              <span>{lang === 'hi' ? 'प्राचार्य का संदेश' : "Principal's Welcome Address"}</span>
+              <span>Principal's Welcome Address</span>
             </div>
-            <h2 className="font-serif font-extrabold text-2xl sm:text-3xl lg:text-4xl text-slate-900 tracking-tight">
-              {lang === 'hi' 
-                ? 'इंटरमीडिएट शिक्षा: स्वर्णिम भविष्य की ठोस आधारशिला' 
-                : 'Transforming Intermediate Education into Life-Changing Success'}
+            <h2 className="font-extrabold text-2xl sm:text-3xl lg:text-4xl text-slate-900 tracking-tight">
+              Transforming Intermediate Education into Life-Changing Success
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 font-sans">
-              {lang === 'hi' 
-                ? 'छोटानागपुर इंटर कॉलेज (JAC Code: CNIC-BK) के प्राचार्य का प्रेरणादायी संदेश' 
-                : 'Academic guidance from the Principal of Chhotanagpur Inter College (+2 JAC)'}
+              Academic guidance from the Principal of Chhotanagpur Inter College (+2 JAC)
             </p>
           </div>
-
-          {/* Language Switcher Toggle */}
-          
         </div>
 
-        {/* Principal Welcome Section (Rich Layout) */}
+        {/* Principal Welcome Section */}
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
           
           {/* Principal Image & Executive Card */}
@@ -81,10 +67,10 @@ export default function InterAbout() {
 
                 <div className="text-center space-y-1.5">
                   <span className="inline-block px-3 py-0.5 rounded-full text-[10px] font-extrabold bg-[#1D4ED8] text-white uppercase tracking-wider shadow">
-                    {lang === 'hi' ? 'प्रभारी प्राचार्य' : 'Principal-in-Charge'}
+                    Principal-in-Charge
                   </span>
-                  <h3 className="font-serif font-extrabold text-xl sm:text-2xl text-white">
-                    {lang === 'hi' ? 'डॉ. बी. के. शर्मा' : interCollegeData.principal.name}
+                  <h3 className="font-extrabold text-xl sm:text-2xl text-white">
+                    {interCollegeData.principal.name}
                   </h3>
                   <p className="text-[11px] text-amber-400 font-semibold uppercase tracking-wider">
                     {interCollegeData.principal.qualification}
@@ -98,10 +84,8 @@ export default function InterAbout() {
               {/* Motto Badge */}
               <div className="p-3.5 rounded-xl bg-white/10 border border-white/15 text-center space-y-1">
                 <span className="text-[9px] text-amber-400 uppercase font-bold tracking-widest block">Core Motto</span>
-                <p className="text-xs text-white font-serif font-bold italic leading-relaxed">
-                  {lang === 'hi'
-                    ? '"इंटरमीडिएट (+2) शिक्षा को उच्च प्रतियोगी सफलताओं का मजबूत आधार बनाना।"'
-                    : '"Guiding the crucial bridge between school and higher career goals."'}
+                <p className="text-xs text-white font-bold italic leading-relaxed">
+                  "Guiding the crucial bridge between school and higher career goals."
                 </p>
               </div>
 
@@ -119,15 +103,11 @@ export default function InterAbout() {
                     <Quote className="rotate-180" size={18} />
                   </div>
                   <div>
-                    <h4 className="font-serif font-bold text-base text-slate-900">
-                      {lang === 'hi' 
-                        ? 'प्रिय इंटरमीडिएट छात्र-छात्राओं एवं आदरणीय अभिभावकों,' 
-                        : 'Dear Intermediate Students and Caring Parents,'}
+                    <h4 className="font-bold text-base text-slate-900">
+                      Dear Intermediate Students and Caring Parents,
                     </h4>
                     <span className="text-[11px] text-slate-500 font-medium">
-                      {lang === 'hi'
-                        ? 'प्राचार्य की ओर से स्नेहिल शुभकामनाएं | जैक परीक्षा केंद्र'
-                        : "Warm Welcome from the Principal | JAC Examination Centre"}
+                      Warm Welcome from the Principal | JAC Examination Centre
                     </span>
                   </div>
                 </div>
@@ -147,7 +127,7 @@ export default function InterAbout() {
                     onClick={() => setIsExpanded(!isExpanded)}
                     className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#161F4C] hover:text-[#B91C1C] transition-colors cursor-pointer"
                   >
-                    <span>{isExpanded ? (lang === 'hi' ? 'संक्षिप्त करें' : 'Show Less') : (lang === 'hi' ? 'पूरा संदेश पढ़ें' : 'Expand Full Address')}</span>
+                    <span>{isExpanded ? 'Show Less' : 'Expand Full Address'}</span>
                     {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
                   </button>
                 </div>
@@ -177,13 +157,13 @@ export default function InterAbout() {
               <div className="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mt-4">
                 <div>
                   <p className="text-xs text-slate-500 italic">
-                    {lang === 'hi' ? 'बोर्ड परीक्षा में उत्कृष्ट सफलता की शुभकामनाओं सहित,' : 'Wishing you highest honors in JAC Board examinations,'}
+                    Wishing you highest honors in JAC Board examinations,
                   </p>
-                  <p className="font-serif font-bold text-base text-slate-900 mt-0.5">
-                    {lang === 'hi' ? 'डॉ. बी. के. शर्मा' : interCollegeData.principal.name}
+                  <p className="font-bold text-base text-slate-900 mt-0.5">
+                    {interCollegeData.principal.name}
                   </p>
                   <p className="text-xs text-blue-700 font-semibold">
-                    {lang === 'hi' ? 'प्रभारी प्राचार्य, छोटानागपुर इंटर कॉलेज' : 'Principal-in-Charge, Chhotanagpur Inter College'}
+                    Principal-in-Charge, Chhotanagpur Inter College
                   </p>
                 </div>
 

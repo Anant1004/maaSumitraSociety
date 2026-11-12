@@ -25,43 +25,30 @@ export default function PathshalaMission() {
     "Beyond academic alphabets, we impart life values, hygiene practices, and joyful creative arts. When a first-generation child learns to read and operate a tablet computer with confidence, an entire family steps into the light of progress."
   ];
 
-  const paragraphsHindi = [
-    "माँ सुमित्रा की पाठशाला मंजू आर्यन एजुकेशनल एंड वेल्फेयर सोसाइटी का एक अत्यंत पावन और सेवाभावी प्रकल्प है। हमारा एक ही संकल्प है — कोई भी बच्चा गरीबी अथवा अभाव के कारण बुनियादी शिक्षा से वंचित न रहे।",
-    "स्मार्ट डिजिटल कक्षाओं, दृश्य-श्रव्य बाल शिक्षण, पाठ्यपुस्तकों, स्कूल बैग, यूनिफॉर्म और पौष्टिक मध्याह्न आहार के माध्यम से हम बोकारो के 450+ वंचित बच्चों को प्राथमिक शिक्षा की मुख्यधारा से जोड़ रहे हैं।",
-    "अक्षरों के ज्ञान के साथ-साथ हम बच्चों में नैतिक संस्कार, स्वच्छता और आत्मविश्वास भरते हैं। जब एक श्रमिक परिवार का बच्चा डिजिटल टैबलेट चलाकर अपनी पढ़ाई करता है, तो पूरे समाज का सिर गर्व से ऊँचा होता है।"
-  ];
-
-  const currentParagraphs = lang === 'hi' ? paragraphsHindi : paragraphsEnglish;
+  const currentParagraphs = paragraphsEnglish;
   const displayedParagraphs = isExpanded ? currentParagraphs : currentParagraphs.slice(0, 2);
 
   return (
     <section id="mission" className="py-16 sm:py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         
-        {/* Section Header with Bilingual Switcher */}
+        {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200/80 pb-4">
           <div className="space-y-1.5">
             <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold uppercase tracking-wider">
               <Heart size={14} className="text-emerald-600" />
-              <span>{lang === 'hi' ? 'समन्वयक संदेश' : "Coordinator's Sacred Mission"}</span>
+              <span>Coordinator's Sacred Mission</span>
             </div>
-            <h2 className="font-serif font-extrabold text-2xl sm:text-3xl lg:text-4xl text-slate-900 tracking-tight">
-              {lang === 'hi' 
-                ? 'कोई भी बच्चा शिक्षा से वंचित न रहे: समग्र बाल साक्षरता' 
-                : 'No Child Left Behind: Bridging Rural Literacy with Digital Technology'}
+            <h2 className="font-extrabold text-2xl sm:text-3xl lg:text-4xl text-slate-900 tracking-tight">
+              No Child Left Behind: Bridging Rural Literacy with Digital Technology
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 font-sans">
-              {lang === 'hi' 
-                ? 'माँ सुमित्रा की पाठशाला की मुख्य समन्वयक का सामाजिक संदेश एवं बाल संकल्प' 
-                : 'Child literacy vision and grassroots community drive from the Head Coordinator'}
+              Child literacy vision and grassroots community drive from the Head Coordinator
             </p>
           </div>
-
-          {/* Language Switcher Toggle */}
-          
         </div>
 
-        {/* Mission Leader Welcome Section (Rich Layout) */}
+        {/* Mission Leader Welcome Section */}
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
           
           {/* Image & Executive Card */}
@@ -80,10 +67,10 @@ export default function PathshalaMission() {
 
                 <div className="text-center space-y-1.5">
                   <span className="inline-block px-3 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-400 text-slate-950 uppercase tracking-wider shadow">
-                    {lang === 'hi' ? 'निदेशक एवं मुख्य समन्वयक' : 'Director & Head Coordinator'}
+                    Director & Head Coordinator
                   </span>
-                  <h3 className="font-serif font-extrabold text-xl sm:text-2xl text-white">
-                    {lang === 'hi' ? 'श्रीमती प्रतिभा सिंह' : pathshalaData.headCoordinator.name}
+                  <h3 className="font-extrabold text-xl sm:text-2xl text-white">
+                    {pathshalaData.headCoordinator.name}
                   </h3>
                   <p className="text-[11px] text-amber-300 font-semibold uppercase tracking-wider">
                     {pathshalaData.headCoordinator.designation}
@@ -97,10 +84,8 @@ export default function PathshalaMission() {
               {/* Motto Badge */}
               <div className="p-3.5 rounded-xl bg-white/10 border border-white/15 text-center space-y-1">
                 <span className="text-[9px] text-amber-300 uppercase font-bold tracking-widest block">Sacred Mission</span>
-                <p className="text-xs text-white font-serif font-bold italic leading-relaxed">
-                  {lang === 'hi'
-                    ? '"कोई भी बच्चा शिक्षा से वंचित न रहे: प्राथमिक साक्षरता ही उज्ज्वल भविष्य की नींव है।"'
-                    : '"No child left behind: Foundational literacy and digital empowerment from the roots."'}
+                <p className="text-xs text-white font-bold italic leading-relaxed">
+                  "No child left behind: Foundational literacy and digital empowerment from the roots."
                 </p>
               </div>
 
@@ -118,15 +103,11 @@ export default function PathshalaMission() {
                     <Quote className="rotate-180" size={18} />
                   </div>
                   <div>
-                    <h4 className="font-serif font-bold text-base text-slate-900">
-                      {lang === 'hi' 
-                        ? 'स्नेही स्वयंसेवकों, समाजसेवियों एवं सम्मानित अभिभावकों,' 
-                        : 'Dear Volunteers, Benefactors, and Community Families,'}
+                    <h4 className="font-bold text-base text-slate-900">
+                      Dear Volunteers, Benefactors, and Community Families,
                     </h4>
                     <span className="text-[11px] text-slate-500 font-medium">
-                      {lang === 'hi'
-                        ? 'पाठशाला बाल साक्षरता अभियान से सप्रेम प्रणाम'
-                        : "Warm Blessings from the Pathshala Mission Desk"}
+                      Warm Blessings from the Pathshala Mission Desk
                     </span>
                   </div>
                 </div>
@@ -146,7 +127,7 @@ export default function PathshalaMission() {
                     onClick={() => setIsExpanded(!isExpanded)}
                     className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#047857] hover:text-[#065F46] transition-colors cursor-pointer"
                   >
-                    <span>{isExpanded ? (lang === 'hi' ? 'संक्षिप्त करें' : 'Show Less') : (lang === 'hi' ? 'पूरा संदेश पढ़ें' : 'Expand Full Message')}</span>
+                    <span>{isExpanded ? 'Show Less' : 'Expand Full Message'}</span>
                     {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
                   </button>
                 </div>
@@ -176,13 +157,13 @@ export default function PathshalaMission() {
               <div className="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mt-4">
                 <div>
                   <p className="text-xs text-slate-500 italic">
-                    {lang === 'hi' ? 'बाल कल्याण एवं सेवा भावना के साथ,' : 'With boundless love and commitment to child welfare,'}
+                    With boundless love and commitment to child welfare,
                   </p>
-                  <p className="font-serif font-bold text-base text-slate-900 mt-0.5">
-                    {lang === 'hi' ? 'श्रीमती प्रतिभा सिंह' : pathshalaData.headCoordinator.name}
+                  <p className="font-bold text-base text-slate-900 mt-0.5">
+                    {pathshalaData.headCoordinator.name}
                   </p>
                   <p className="text-xs text-emerald-700 font-semibold">
-                    {lang === 'hi' ? 'निदेशक, माँ सुमित्रा की पाठशाला' : 'Director, Maa Sumitra Ki Pathshala'}
+                    Director, Maa Sumitra Ki Pathshala
                   </p>
                 </div>
 

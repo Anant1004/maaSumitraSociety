@@ -104,12 +104,12 @@ export default function PathshalaNavbar({
                 </button>
                 <button
                   onClick={() => {
-                    setCurrentLang('हिन्दी');
+                    setCurrentLang('Hindi');
                     setIsLangDropdownOpen(false);
                   }}
-                  className={`w-full text-left px-3 py-1.5 hover:bg-emerald-50 ${currentLang === 'हिन्दी' ? 'font-bold text-emerald-700 bg-emerald-50' : ''}`}
+                  className={`w-full text-left px-3 py-1.5 hover:bg-emerald-50 ${currentLang === 'Hindi' ? 'font-bold text-emerald-700 bg-emerald-50' : ''}`}
                 >
-                  हिन्दी
+                  Hindi
                 </button>
               </div>
             )}
@@ -188,7 +188,7 @@ export default function PathshalaNavbar({
                 {isInstitutionsOpen && (
                   <div className="absolute top-full left-0 w-84 bg-white rounded-xl shadow-2xl border border-slate-200 py-2 mt-0.5 z-50 text-slate-800 space-y-1">
                     <div className="px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-amber-700 bg-amber-50/80 border-b border-amber-100 flex items-center justify-between">
-                      <span>Institutions (संस्थान)</span>
+                      <span>Institutions</span>
                       <span className="text-[10px] text-slate-500 font-semibold">3 Campuses</span>
                     </div>
 
@@ -338,7 +338,7 @@ export default function PathshalaNavbar({
               {/* Institutions Mobile Switcher */}
               <div className="mb-4 p-3 bg-slate-50 rounded-xl border border-slate-200">
                 <span className="text-[11px] font-extrabold uppercase tracking-wider text-amber-700 block mb-2">
-                  Institutions (संस्थान)
+                  Institutions
                 </span>
                 <div className="space-y-1">
                   <Link

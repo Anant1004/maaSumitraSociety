@@ -17,7 +17,6 @@ const collegeData = {
 };
 
 export default function DegreeAbout() {
-  const [lang, setLang] = useState('en');
   const [isExpanded, setIsExpanded] = useState(false);
 
   const paragraphsEnglish = [
@@ -26,43 +25,30 @@ export default function DegreeAbout() {
     "Our continuous mentorship cells, active placement training, and zero-tolerance ragging-free campus ensure that every student flourishes into a self-reliant professional and conscientious citizen. I welcome you to embark on this transformative academic journey with us."
   ];
 
-  const paragraphsHindi = [
-    "माँ सुमित्रा ठाकुर डिग्री कॉलेज, दुगदा में आप सभी का हार्दिक अभिनंदन है। मंजू आर्यन एजुकेशनल एंड वेल्फेयर सोसाइटी के मार्गदर्शन में यह महाविद्यालय बिनोद बिहारी महतो कोयलांचल विश्वविद्यालय (BBMKU) से संबद्ध एवं यूजीसी 2(f) और 12(B) द्वारा मान्यता प्राप्त उच्च शिक्षा का एक उत्कृष्ट केंद्र है।",
-    "यहाँ कला (B.A.), विज्ञान (B.Sc.), वाणिज्य (B.Com.) और शिक्षक प्रशिक्षण (B.Ed.) के स्नातक पाठ्यक्रमों में गुणवत्तापूर्ण शिक्षा दी जाती है। आधुनिक भौतिकी, रसायन, प्राणीशास्त्र और कंप्यूटर प्रयोगशालाओं के साथ 25,000+ पुस्तकों का केंद्रीय पुस्तकालय विद्यार्थियों के अनुसंधान व अध्ययन को सशक्त बनाता है।",
-    "विश्वविद्यालय परीक्षाओं में उत्कृष्ट परिणामों के साथ-साथ यहाँ विद्यार्थियों को प्रतियोगी परीक्षाओं (UPSC, JPSC, Banking, SSC) एवं रोजगारोन्मुखी कौशलों की विशेष तैयारी कराई जाती है। मैं सभी नवप्रवेशी छात्र-छात्राओं को इस विद्या मंदिर से जुड़कर अपना भविष्य संवारने के लिए आमंत्रित करता हूँ।"
-  ];
-
-  const currentParagraphs = lang === 'hi' ? paragraphsHindi : paragraphsEnglish;
+  const currentParagraphs = paragraphsEnglish;
   const displayedParagraphs = isExpanded ? currentParagraphs : currentParagraphs.slice(0, 2);
 
   return (
     <section id="principal" className="py-16 sm:py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         
-        {/* Section Header with Bilingual Switcher */}
+        {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200/80 pb-4">
           <div className="space-y-1.5">
             <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-blue-50 text-[#161F4C] border border-blue-200 text-xs font-bold uppercase tracking-wider">
               <Compass size={14} className="text-[#161F4C]" />
-              <span>{lang === 'hi' ? 'प्राचार्य का संदेश' : "Principal's Welcome Address"}</span>
+              <span>Principal's Welcome Address</span>
             </div>
-            <h2 className="font-serif font-extrabold text-2xl sm:text-3xl lg:text-4xl text-slate-900 tracking-tight">
-              {lang === 'hi' 
-                ? 'अकादमिक उत्कृष्टता, चरित्र निर्माण एवं सर्वांगीण विकास' 
-                : 'Nurturing Academic Rigor, Character & Research Excellence'}
+            <h2 className="font-extrabold text-2xl sm:text-3xl lg:text-4xl text-slate-900 tracking-tight">
+              Nurturing Academic Rigor, Character & Research Excellence
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 font-sans">
-              {lang === 'hi' 
-                ? 'माँ सुमित्रा ठाकुर डिग्री कॉलेज (BBMKU संबद्ध) के प्राचार्य का संदेश' 
-                : 'Leadership message from the Principal of Maa Sumitra Thakur Degree College'}
+              Leadership message from the Principal of Maa Sumitra Thakur Degree College
             </p>
           </div>
-
-          {/* Language Switcher Toggle */}
-         
         </div>
 
-        {/* Principal Welcome Section (Rich Layout) */}
+        {/* Principal Welcome Section */}
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
           
           {/* Principal Image & Executive Card */}
@@ -81,10 +67,10 @@ export default function DegreeAbout() {
 
                 <div className="text-center space-y-1.5">
                   <span className="inline-block px-3 py-0.5 rounded-full text-[10px] font-extrabold bg-[#F59E0B] text-slate-950 uppercase tracking-wider shadow">
-                    {lang === 'hi' ? 'प्राचार्य एवं अकादमिक प्रमुख' : 'Principal & Academic Head'}
+                    Principal & Academic Head
                   </span>
-                  <h3 className="font-serif font-extrabold text-xl sm:text-2xl text-white">
-                    {lang === 'hi' ? 'प्रो. (डॉ.) हरीश चंद्र त्रिपाठी' : collegeData.principal.name}
+                  <h3 className="font-extrabold text-xl sm:text-2xl text-white">
+                    {collegeData.principal.name}
                   </h3>
                   <p className="text-[11px] text-amber-400 font-semibold uppercase tracking-wider">
                     {collegeData.principal.qualification}
@@ -98,10 +84,8 @@ export default function DegreeAbout() {
               {/* Motto Badge */}
               <div className="p-3.5 rounded-xl bg-white/10 border border-white/15 text-center space-y-1">
                 <span className="text-[9px] text-amber-400 uppercase font-bold tracking-widest block">Academic Motto</span>
-                <p className="text-xs text-white font-serif font-bold italic leading-relaxed">
-                  {lang === 'hi'
-                    ? '"उत्कृष्ट अकादमिक शिक्षा, अनुसंधान और नैतिक चरित्र का निर्माण ही हमारा ध्येय है।"'
-                    : '"Nurturing academic rigor, scientific innovation, and ethical leadership for nation-building."'}
+                <p className="text-xs text-white font-bold italic leading-relaxed">
+                  "Nurturing academic rigor, scientific innovation, and ethical leadership for nation-building."
                 </p>
               </div>
 
@@ -119,15 +103,11 @@ export default function DegreeAbout() {
                     <Quote className="rotate-180" size={18} />
                   </div>
                   <div>
-                    <h4 className="font-serif font-bold text-base text-slate-900">
-                      {lang === 'hi' 
-                        ? 'प्रिय छात्र-छात्राओं, सम्मानित अभिभावकों एवं प्राध्यापक बंधुओं,' 
-                        : 'Respected Students, Guardians, and Esteemed Faculty,'}
+                    <h4 className="font-bold text-base text-slate-900">
+                      Respected Students, Guardians, and Esteemed Faculty,
                     </h4>
                     <span className="text-[11px] text-slate-500 font-medium">
-                      {lang === 'hi'
-                        ? 'प्राचार्य कक्ष से हार्दिक शुभकामनाएं | BBMKU परिसर दुगदा'
-                        : "Greetings from the Principal's Desk | BBMKU Campus Dugda"}
+                      Greetings from the Principal's Desk | BBMKU Campus Dugda
                     </span>
                   </div>
                 </div>
@@ -147,7 +127,7 @@ export default function DegreeAbout() {
                     onClick={() => setIsExpanded(!isExpanded)}
                     className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#161F4C] hover:text-[#B91C1C] transition-colors cursor-pointer"
                   >
-                    <span>{isExpanded ? (lang === 'hi' ? 'संक्षिप्त करें' : 'Show Less') : (lang === 'hi' ? 'पूरा संदेश पढ़ें' : 'Expand Full Address')}</span>
+                    <span>{isExpanded ? 'Show Less' : 'Expand Full Address'}</span>
                     {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
                   </button>
                 </div>
@@ -160,15 +140,15 @@ export default function DegreeAbout() {
                   </div>
                   <div className="flex items-start gap-2 text-xs text-slate-800">
                     <CheckCircle2 size={16} className="text-emerald-600 shrink-0 mt-0.5" />
-                    <span>UGC Recognised Institution under 2(f) &amp; 12(B)</span>
+                    <span>UGC Recognised Institution under 2(f) & 12(B)</span>
                   </div>
                   <div className="flex items-start gap-2 text-xs text-slate-800">
                     <CheckCircle2 size={16} className="text-emerald-600 shrink-0 mt-0.5" />
-                    <span>Continuous Mentorship &amp; Placement Support</span>
+                    <span>Continuous Mentorship & Placement Support</span>
                   </div>
                   <div className="flex items-start gap-2 text-xs text-slate-800">
                     <CheckCircle2 size={16} className="text-emerald-600 shrink-0 mt-0.5" />
-                    <span>Modern Science &amp; Digital Computer Labs</span>
+                    <span>Modern Science & Digital Computer Labs</span>
                   </div>
                 </div>
               </div>
@@ -177,13 +157,13 @@ export default function DegreeAbout() {
               <div className="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mt-4">
                 <div>
                   <p className="text-xs text-slate-500 italic">
-                    {lang === 'hi' ? 'सस्नेह आशीर्वाद एवं उज्ज्वल भविष्य की मंगलकामनाओं सहित,' : 'With warm regards & blessings for your academic success,'}
+                    With warm regards & blessings for your academic success,
                   </p>
-                  <p className="font-serif font-bold text-base text-slate-900 mt-0.5">
-                    {lang === 'hi' ? 'प्रो. (डॉ.) हरीश चंद्र त्रिपाठी' : collegeData.principal.name}
+                  <p className="font-bold text-base text-slate-900 mt-0.5">
+                    {collegeData.principal.name}
                   </p>
                   <p className="text-xs text-amber-700 font-semibold">
-                    {lang === 'hi' ? 'प्राचार्य, माँ सुमित्रा ठाकुर डिग्री कॉलेज' : 'Principal, Maa Sumitra Thakur Degree College'}
+                    Principal, Maa Sumitra Thakur Degree College
                   </p>
                 </div>
 

@@ -142,7 +142,7 @@ const InstitutionNavDropdown = () => {
             className="absolute top-full left-0 bg-white shadow-2xl border border-slate-200 w-84 sm:w-96 py-2 z-[70] rounded-b-xl overflow-hidden text-left"
           >
             <div className="px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-amber-700 bg-amber-50/80 border-b border-amber-100 flex items-center justify-between">
-              <span>Institutions (संस्थान)</span>
+              <span>Institutions</span>
               <span className="text-[10px] text-slate-500 font-semibold">3 Campuses</span>
             </div>
 
@@ -221,7 +221,7 @@ const MobileInstitutionDropdown = ({ onClose }: { onClose: () => void }) => {
       >
         <span className="flex items-center gap-2">
           <Landmark size={14} className="text-amber-400" />
-          <span>Institutions (संस्थान)</span>
+          <span>Institutions</span>
         </span>
         <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
       </button>

@@ -4,11 +4,11 @@
 export const pathshalaLmsData = {
   portalInfo: {
     district: "Manju Aryan Educational & Welfare Society • Bokaro, Jharkhand",
-    hindiTitle: "माँ सुमित्रा की पाठशाला",
+    hindiTitle: "Maa Sumitra Ki Pathshala",
     englishTitle: "Maa Sumitra Digital Learning Wing",
-    motto: "शिक्षा सबके द्वार • Learn to Empower",
-    libraryName: "माँ सुमित्रा डिजिटल ज्ञान केंद्र",
-    brandDesc: "बदलते दौर और डिजिटल क्रांति को अपनाते हुए, सोसाइटी द्वारा संचालित यह अनूठी डिजिटल विंग सुदूर ग्रामीण और वंचित विद्यार्थियों तक उत्कृष्ट ऑनलाइन क्लासेस, रिकॉर्डेड लेक्चर्स और डिजिटल स्टडी मटेरियल पहुँचाती है।",
+    motto: "Education at Every Doorstep • Learn to Empower",
+    libraryName: "Maa Sumitra Digital Knowledge Centre",
+    brandDesc: "Embracing the digital revolution, this specialized digital wing operated by the Society delivers exceptional online classes, recorded video lectures, and curated e-learning materials to learners across remote rural and urban areas.",
     address: "Maa Sumitra Ki Pathshala Learning Center, Bokaro, Jharkhand - 827001",
     emails: [
       "pathshala@maasumitrasociety.edu.in",
@@ -28,7 +28,7 @@ export const pathshalaLmsData = {
     name: "Dr. Kamlesh Thakur",
     designation: "Founder & Academic Director, Manju Aryan Society",
     image: "/profileHero1.jpg",
-    quote: "बदलते दौर और डिजिटल क्रांति को अपनाते हुए, हमारा दृढ़ संकल्प 'शिक्षा सबके द्वार' पहुँचाना है। माँ सुमित्रा की पाठशाला के माध्यम से हम सुदूर ग्रामीण व वंचित विद्यार्थियों तक गुणवत्तापूर्ण डिजिटल शिक्षा और कॅरियर मार्गदर्शन उपलब्ध करा रहे हैं।"
+    quote: "Embracing modern technology and the digital revolution, our firm commitment is to deliver 'Education at Every Doorstep'. Through Maa Sumitra Ki Pathshala, we provide accessible, high-quality digital schooling and career mentorship for rural and underprivileged learners."
   },
 
   notices: [
@@ -332,7 +332,7 @@ export const pathshalaLmsData = {
   footerTextSections: [
     {
       title: "About Maa Sumitra Ki Pathshala",
-      content: "Maa Sumitra Ki Pathshala is the premier digital learning wing operated by Manju Aryan Educational & Welfare Society (Reg. No. 13, 2007-08). We provide accessible, high-quality educational resources for students from classes 6 to 12, as well as aspirants for competitive exams, digital skills, and vocational courses. Our mission is 'शिक्षा सबके द्वार'—democratizing quality education for rural and underprivileged communities across Jharkhand."
+      content: "Maa Sumitra Ki Pathshala is the premier digital learning wing operated by Manju Aryan Educational & Welfare Society (Reg. No. 13, 2007-08). We provide accessible, high-quality educational resources for students from classes 6 to 12, as well as aspirants for competitive exams, digital skills, and vocational courses. Our mission is 'Education at Every Doorstep'—democratizing quality education for rural and underprivileged communities across Jharkhand."
     },
     {
       title: "We Stand Out Because",

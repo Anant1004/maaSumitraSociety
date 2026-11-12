@@ -191,12 +191,12 @@ export default function PhotoGallery() {
 
   // Thematic Society Categories
   const categoryTabs = [
-    { id: 'All', label: 'All Photos', labelHindi: 'सभी छायाचित्र', icon: Layers, count: societyGalleryItems.length },
-    { id: 'Education', label: 'Education', labelHindi: 'शिक्षा एवं शिक्षण', icon: BookOpen, count: societyGalleryItems.filter(i => i.category === 'Education').length },
-    { id: 'Healthcare', label: 'Healthcare Camps', labelHindi: 'चिकित्सा शिविर', icon: HeartPulse, count: societyGalleryItems.filter(i => i.category === 'Healthcare').length },
-    { id: 'Welfare', label: 'Social Welfare', labelHindi: 'जनकल्याण एवं सेवा', icon: HeartHandshake, count: societyGalleryItems.filter(i => i.category === 'Welfare').length },
-    { id: 'Empowerment', label: 'Women Empowerment', labelHindi: 'महिला सशक्तिकरण', icon: Users, count: societyGalleryItems.filter(i => i.category === 'Empowerment').length },
-    { id: 'Events', label: 'Events & Sports', labelHindi: 'कार्यक्रम व खेलकूद', icon: Award, count: societyGalleryItems.filter(i => i.category === 'Events').length }
+    { id: 'All', label: 'All Photos', icon: Layers, count: societyGalleryItems.length },
+    { id: 'Education', label: 'Education', icon: BookOpen, count: societyGalleryItems.filter(i => i.category === 'Education').length },
+    { id: 'Healthcare', label: 'Healthcare Camps', icon: HeartPulse, count: societyGalleryItems.filter(i => i.category === 'Healthcare').length },
+    { id: 'Welfare', label: 'Social Welfare', icon: HeartHandshake, count: societyGalleryItems.filter(i => i.category === 'Welfare').length },
+    { id: 'Empowerment', label: 'Women Empowerment', icon: Users, count: societyGalleryItems.filter(i => i.category === 'Empowerment').length },
+    { id: 'Events', label: 'Events & Sports', icon: Award, count: societyGalleryItems.filter(i => i.category === 'Events').length }
   ];
 
   // Filter items based on active category
@@ -212,9 +212,9 @@ export default function PhotoGallery() {
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 text-[#161F4C] border border-blue-200 text-xs font-bold uppercase tracking-wider">
             <Camera size={14} className="text-[#161F4C]" />
-            <span>Society Photo Archives • छायाचित्र दीर्घा</span>
+            <span>Society Photo Archives</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-extrabold text-slate-900 tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
             Moments &amp; Initiatives Gallery
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans">

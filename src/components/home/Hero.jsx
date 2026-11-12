@@ -19,7 +19,7 @@ export default function Hero({ onOpenApplyModal, onScrollToSection }) {
     //   name: "Manju Aryan Educational & Welfare Society",
     //   slogan: "Registered Society • Reg. No. 13 (2007–08)",
     //   tagline: "A premier educational and social welfare society advancing quality school & higher education, student scholarships, and healthcare initiatives across Jharkhand.",
-    //   badge: "पंजीकरण संख्या: 13 (वर्ष: 2007-08)",
+    //   badge: "Registration No. 13 (Year: 2007-08)",
     //   image: "/profileHero1.jpg",
     //   cardTitle: "Manju Aryan Educational & Welfare Society",
     //   cardSubtitle: "Registered Society"
@@ -27,9 +27,9 @@ export default function Hero({ onOpenApplyModal, onScrollToSection }) {
     {
       id: 2,
       name: "Founder of the Society",
-      slogan: "Dr. Kamlesh Thakur • संस्थापक एवं मुख्य संरक्षक",
+      slogan: "Dr. Kamlesh Thakur • Founder & Chief Patron",
       tagline: "Visionary educationist and founder of Manju Aryan Educational & Welfare Society, dedicated to expanding higher learning opportunities, student scholarships, and social welfare across Jharkhand.",
-      badge: "संस्थापक • Founder of Society",
+      badge: "Founder & Chief Patron",
       image: "/kamleshthakur2.jpeg",
       cardTitle: "Dr. Kamlesh Thakur",
       cardSubtitle: "Founder"
@@ -37,9 +37,9 @@ export default function Hero({ onOpenApplyModal, onScrollToSection }) {
     {
       id: 3,
       name: "President of the Society",
-      slogan: "Akhilanad Prasad • अध्यक्षीय विजन एवं मार्गदर्शन",
+      slogan: "Akhilanad Prasad • President's Vision & Guidance",
       tagline: "Steering academic governance, progressive institution building, and holistic education to empower students with knowledge, moral values, and future leadership skills.",
-      badge: "अध्यक्ष • President of Society",
+      badge: "President of Society",
       image: "/akhilprasad3.jpeg",
       cardTitle: "Akhilanad Prasad",
       cardSubtitle: "President"
@@ -47,9 +47,9 @@ export default function Hero({ onOpenApplyModal, onScrollToSection }) {
     {
       id: 4,
       name: "Secretary of the Society",
-      slogan: "Dhaneshwar Kumar Thakur • सचिव एवं प्रशासनिक नेतृत्व",
+      slogan: "Dhaneshwar Kumar Thakur • Secretary & Executive Leadership",
       tagline: "Leading grassroots administrative execution across degree colleges, intermediate schooling, free child literacy, and comprehensive community welfare programs across Jharkhand.",
-      badge: "सचिव • Secretary of the Society",
+      badge: "Secretary of the Society",
       image: "/dhaneswarthakur.jpeg",
       cardTitle: "Dhaneshwar kumar Thakur",
       cardSubtitle: "Secretary"
@@ -59,7 +59,7 @@ export default function Hero({ onOpenApplyModal, onScrollToSection }) {
       name: "Director of the Society",
       slogan: "Manish Kumar Rishi • Director",
       tagline: "A premier educational and social welfare society advancing quality school & higher education, student scholarships, and healthcare initiatives across Jharkhand.",
-      badge: "निदेशक • Director of Society",
+      badge: "Director of Society",
       image: "/Mkrishi.jpeg",
       cardTitle: "Manish Kumar Rishi",
       cardSubtitle: "Director"

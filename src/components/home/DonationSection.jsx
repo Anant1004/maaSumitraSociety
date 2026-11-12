@@ -50,7 +50,7 @@ export default function DonationSection() {
             className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full text-xs font-bold bg-red-50 text-[#990000] border border-red-200 uppercase tracking-wider"
           >
             <FaHandHoldingHeart className="text-[#990000] text-xs" />
-            <span>DONATE / SUPPORT US • योगदान दें</span>
+            <span>DONATE / SUPPORT US</span>
           </motion.div> */}
 
           <motion.h2
@@ -58,20 +58,10 @@ export default function DonationSection() {
             whileInView="visible"
             viewport={{ once: true }}
             variants={fadeUp}
-            className="font-serif font-extrabold text-3xl sm:text-5xl lg:text-6xl text-navy-950 tracking-tight leading-tight"
+            className="font-extrabold text-3xl sm:text-5xl lg:text-6xl text-navy-950 tracking-tight leading-tight"
           >
             How You Can <span className="text-[#990000]">Help Us</span>
           </motion.h2>
-
-          <motion.span
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-            className="text-[#990000] font-sans font-bold text-lg sm:text-xl block"
-          >
-            आप हमारी मदद कैसे कर सकते हैं?
-          </motion.span>
 
           <motion.p
             initial="hidden"

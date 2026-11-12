@@ -14,20 +14,17 @@ const societyData = {
   governingBody: [
     {
       "name": "Akhilanad Prasad",
-      "nameHindi": "अखिलानंद प्रसाद",
-      "designation": "President (अध्यक्ष)",
+      "designation": "President",
       "role": "Eminent Educationist and Social Visionary"
     },
     {
       "name": "Dhaneshwar Kumar Thakur",
-      "nameHindi": "धनेश्वर कुमार ठाकुर",
-      "designation": "Secretary (सचिव)",
+      "designation": "Secretary",
       "role": "Social Reformer and Managing Trustee"
     },
     {
       "name": "Dr. Kamlesh Thakur",
-      "nameHindi": "डॉ. कमलेश ठाकुर",
-      "designation": "Founder and Chief Patron (संस्थापक)",
+      "designation": "Founder & Chief Patron",
       "role": "Visionary Founder and Academic Director"
     }
   ]
@@ -254,11 +251,11 @@ export default function ContactSection() {
           <div className="lg:col-span-5 bg-slate-800/80 p-7 sm:p-8 rounded-3xl border border-slate-700 shadow-xl space-y-6">
             <div className="border-b border-slate-700 pb-4">
               <span className="text-amber-400 text-xs font-bold uppercase tracking-widest block">Executive Leadership</span>
-              <h3 className="text-xl font-serif font-bold text-white">
-                संस्था की कार्यकारिणी समिति (Governing Body)
+              <h3 className="text-xl font-bold text-white">
+                Governing Body & Executive Committee
               </h3>
               <p className="text-xs text-slate-400 mt-1">
-                administration overseeing all educational initiatives, healthcare programs, and community welfare projects.
+                Executive administration overseeing all educational initiatives, healthcare programs, and community welfare projects.
               </p>
             </div>
 
@@ -270,8 +267,8 @@ export default function ContactSection() {
                       <UserCheck size={18} />
                     </div>
                     <div>
-                      <h4 className="font-serif font-bold text-sm text-white">{member.name}</h4>
-                      <p className="text-red-400 text-[11px]">{member.nameHindi}</p>
+                      <h4 className="font-bold text-sm text-white">{member.name}</h4>
+                      <p className="text-amber-400 text-[11px] font-semibold">{member.designation}</p>
                     </div>
                   </div>
                   <span className="bg-slate-800 text-slate-300 text-[11px] font-semibold px-2.5 py-1 rounded-md border border-slate-700 shrink-0">

@@ -54,7 +54,7 @@ export default function PathshalaFeatures({ onOpenApplyModal }) {
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold uppercase tracking-wider">
             <BookOpen size={14} className="text-emerald-600" />
-            <span>Learning Modules (शैक्षणिक कार्यक्रम)</span>
+            <span>Learning Modules</span>
           </div>
           <h2 className="text-2xl sm:text-4xl font-serif font-extrabold text-slate-900 tracking-tight">
             Integrated Primary &amp; Smart Digital Learning

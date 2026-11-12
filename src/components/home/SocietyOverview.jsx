@@ -86,12 +86,9 @@ export default function SocietyOverview() {
               <span>Bokaro, Jharkhand</span>
             </div> */}
             
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-extrabold text-navy-950 tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-navy-950 tracking-tight">
               Manju Aryan Educational & Welfare Society
             </h2>
-            <p className="text-gold-600 font-serif font-bold text-lg sm:text-xl">
-              मंजू आर्यन एजुकेशनल एंड वेल्फेयर सोसाइटी
-            </p>
             
             <div className="w-24 h-1.5 bg-gradient-to-r from-gold-400 via-amber-500 to-navy-800 mx-auto rounded-full" />
           </div>
@@ -100,15 +97,15 @@ export default function SocietyOverview() {
           <div className="bg-gradient-to-r from-navy-950 via-navy-700 to-navy-900 text-white p-6 sm:p-8 rounded-3xl shadow-2xl relative overflow-hidden">
             <div className="absolute top-0 right-0 w-80 h-80 bg-gold-500/10 rounded-full blur-3xl pointer-events-none" />
             <div className="relative z-10 max-w-4xl mx-auto text-center space-y-3">
-              <span className="text-gold-400 font-serif font-bold text-xs uppercase tracking-widest block">
-                Foundational Vision & Motto • हमारा संकल्प
+              <span className="text-gold-400 font-bold text-xs uppercase tracking-widest block">
+                Foundational Vision & Motto
               </span>
-              <p className="text-xl sm:text-2xl lg:text-3xl font-serif font-bold italic text-gold-300 leading-relaxed">
+              <p className="text-xl sm:text-2xl lg:text-3xl font-bold italic text-gold-300 leading-relaxed">
                 "{introduction?.motto || societyData.tagline}"
               </p>
               <div className="flex items-center justify-center gap-2 text-slate-400 text-xs font-medium pt-1">
                 <Sparkles size={14} className="text-gold-400" />
-                <span>"शिक्षित समाज, सशक्त राष्ट्र" • An Educated Society, An Empowered Nation</span>
+                <span>An Educated Society, An Empowered Nation</span>
               </div>
             </div>
           </div>
@@ -223,134 +220,6 @@ export default function SocietyOverview() {
           </div>
 
         </div>
-
-
-        {/* --- EXECUTIVE MESSAGES (PRESIDENT & SECRETARY DESK BILINGUAL) --- */}
-        {/* <div id="executive-desk" className="bg-white rounded-3xl p-8 sm:p-12 shadow-2xl border border-slate-200/90 relative overflow-hidden space-y-8">
-          <div className="absolute top-0 right-0 w-80 h-80 bg-gold-500/10 rounded-full blur-3xl pointer-events-none" />
-
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200/80 pb-6">
-            <div className="space-y-1">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600 text-white text-xs font-bold uppercase tracking-wider shadow-sm">
-                <Award size={14} className="text-yellow-400" /> Executive Desk Messages
-              </div>
-              <h3 className="text-2xl sm:text-3xl font-serif font-bold text-navy-950">
-                {activeDesk === 'secretary'
-                  ? (msgLang === 'hi' ? 'सचिव का संदेश (Secretary’s Message)' : 'Secretary’s Message')
-                  : (msgLang === 'hi' ? 'अध्यक्ष का संदेश (President’s Message)' : 'President’s Message')}
-              </h3>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="flex items-center gap-1.5 bg-slate-100 p-1.5 rounded-2xl border border-slate-200">
-                <button
-                  onClick={() => setActiveDesk('secretary')}
-                  className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${activeDesk === 'secretary'
-                      ? 'bg-navy-950 text-gold-400 shadow-md border border-gold-500/40'
-                      : 'text-slate-600 hover:text-navy-950'
-                    }`}
-                >
-                  <Award size={14} /> Secretary's Desk
-                </button>
-                <button
-                  onClick={() => setActiveDesk('president')}
-                  className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${activeDesk === 'president'
-                      ? 'bg-navy-950 text-gold-400 shadow-md border border-gold-500/40'
-                      : 'text-slate-600 hover:text-navy-950'
-                    }`}
-                >
-                  <Award size={14} /> President's Desk
-                </button>
-              </div>
-
-              <div className="flex items-center gap-1 bg-navy-900 text-white p-1 rounded-xl border border-navy-700 text-xs font-semibold">
-                <button
-                  onClick={() => setMsgLang('hi')}
-                  className={`px-2.5 py-1 rounded-lg transition-all ${msgLang === 'hi' ? 'bg-gold-500 text-navy-950 font-bold' : 'text-slate-300 hover:text-white'}`}
-                >
-                  हिंदी
-                </button>
-                <button
-                  onClick={() => setMsgLang('en')}
-                  className={`px-2.5 py-1 rounded-lg transition-all ${msgLang === 'en' ? 'bg-gold-500 text-navy-950 font-bold' : 'text-slate-300 hover:text-white'}`}
-                >
-                  English
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {(() => {
-            const currentMsg = activeDesk === 'secretary' ? societyData.secretaryMessage : societyData.presidentMessage;
-            if (!currentMsg) return null;
-
-            const isHindi = msgLang === 'hi';
-            const paragraphs = isHindi ? (currentMsg.paragraphsHindi || currentMsg.paragraphs) : (currentMsg.paragraphsEnglish || currentMsg.paragraphs);
-            const salutation = isHindi ? (currentMsg.salutationHindi || currentMsg.salutation) : currentMsg.salutation;
-            const greetings = isHindi ? (currentMsg.greetingsHindi || currentMsg.greetings) : currentMsg.greetings;
-            const motto = isHindi ? (currentMsg.mottoHindi || currentMsg.motto) : (currentMsg.mottoEnglish || currentMsg.motto);
-            const valediction = isHindi ? (currentMsg.valedictionHindi || currentMsg.valediction) : currentMsg.valediction;
-            const author = isHindi ? (currentMsg.authorHindi || currentMsg.author) : currentMsg.author;
-
-            return (
-              <div key={`${activeDesk}-${msgLang}`} className="grid lg:grid-cols-12 gap-8 items-start animate-fade-in">
-
-                <div className="lg:col-span-4 bg-navy-950 text-white p-6 sm:p-8 rounded-2xl border border-navy-800 space-y-5 text-center shadow-lg">
-                  <div className="relative inline-block w-40 h-40 sm:w-48 sm:h-48 rounded-2xl overflow-hidden border-2 border-gold-400 shadow-xl mx-auto">
-                    <img
-                      src={currentMsg.image}
-                      alt={author}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <div className="space-y-1">
-                    <h4 className="font-serif font-bold text-xl text-white">{author}</h4>
-                    <p className="text-gold-400 font-semibold text-xs">{currentMsg.designation}</p>
-                    <p className="text-slate-300 text-xs font-medium pt-1">{currentMsg.organization}</p>
-                  </div>
-                  <div className="pt-2 border-t border-navy-800 text-[11px] text-slate-400 flex items-center justify-center gap-1.5 font-medium">
-                    <CheckCircle2 size={14} className="text-emerald-400" /> Verified Executive Message
-                  </div>
-                </div>
-
-                <div className="lg:col-span-8 space-y-5 relative text-slate-700">
-                  <Quote size={56} className="text-gold-500/15 absolute -top-4 -left-2 pointer-events-none" />
-
-                  <div className="space-y-1 relative z-10">
-                    <p className="font-serif font-bold text-navy-950 text-base sm:text-lg">
-                      {salutation}
-                    </p>
-                    <p className="text-xs sm:text-sm font-semibold text-gold-600 tracking-wide uppercase">
-                      {greetings}
-                    </p>
-                  </div>
-
-                  <div className="space-y-4 text-xs sm:text-sm leading-relaxed text-slate-700 font-sans relative z-10">
-                    {paragraphs.map((paragraph, idx) => (
-                      <p key={idx}>{paragraph}</p>
-                    ))}
-                  </div>
-
-                  {motto && (
-                    <div className="bg-gradient-to-r from-gold-500/20 via-amber-500/10 to-transparent p-4 rounded-xl border-l-4 border-gold-500 text-navy-950 font-serif font-bold text-base italic flex items-center gap-3">
-                      <Quote size={20} className="text-gold-600 shrink-0 rotate-180" />
-                      <span>"{motto}"</span>
-                    </div>
-                  )}
-
-                  <div className="pt-4 border-t border-slate-200/80 space-y-1">
-                    <p className="text-xs text-slate-500 italic">{valediction}</p>
-                    <p className="font-serif font-bold text-navy-950 text-base">[{author}]</p>
-                    <p className="text-xs text-slate-600 font-medium">{currentMsg.designation}, {currentMsg.organization}</p>
-                  </div>
-
-                </div>
-
-              </div>
-            );
-          })()}
-
-        </div> */}
 
 
         {/* --- MILESTONES TIMELINE --- */}

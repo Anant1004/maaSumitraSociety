@@ -256,7 +256,7 @@ export default function DegreePrograms({ onOpenApplyModal }) {
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-xs font-bold uppercase tracking-wider">
             <BookOpen size={14} className="text-amber-600" />
-            <span>Academic Offerings (पाठ्यक्रम विवरण)</span>
+            <span>Academic Offerings</span>
           </div>
           <h2 className="text-2xl sm:text-4xl font-serif font-extrabold text-slate-900 tracking-tight">
             Undergraduate &amp; Professional Degree Programs

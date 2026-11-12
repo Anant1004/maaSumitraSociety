@@ -205,7 +205,7 @@ export default function PathshalaFooter({ setActiveTab, onOpenLoginModal }) {
             </div>
 
             <div className="pt-3 border-t border-slate-200 text-xs text-slate-500">
-              <div className="font-bold text-slate-700">माँ सुमित्रा की पाठशाला</div>
+              <div className="font-bold text-slate-700">Maa Sumitra Ki Pathshala</div>
               <div className="mt-0.5">{portalInfo.address}</div>
             </div>
           </div>

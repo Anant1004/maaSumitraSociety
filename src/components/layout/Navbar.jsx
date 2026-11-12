@@ -188,10 +188,10 @@ export default function Navbar({
           ) : (
             <div className="flex items-center gap-2">
               <span className="bg-[#B91C1C] text-white font-bold px-2 py-0.5 rounded text-[11px] sm:text-xs uppercase tracking-wider flex items-center gap-1 shrink-0">
-                <Bell size={11} /> पंजीकृत संस्था • 13
+                <Bell size={11} /> Reg. Society • 13
               </span>
               <p className="truncate text-slate-300 text-xs hidden sm:block">
-                <span className="text-amber-300 font-semibold">वर्ष: 2007-08</span>
+                <span className="text-amber-300 font-semibold">Year: 2007-08</span>
               </p>
             </div>
           )}
@@ -242,9 +242,9 @@ export default function Navbar({
                     ? 'bg-amber-400 text-slate-950 shadow-sm font-black'
                     : 'text-slate-300 hover:text-white'
                 }`}
-                title="हिंदी में अनुवाद करें (Google Translate Hindi)"
+                title="Translate to Hindi (Google Translate)"
               >
-                <span>हिंदी</span>
+                <span>Hindi</span>
               </button>
               <button
                 type="button"
@@ -412,7 +412,7 @@ export default function Navbar({
                     {institutionsOpen && (
                       <div className="absolute top-full left-0 w-84 sm:w-96 bg-white rounded-xl shadow-2xl border border-slate-200 py-2.5 mt-0.5 z-50 text-slate-800 space-y-1">
                         <div className="px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-amber-600 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
-                          <span>Institutions (संस्थान)</span>
+                          <span>Institutions</span>
                           <span className="text-[10px] text-slate-500 font-normal">3 Campuses</span>
                         </div>
 
@@ -573,7 +573,7 @@ export default function Navbar({
                     {institutionsOpen && (
                       <div className="absolute top-full left-0 w-84 sm:w-96 bg-white rounded-xl shadow-2xl border border-slate-200 py-2.5 mt-0.5 z-50 text-slate-800 space-y-1">
                         <div className="px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-amber-600 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
-                          <span>Institutions (संस्थान)</span>
+                          <span>Institutions</span>
                           <span className="text-[10px] text-slate-500 font-normal">3 Campuses</span>
                         </div>
 
@@ -726,7 +726,7 @@ export default function Navbar({
                     {institutionsOpen && (
                       <div className="absolute top-full left-0 w-84 sm:w-96 bg-white rounded-xl shadow-2xl border border-slate-200 py-2.5 mt-0.5 z-50 text-slate-800 space-y-1">
                         <div className="px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-amber-600 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
-                          <span>Institutions (संस्थान)</span>
+                          <span>Institutions</span>
                           <span className="text-[10px] text-slate-500 font-normal">3 Campuses</span>
                         </div>
 
@@ -866,7 +866,7 @@ export default function Navbar({
                   </NavLink>
 
                   <NavLink to="/committee-members" className={navLinkClass}>
-                    {lang === 'hi' ? 'समिति सदस्य' : 'Committee Members'}
+                    Committee Members
                   </NavLink>
 
                   {/* Institutions Dropdown (All 3 items) */}
@@ -884,7 +884,7 @@ export default function Navbar({
                     {institutionsOpen && (
                       <div className="absolute top-full left-0 w-84 sm:w-96 bg-white rounded-xl shadow-2xl border border-slate-200 py-2.5 mt-0.5 z-50 text-slate-800 space-y-1">
                         <div className="px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-amber-600 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
-                          <span>Institutions (संस्थान)</span>
+                          <span>Institutions</span>
                           <span className="text-[10px] text-slate-500 font-normal">3 Campuses</span>
                         </div>
 
@@ -993,7 +993,7 @@ export default function Navbar({
           <div className="flex items-center justify-between p-2.5 bg-slate-100 rounded-xl mb-2 border border-slate-200">
             <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
               <Languages size={15} className="text-amber-600" />
-              <span>Google Translate (अनुवाद)</span>
+              <span>Google Translate</span>
             </span>
             <div className="inline-flex items-center bg-slate-200 p-0.5 rounded-full border border-slate-300 text-xs font-bold">
               <button
@@ -1005,7 +1005,7 @@ export default function Navbar({
                     : 'text-slate-700 hover:text-slate-900'
                 }`}
               >
-                हिंदी
+                Hindi
               </button>
               <button
                 type="button"
@@ -1044,7 +1044,7 @@ export default function Navbar({
               {/* Institutions in Degree College Mobile Drawer */}
               <div className="border-y border-slate-100 my-1 py-2 space-y-1">
                 <span className="px-4 text-[11px] font-extrabold uppercase tracking-wider text-amber-600 block">
-                  Institutions (संस्थान)
+                  Institutions
                 </span>
 
                 {/* 1. Welfare Society */}
@@ -1168,7 +1168,7 @@ export default function Navbar({
               {/* Institutions in Inter College Mobile Drawer */}
               <div className="border-y border-slate-100 my-1 py-2 space-y-1">
                 <span className="px-4 text-[11px] font-extrabold uppercase tracking-wider text-amber-600 block">
-                  Institutions (संस्थान)
+                  Institutions
                 </span>
 
                 {/* 1. Welfare Society */}
@@ -1284,7 +1284,7 @@ export default function Navbar({
               {/* Institutions in Pathshala Mobile Drawer */}
               <div className="border-y border-slate-100 my-1 py-2 space-y-1">
                 <span className="px-4 text-[11px] font-extrabold uppercase tracking-wider text-amber-600 block">
-                  Institutions (संस्थान)
+                  Institutions
                 </span>
 
                 {/* 1. Welfare Society */}
@@ -1401,12 +1401,12 @@ export default function Navbar({
                 onClick={() => setMobileMenuOpen(false)}
                 className="px-4 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-[#161F4C] hover:text-white flex items-center gap-2"
               >
-                <Users size={18} className="text-[#161F4C]" /> {lang === 'hi' ? 'समिति सदस्य' : 'Committee Members'}
+                <Users size={18} className="text-[#161F4C]" /> Committee Members
               </NavLink>
 
               <div className="border-y border-slate-100 my-1 py-2 space-y-1">
                 <span className="px-4 text-[11px] font-extrabold uppercase tracking-wider text-amber-600 block">
-                  Institutions (संस्थान)
+                  Institutions
                 </span>
 
                 {/* 1. Chhotanagpur Inter College */}

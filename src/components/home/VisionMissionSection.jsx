@@ -32,7 +32,7 @@ export default function VisionMissionSection() {
               className="inline-flex items-center space-x-2 px-4 py-1 rounded-full text-xs font-bold bg-red-50 text-[#990000] border border-red-200 uppercase tracking-wider"
             >
               <FaUsers className="text-[#990000] text-xs" />
-              <span>हमारा संकल्प • OUR COMMITMENT</span>
+              <span>OUR COMMITMENT</span>
             </motion.div> */}
 
             <motion.h2
@@ -40,10 +40,9 @@ export default function VisionMissionSection() {
               whileInView="visible"
               viewport={{ once: true }}
               variants={fadeUp}
-              className="font-serif font-extrabold text-2xl sm:text-3xl lg:text-4xl text-navy-950 tracking-tight leading-none"
+              className="font-extrabold text-2xl sm:text-3xl lg:text-4xl text-navy-950 tracking-tight leading-none"
             >
-              Our Vision & Mission:
-              <span className="text-[#990000] font-sans font-bold">विज़न एवं लक्ष्य</span>
+              Our Vision & Mission
             </motion.h2>
 
             <motion.p
@@ -69,7 +68,7 @@ export default function VisionMissionSection() {
               onClick={() => navigate('/vision-mission')}
               className="px-6 py-3.5 rounded-full bg-[#0B1727] text-white hover:bg-navy-900 font-bold text-xs shadow-xl transition-all flex items-center gap-3 border border-slate-800 group cursor-pointer"
             >
-              <span>Read Full Details (विस्तार से पढ़ें)</span>
+              <span>Read Full Details</span>
               <div className="w-7 h-7 rounded-full bg-[#B91C1C] text-white flex items-center justify-center text-xs group-hover:translate-x-1 transition-transform">
                 <FaArrowRight />
               </div>

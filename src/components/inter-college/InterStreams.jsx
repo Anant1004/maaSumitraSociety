@@ -92,7 +92,7 @@ export default function InterStreams({ onOpenApplyModal }) {
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-[#161F4C] border border-blue-200 text-xs font-bold uppercase tracking-wider">
             <BookOpen size={14} className="text-[#161F4C]" />
-            <span>Intermediate Streams (कक्षा 11वीं एवं 12वीं)</span>
+            <span>Intermediate Streams (+2 / Classes 11 & 12)</span>
           </div>
           <h2 className="text-2xl sm:text-4xl font-serif font-extrabold text-slate-900 tracking-tight">
             Science, Commerce &amp; Arts Academic Streams

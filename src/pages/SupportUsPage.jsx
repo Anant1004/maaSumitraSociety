@@ -5,36 +5,26 @@ import {
   Award, CheckCircle2, Copy, Check, ArrowRight, Landmark, Mail, Phone, MapPin, QrCode, Sparkles
 } from 'lucide-react';
 
-// Inlined society bank & branding data
+// Inlined society bank & branding data in clean English
 const societyData = {
   name: "Manju Aryan Educational & Welfare Society",
-  nameHindi: "मंजू आर्यन एजुकेशनल एंड वेल्फेयर सोसाइटी",
   slogan: "An Educated Society, An Empowered Nation",
-  sloganHindi: "शिक्षित समाज, सशक्त राष्ट्र",
-  taglineHindi: "शिक्षा, चिकित्सा और जनकल्याण को समर्पित एक नाम एवं गौरवशाली सफर",
+  tagline: "Dedicated to higher education, healthcare, and public welfare across Jharkhand",
   bankDetails: {
-  "accountName": "Manju Aryan Educational & Welfare Society",
-  "accountNameHindi": "मंजू आर्यन एजुकेशनल एंड वेल्फेयर सोसाइटी",
-  "bankName": "State Bank of India (SBI)",
-  "accountNumber": "39820194812",
-  "ifscCode": "SBIN0001234",
-  "branch": "Main Branch, Bokaro, Jharkhand - 827001",
-  "upiId": "manjuaryan@sbi",
-  "qrTitle": "Scan to Donate via GPay / PhonePe / Paytm / BHIM"
-}
-};
-
-export default function SupportUsPage() {
-  const [copiedAccount, setCopiedAccount] = useState(false);
-
-  const bank = societyData.bankDetails || {
     accountName: "Manju Aryan Educational & Welfare Society",
     bankName: "State Bank of India (SBI)",
     accountNumber: "39820194812",
     ifscCode: "SBIN0001234",
     branch: "Main Branch, Bokaro, Jharkhand - 827001",
-    upiId: "manjuaryan@sbi"
-  };
+    upiId: "manjuaryan@sbi",
+    qrTitle: "Scan to Donate via GPay / PhonePe / Paytm / BHIM"
+  }
+};
+
+export default function SupportUsPage() {
+  const [copiedAccount, setCopiedAccount] = useState(false);
+
+  const bank = societyData.bankDetails;
 
   const copyToClipboard = (text) => {
     navigator.clipboard.writeText(text);
@@ -52,29 +42,26 @@ export default function SupportUsPage() {
 
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/20 text-gold-400 text-xs sm:text-sm font-bold uppercase tracking-widest border border-gold-500/30">
             <Heart size={16} className="text-rose-400 fill-rose-400 animate-pulse" />
-            <span>PAGE 4: DONATE / SUPPORT US (योगदान दें)</span>
+            <span>Donate / Support Us</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-serif font-extrabold text-white tracking-tight">
+          <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
             Support {societyData.name}
           </h1>
-          <p className="text-gold-400 font-serif font-bold text-lg">
-            {societyData.nameHindi}
-          </p>
 
           <div className="bg-gold-500/10 border-l-4 border-gold-400 max-w-2xl mx-auto p-3.5 rounded-r-xl">
-            <p className="text-gold-300 font-serif font-bold text-base sm:text-lg italic">
-              "{societyData.sloganHindi}" • "{societyData.slogan}"
+            <p className="text-gold-300 font-bold text-base sm:text-lg italic">
+              "{societyData.slogan}"
             </p>
             <p className="text-xs sm:text-sm text-slate-300 font-medium mt-1">
-              {societyData.taglineHindi}
+              {societyData.tagline}
             </p>
           </div>
 
           <div className="flex items-center justify-center gap-2 text-xs text-slate-400 pt-2">
             <Link to="/" className="hover:text-gold-400 transition-colors">Home</Link>
             <span>/</span>
-            <span className="text-gold-400 font-semibold">Donate & Support</span>
+            <span className="text-gold-400 font-semibold">Donate &amp; Support</span>
           </div>
 
         </div>
@@ -87,16 +74,16 @@ export default function SupportUsPage() {
         <div className="bg-navy-900 text-white rounded-3xl p-6 sm:p-8 border border-gold-500/30 shadow-2xl grid md:grid-cols-12 gap-6 items-center">
           <div className="md:col-span-8 space-y-2">
             <div className="flex items-center gap-2 text-gold-400 text-xs font-bold uppercase tracking-wider">
-              <ShieldCheck size={16} /> पंजीकृत संस्था (Government Registered Society)
+              <ShieldCheck size={16} /> Government Registered Society
             </div>
-            <h2 className="text-xl sm:text-2xl font-serif font-bold text-white">
-              {societyData.name} ({societyData.nameHindi})
+            <h2 className="text-xl sm:text-2xl font-bold text-white">
+              {societyData.name}
             </h2>
             <div className="flex flex-wrap items-center gap-4 text-xs text-slate-300 pt-1">
-              <span>• <strong>पंजीकरण संख्या:</strong> 13</span>
-              <span>• <strong>वर्ष:</strong> 2007-08</span>
-              <span>• <strong>कार्यक्षेत्र:</strong> संपूर्ण भारत (Entire Jharkhand)</span>
-              <span>• <strong>मुख्यालय:</strong> झारखंड</span>
+              <span>• <strong>Registration Number:</strong> 13</span>
+              <span>• <strong>Year:</strong> 2007-08</span>
+              <span>• <strong>Jurisdiction:</strong> Entire Jharkhand &amp; Across India</span>
+              <span>• <strong>Headquarters:</strong> Bokaro, Jharkhand</span>
             </div>
           </div>
           <div className="md:col-span-4 text-right">
@@ -114,13 +101,12 @@ export default function SupportUsPage() {
           <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-rose-100 text-rose-900 text-xs font-bold uppercase tracking-wider">
             <Heart size={14} className="text-rose-600 fill-rose-600" /> Transparent Donation
           </div>
-          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-navy-950">
-            आप हमारी मदद कैसे कर सकते हैं ?
-            <br /> (How You Can Help Us)
+          <h2 className="text-3xl sm:text-4xl font-bold text-navy-950">
+            How You Can Help Us
           </h2>
           <div className="w-24 h-1.5 bg-gradient-to-r from-gold-400 via-amber-500 to-navy-800 mx-auto rounded-full" />
           <p className="text-slate-700 lg:text-lg md:text-lg sm:text-base leading-relaxed">
-            आपकी छोटी सी मदद किसी बच्चे की पढ़ाई या किसी परिवार का जीवन संवार सकती है। संस्था को दिया गया दान पूरी तरह से पारदर्शी तरीके से समाज सेवा में लगाया जाता है।
+            Your small contribution can support a child's education or transform the life of a family in need. All donations given to the society are transparently utilized for noble educational and community welfare missions.
           </p>
         </div>
 
@@ -132,18 +118,18 @@ export default function SupportUsPage() {
             <div className="w-14 h-14 rounded-2xl bg-gold-500/10 text-gold-600 flex items-center justify-center border border-gold-500/20">
               <GraduationCap size={28} />
             </div>
-            <h3 className="text-xl font-serif font-bold text-navy-950">
-              1. शिक्षा दान (Education Sponsorship)
+            <h3 className="text-xl font-bold text-navy-950">
+              1. Education Sponsorship
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Sponsor merit & underprivileged students for higher education, degree programs, digital labs, and teacher training.
+              Sponsor merit &amp; underprivileged students for higher education, degree programs, digital labs, and teacher training.
             </p>
             <ul className="space-y-2 text-xs text-slate-700 pt-2">
               <li className="flex items-center gap-2">
-                <CheckCircle2 size={15} className="text-gold-500 shrink-0" /> Merit Scholarships for Rural Girls & Boys
+                <CheckCircle2 size={15} className="text-gold-500 shrink-0" /> Merit Scholarships for Rural Girls &amp; Boys
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle2 size={15} className="text-gold-500 shrink-0" /> Free Books & Digital Study Material
+                <CheckCircle2 size={15} className="text-gold-500 shrink-0" /> Free Books &amp; Digital Study Material
               </li>
             </ul>
           </div>
@@ -153,18 +139,18 @@ export default function SupportUsPage() {
             <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center border border-emerald-500/20">
               <HeartPulse size={28} />
             </div>
-            <h3 className="text-xl font-serif font-bold text-navy-950">
-              2. चिकित्सा सेवा (Healthcare Camps)
+            <h3 className="text-xl font-bold text-navy-950">
+              2. Healthcare Camps &amp; Medical Aid
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Fund free health checkup camps, HIV/AIDS, TB, Cancer awareness drives, and medicine distribution in rural Jharkhand.
+              Fund free health checkup camps, disease awareness drives, and medicine distribution in rural Jharkhand.
             </p>
             <ul className="space-y-2 text-xs text-slate-700 pt-2">
               <li className="flex items-center gap-2">
                 <CheckCircle2 size={15} className="text-emerald-500 shrink-0" /> Free Medical Diagnostic Camps
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle2 size={15} className="text-emerald-500 shrink-0" /> Support for Incurable Diseases Relief
+                <CheckCircle2 size={15} className="text-emerald-500 shrink-0" /> Support for Critical Diseases Relief
               </li>
             </ul>
           </div>
@@ -174,41 +160,40 @@ export default function SupportUsPage() {
             <div className="w-14 h-14 rounded-2xl bg-sky-500/10 text-sky-600 flex items-center justify-center border border-sky-500/20">
               <Users size={28} />
             </div>
-            <h3 className="text-xl font-serif font-bold text-navy-950">
-              3. जनकल्याण (Public Welfare & Future Projects)
+            <h3 className="text-xl font-bold text-navy-950">
+              3. Social Welfare &amp; Future Projects
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Support upcoming social projects for Orphanages (अनाथालय), Old Age Homes (वृद्धाश्रम), and Cow Shelters (गौशाला).
+              Support upcoming social projects for Orphanages, Senior Citizen Care Homes, and Animal Welfare Shelters.
             </p>
             <ul className="space-y-2 text-xs text-slate-700 pt-2">
               <li className="flex items-center gap-2">
-                <CheckCircle2 size={15} className="text-sky-500 shrink-0" /> Orphanage & Senior Citizen Care
+                <CheckCircle2 size={15} className="text-sky-500 shrink-0" /> Orphanage &amp; Senior Citizen Care
               </li>
               <li className="flex items-center gap-2">
-                <CheckCircle2 size={15} className="text-sky-500 shrink-0" /> Bovine Welfare (Gaushala) Support
+                <CheckCircle2 size={15} className="text-sky-500 shrink-0" /> Animal Welfare &amp; Cow Shelter Support
               </li>
             </ul>
           </div>
 
         </div>
 
-
         {/* --- BANK ACCOUNT DETAILS & UPI QR CODE CONTAINER --- */}
         <div className="bg-slate-50/70 rounded-3xl shadow-md border border-slate-200 p-6 sm:p-10 lg:p-12 space-y-8 max-w-5xl mx-auto">
 
           <div className="text-center space-y-2">
             <span className="text-xs text-slate-500 font-bold uppercase tracking-widest">Official Direct Donation Channels</span>
-            <h3 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-slate-900">
-              बैंक खाते का विवरण (Bank Account Details) & Instant UPI Scan
+            <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900">
+              Bank Account Details &amp; Instant UPI Scan
             </h3>
             <p className="text-slate-600 text-xs sm:text-sm">
-              All donations made to {societyData.name} are directly utilized for educational & welfare projects in Jharkhand.
+              All donations made to {societyData.name} are directly utilized for educational &amp; welfare projects in Jharkhand.
             </p>
           </div>
 
           <div className="grid lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
 
-            {/* Bank Details Table Card (Clean White) */}
+            {/* Bank Details Table Card */}
             <div className="lg:col-span-7 bg-white text-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 space-y-4 text-xs sm:text-sm shadow-md flex flex-col justify-between">
               <div>
                 <div className="border-b border-slate-100 pb-3 flex items-center justify-between">
@@ -222,27 +207,27 @@ export default function SupportUsPage() {
 
                 <div className="space-y-3 pt-3 text-xs sm:text-sm">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-                    <span className="text-slate-500 font-medium">खाता धारक का नाम (Account Name):</span>
+                    <span className="text-slate-500 font-medium">Account Name:</span>
                     <span className="font-bold text-slate-900 text-sm sm:text-base">{bank.accountName}</span>
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-                    <span className="text-slate-500 font-medium">बैंक का नाम (Bank Name):</span>
+                    <span className="text-slate-500 font-medium">Bank Name:</span>
                     <span className="font-semibold text-slate-800">{bank.bankName}</span>
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-                    <span className="text-slate-500 font-medium">खाता संख्या (Account Number):</span>
+                    <span className="text-slate-500 font-medium">Account Number:</span>
                     <span className="font-mono font-bold text-slate-900 text-base">{bank.accountNumber}</span>
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-                    <span className="text-slate-500 font-medium">आईएफएससी कोड (IFSC Code):</span>
+                    <span className="text-slate-500 font-medium">IFSC Code:</span>
                     <span className="font-mono font-bold text-slate-900">{bank.ifscCode}</span>
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-slate-500 font-medium">शाखा (Branch):</span>
+                    <span className="text-slate-500 font-medium">Branch:</span>
                     <span className="font-medium text-slate-800">{bank.branch}</span>
                   </div>
                 </div>
@@ -259,13 +244,13 @@ export default function SupportUsPage() {
               </div>
             </div>
 
-            {/* UPI QR Code Scanner Container Card (Clean White) */}
+            {/* UPI QR Code Scanner Container Card */}
             <div className="lg:col-span-5 bg-white text-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 text-center space-y-4 shadow-md flex flex-col justify-between">
               <div className="space-y-1">
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold uppercase tracking-wider border border-slate-200">
-                  <QrCode size={13} className="text-slate-600" /> Mobile UPI Scan & Pay
+                  <QrCode size={13} className="text-slate-600" /> Mobile UPI Scan &amp; Pay
                 </div>
-                <h4 className="font-serif font-bold text-lg sm:text-xl text-slate-900">Instant UPI Donation</h4>
+                <h4 className="font-bold text-lg sm:text-xl text-slate-900">Instant UPI Donation</h4>
                 <p className="text-xs text-slate-500">Scan using GPay, PhonePe, Paytm, BHIM or any UPI app</p>
               </div>
 
@@ -297,4 +282,3 @@ export default function SupportUsPage() {
     </div>
   );
 }
-

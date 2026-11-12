@@ -62,13 +62,12 @@ export default {
         darkText: '#111827',
       },
       fontFamily: {
-        sans: ['"Montserrat"', '"Noto Serif Devanagari"', 'sans-serif'],
-        serif: ['"Montserrat"', '"Noto Serif Devanagari"', 'sans-serif'],
+        sans: ['"Montserrat"', 'sans-serif'],
+        serif: ['"Montserrat"', 'sans-serif'],
         display: ['"Montserrat"', 'sans-serif'],
-        heading: ['"Montserrat"', '"Noto Serif Devanagari"', 'sans-serif'],
+        heading: ['"Montserrat"', 'sans-serif'],
         poppins: ['"Montserrat"', 'sans-serif'],
         montserrat: ['"Montserrat"', 'sans-serif'],
-        hindi: ['"Noto Serif Devanagari"', '"Montserrat"', 'serif'],
       },
       borderRadius: {
         'xl': '16px',

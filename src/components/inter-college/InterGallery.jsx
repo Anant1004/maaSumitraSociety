@@ -62,7 +62,7 @@ export default function InterGallery() {
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-[#161F4C] border border-blue-200 text-xs font-bold uppercase tracking-wider">
             <Camera size={14} className="text-[#161F4C]" />
-            <span>Campus Gallery (इंटर कॉलेज छायाचित्र)</span>
+            <span>Campus Gallery</span>
           </div>
           <h2 className="text-2xl sm:text-4xl font-serif font-extrabold text-slate-900 tracking-tight">
             Life at Chhotanagpur Inter College

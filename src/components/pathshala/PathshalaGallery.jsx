@@ -62,7 +62,7 @@ export default function PathshalaGallery() {
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-[#047857] border border-emerald-300 text-xs font-bold uppercase tracking-wider">
             <Camera size={14} className="text-[#047857]" />
-            <span>Pathshala Gallery (पाठशाला छायाचित्र)</span>
+            <span>Pathshala Gallery</span>
           </div>
           <h2 className="text-2xl sm:text-4xl font-serif font-extrabold text-slate-900 tracking-tight">
             Moments of Joy &amp; Learning at Pathshala

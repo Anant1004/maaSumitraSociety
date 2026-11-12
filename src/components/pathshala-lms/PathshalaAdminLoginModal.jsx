@@ -103,7 +103,7 @@ export default function PathshalaAdminLoginModal({ isOpen, onClose }) {
         </form>
 
         <div className="mt-5 text-center text-xs text-slate-400">
-          Manju Aryan Educational & Welfare Society • माँ सुमित्रा की पाठशाला
+          Manju Aryan Educational & Welfare Society • Maa Sumitra Ki Pathshala
         </div>
       </div>
     </div>
