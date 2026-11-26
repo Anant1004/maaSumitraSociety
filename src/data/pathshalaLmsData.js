@@ -89,7 +89,7 @@ export const pathshalaLmsData = {
       duration: "12 Months (Comprehensive)",
       studentsCount: "1,240 Enrolled",
       rating: "4.9/5",
-      image: "/assets/img/school_building.jpeg",
+      image: "",
       desc: "Comprehensive GS Foundation covering Prelims and Mains syllabus, Jharkhand Special State GK, CSAT, essay structuring, and regular mock tests tailored for civil service aspirants.",
       syllabus: [
         "Indian History, Culture & National Movement",
@@ -131,7 +131,7 @@ export const pathshalaLmsData = {
       duration: "6 Months Intensive",
       studentsCount: "1,980 Enrolled",
       rating: "4.9/5",
-      image: "/assets/img/school_building.jpeg",
+      image: "",
       desc: "Complete preparation for Central and State government examinations featuring speed math shortcuts, logical reasoning, general studies, and full-length computer-based mock tests.",
       syllabus: [
         "Quantitative Aptitude: Arithmetic & Advanced Math",

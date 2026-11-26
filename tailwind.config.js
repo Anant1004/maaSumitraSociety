@@ -68,6 +68,7 @@ export default {
         heading: ['"Montserrat"', 'sans-serif'],
         poppins: ['"Montserrat"', 'sans-serif'],
         montserrat: ['"Montserrat"', 'sans-serif'],
+        cursive: ['"Dancing Script"', '"Great Vibes"', 'cursive'],
       },
       borderRadius: {
         'xl': '16px',

@@ -46,9 +46,6 @@ export default function SecretaryMessageSection() {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200/80 pb-4 pt-2">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-blue-50 text-[#161F4C] border border-blue-200 text-xs font-bold uppercase tracking-wider">
-              <span>Manju Aryan Educational &amp; Welfare Society</span>
-            </div>
             <motion.h2
               initial="hidden"
               animate="visible"
@@ -93,11 +90,11 @@ export default function SecretaryMessageSection() {
                     <h3 className="font-extrabold text-xl sm:text-2xl text-white">
                       {secretaryMessage.author}
                     </h3>
-                    <p className="text-[17px] text-red-700 font-semibold uppercase tracking-wider">
-                      {secretaryMessage.organization}
+                    <p className="text-[17px] text-yellow-400 font-extrabold uppercase tracking-wider">
+                      {secretaryMessage.designation}
                     </p>
                     <p className="text-[11px] text-slate-300 font-sans pt-0.5">
-                      Social Reformer &amp; Managing Trustee
+                      {secretaryMessage.organization}
                     </p>
                   </div>
                 </div>

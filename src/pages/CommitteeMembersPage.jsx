@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
-  Users, Award, ShieldCheck, CheckCircle2, BookOpen, Heart,
+  Users, User, Award, ShieldCheck, CheckCircle2, BookOpen, Heart,
   Phone, Mail, MapPin, Building2, Scale, FileText, ChevronRight,
   GraduationCap, Sparkles, UserCheck, Briefcase, Eye, ArrowRight
 } from 'lucide-react';
@@ -29,6 +29,8 @@ export default function CommitteeMembersPage() {
     ],
     coreLeadershipTitle: "Key Office Bearers & Leadership",
     coreLeadershipSubtitle: "Visionary leaders guiding our educational network, social welfare missions, and community empowerment initiatives.",
+    membersTitle: "Executive Committee Members",
+    membersSubtitle: "Dedicated committee members actively supporting institutional governance, educational expansion, and community empowerment.",
     execCommitteeTitle: "Executive Committee & Board Members",
     execCommitteeSubtitle: "Dedicated trustees and council leaders ensuring ethical governance, statutory compliance, and administrative excellence.",
     subCommitteesTitle: "Specialized Sub-Committees & Advisory Wings",
@@ -49,25 +51,119 @@ export default function CommitteeMembersPage() {
       badgeColor: "bg-emerald-500/15 text-emerald-800 border-emerald-500/30"
     },
     {
-      name: "Manish kumar Rishi",
+      name: "Manish Kumar Rishi",
       designation: "Director",
       role: "DIRECTOR",
       image: "/Mkrishi.jpeg",
       badgeColor: "bg-emerald-600/15 text-emerald-800 border-emerald-600/30"
     },
+  ];
+
+  // 2. Society Members (Blank placeholder cards ready for member profiles)
+  const generalMembers = [
     {
       name: "Akhilanand Prasad",
       designation: "President",
-      role: "CHAIRMAN",
       image: "/akhilanadprasad.jpeg",
-      badgeColor: "bg-amber-500/15 text-amber-800 border-amber-500/30"
+    },
+    {
+      name: "Deepak Kumar Thakur",
+      designation: "Vice-President",
+      image: "",
     },
     {
       name: "Dhaneshwar Kumar Thakur",
       designation: "Secretary",
-      role: "SECRETARY",
       image: "/dhaneswarthakur.jpeg",
-      badgeColor: "bg-blue-500/15 text-blue-800 border-blue-500/30"
+    },
+    {
+      name: "ANY NAME",
+      designation: "Treasurer",
+      image: "",
+    },
+    {
+      name: "ANY NAME",
+      designation: "Members",
+      image: "",
+    },
+    {
+      name: "ANY NAME",
+      designation: "Members",
+      image: "",
+    },
+    {
+      name: "ANY NAME",
+      designation: "Members",
+      image: "",
+    }
+  ];
+
+  // 3. Categorized Society Membership Sections
+  const memberCategories = [
+    {
+      id: "general-members",
+      title: "General Members",
+      subtitle: "Dedicated general body members actively supporting society initiatives, public events, and community development.",
+      members: [
+        { name: "ANY NAME", designation: "General Member", image: "" },
+        { name: "ANY NAME", designation: "General Member", image: "" },
+        { name: "ANY NAME", designation: "General Member", image: "" },
+        { name: "ANY NAME", designation: "General Member", image: "" }
+      ]
+    },
+    {
+      id: "special-members",
+      title: "Special Members",
+      subtitle: "Distinguished professionals and advisors offering technical expertise and guidance for specialized society projects.",
+      members: [
+        { name: "ANY NAME", designation: "Special Member", image: "" },
+        { name: "ANY NAME", designation: "Special Member", image: "" },
+        { name: "ANY NAME", designation: "Special Member", image: "" },
+        { name: "ANY NAME", designation: "Special Member", image: "" }
+      ]
+    },
+    {
+      id: "donor-members",
+      title: "Donor Members",
+      subtitle: "Generous philanthropic benefactors contributing to student scholarship programs, academic infrastructure, and community aid.",
+      members: [
+        { name: "ANY NAME", designation: "Donor Member", image: "" },
+        { name: "ANY NAME", designation: "Donor Member", image: "" },
+        { name: "ANY NAME", designation: "Donor Member", image: "" },
+        { name: "ANY NAME", designation: "Donor Member", image: "" }
+      ]
+    },
+    {
+      id: "special-invitee-members",
+      title: "Special Invitee Members ",
+      subtitle: "Eminent community leaders and veteran academicians invited to advise on key organizational and institutional decisions.",
+      members: [
+        { name: "ANY NAME", designation: "Special Invitee Member", image: "" },
+        { name: "ANY NAME", designation: "Special Invitee Member", image: "" },
+        { name: "ANY NAME", designation: "Special Invitee Member", image: "" }
+      ]
+    },
+    {
+      id: "founder-members",
+      title: "Founder Members ",
+      subtitle: "Founding stewards who laid the organizational principles, registered mandate, and institutional foundation of the society.",
+      members: [
+        { name: "ANY NAME", designation: "Founder Member", image: "" },
+        { name: "ANY NAME", designation: "Founder Member", image: "" },
+        { name: "ANY NAME", designation: "Founder Member", image: "" },
+        { name: "ANY NAME", designation: "Founder Member", image: "" }
+      ]
+    },
+    {
+      id: "patron-members",
+      title: "Patron Members",
+      subtitle: "Respected institutional patrons ensuring moral integrity, governance standards, and long-term societal impact.",
+      members: [
+        { name: "ANY NAME", designation: "Patron Member", image: "" },
+        { name: "ANY NAME", designation: "Patron Member", image: "" },
+        { name: "ANY NAME", designation: "Patron Member", image: "" },
+        { name: "ANY NAME", designation: "Patron Member", image: "" }
+      ]
     }
   ];
 
@@ -209,14 +305,11 @@ export default function CommitteeMembersPage() {
 
       {/* 2. Official Registration Banner (Highlighting Bold Registration Credentials) */}
 
-      {/* 3. Core Leadership / Key Office Bearers (Cards Centered) */}
+      {/* 3. Core Leadership / Key Office Bearers (Cards Centered & Expanded) */}
       <section className="py-16 sm:py-20 bg-slate-50 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
 
           <div className="text-center max-w-3xl mx-auto space-y-3">
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-500/15 text-slate-900 text-xs font-bold uppercase tracking-wider border border-amber-500/30">
-              <Award size={14} className="text-amber-600" /> Key Office Bearers
-            </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#030C1B] tracking-tight text-center">
               {activeContent.coreLeadershipTitle}
             </h2>
@@ -225,7 +318,7 @@ export default function CommitteeMembersPage() {
             </p>
           </div>
 
-          <div className="flex flex-wrap justify-center items-stretch gap-6 sm:gap-8 max-w-7xl mx-auto">
+          <div className="flex flex-wrap justify-center items-stretch gap-6 sm:gap-8 max-w-[1440px] mx-auto">
             {coreOfficeBearers.map((leader, idx) => (
               <motion.div
                 key={idx}
@@ -233,37 +326,37 @@ export default function CommitteeMembersPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.15 }}
-                className="w-full sm:w-[calc(50%-1.25rem)] lg:w-[calc(25%-1.5rem)] min-w-[260px] max-w-[320px] bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-xl hover:shadow-2xl hover:border-amber-400/60 transition-all flex flex-col items-center justify-between text-center group relative overflow-hidden"
+                className="w-full sm:w-[calc(50%-1.25rem)] lg:w-[calc(25%-1.5rem)] min-w-[280px] max-w-[360px] bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xl hover:shadow-2xl hover:border-amber-400/60 transition-all flex flex-col items-center justify-between text-center group relative overflow-hidden"
               >
                 <div className="w-full space-y-4 flex flex-col items-center text-center">
-                  {/* Photo & Badge */}
+                  {/* Photo - Clean Portrait without top badge */}
                   <div className="relative w-full flex justify-center items-center">
-                    <div className="w-full h-72 sm:h-80 rounded-2xl overflow-hidden bg-slate-100 border-2 border-slate-200 group-hover:border-amber-400 transition-colors shadow-inner flex items-center justify-center">
-                      <img
-                        src={leader.image}
-                        alt={leader.name}
-                        className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                        onError={(e) => {
-                          e.target.onerror = null;
-                          e.target.src = '/profileHero1.jpg';
-                        }}
-                      />
-                    </div>
-                    <div className="absolute top-3 left-1/2 -translate-x-1/2 w-full px-2 flex justify-center pointer-events-none">
-                      <span className={`inline-flex items-center justify-center gap-1 px-3 py-1 rounded-full text-[11px] sm:text-xs font-extrabold uppercase tracking-wider border backdrop-blur-md shadow-md text-center max-w-[95%] truncate ${leader.badgeColor}`}>
-                        <ShieldCheck size={13} className="shrink-0" />
-                        <span className="truncate">{leader.designation}</span>
-                      </span>
+                    <div className="w-full h-80 sm:h-88 rounded-2xl overflow-hidden bg-slate-100 border-2 border-slate-200 group-hover:border-amber-400 transition-colors shadow-inner flex items-center justify-center">
+                      {leader.image ? (
+                        <img
+                          src={leader.image}
+                          alt={leader.name}
+                          className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                          onError={(e) => {
+                            e.target.onerror = null;
+                            e.target.src = '/profileHero1.jpg';
+                          }}
+                        />
+                      ) : (
+                        <div className="flex flex-col items-center justify-center w-full h-full text-slate-300 bg-gradient-to-b from-slate-50 to-slate-100 p-6">
+                          <User size={64} className="stroke-1 text-slate-300 group-hover:text-amber-500 transition-colors" />
+                        </div>
+                      )}
                     </div>
                   </div>
 
                   {/* Leader Info - Middle Centered */}
-                  <div className="space-y-1.5 text-center flex flex-col items-center justify-center w-full pt-1">
+                  <div className="space-y-1.5 text-center flex flex-col items-center justify-center w-full pt-2">
                     <h3 className="font-extrabold text-xl sm:text-2xl text-[#030C1B] leading-tight text-center">
                       {leader.name}
                     </h3>
-                    <p className="text-xs font-bold text-amber-700 tracking-wider uppercase text-center">
-                      {leader.role}
+                    <p className="text-xs sm:text-sm font-bold text-amber-700 tracking-wider uppercase text-center">
+                      {leader.designation}
                     </p>
                   </div>
                 </div>
@@ -274,8 +367,141 @@ export default function CommitteeMembersPage() {
         </div>
       </section>
 
+      {/* 4. Members Section (Same UI, Heading Members, Blank Placeholder Cards) */}
+      <section className="py-16 sm:py-20 bg-white relative overflow-hidden border-t border-slate-200">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+
+          <div className="text-center max-w-3xl mx-auto space-y-3">
+            {/* <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-500/15 text-slate-900 text-xs font-bold uppercase tracking-wider border border-amber-500/30">
+              <Users size={14} className="text-amber-600" /> Committee Members
+            </div> */}
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#030C1B] tracking-tight text-center">
+              {activeContent.membersTitle}
+            </h2>
+            <p className="text-slate-600 text-sm sm:text-base leading-relaxed text-center">
+              {activeContent.membersSubtitle}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap justify-center items-stretch gap-6 sm:gap-8 max-w-[1440px] mx-auto">
+            {generalMembers.map((member, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: idx * 0.15 }}
+                className="w-full sm:w-[calc(50%-1.25rem)] lg:w-[calc(25%-1.5rem)] min-w-[280px] max-w-[360px] bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xl hover:shadow-2xl hover:border-amber-400/60 transition-all flex flex-col items-center justify-between text-center group relative overflow-hidden"
+              >
+                <div className="w-full space-y-4 flex flex-col items-center text-center">
+                  {/* Photo - Clean Portrait Placeholder */}
+                  <div className="relative w-full flex justify-center items-center">
+                    <div className="w-full h-80 sm:h-88 rounded-2xl overflow-hidden bg-slate-100 border-2 border-slate-200 group-hover:border-amber-400 transition-colors shadow-inner flex items-center justify-center">
+                      {member.image ? (
+                        <img
+                          src={member.image}
+                          alt={member.name || "Member"}
+                          className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                          onError={(e) => {
+                            e.target.onerror = null;
+                            e.target.src = '/profileHero1.jpg';
+                          }}
+                        />
+                      ) : (
+                        <div className="flex flex-col items-center justify-center w-full h-full text-slate-300 bg-gradient-to-b from-slate-50 to-slate-100 p-6">
+                          <User size={64} className="stroke-1 text-slate-300 group-hover:text-amber-500 transition-colors" />
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Member Info - Middle Centered */}
+                  <div className="space-y-1.5 text-center flex flex-col items-center justify-center w-full pt-2">
+                    <h3 className="font-extrabold text-xl sm:text-2xl text-[#030C1B] leading-tight text-center min-h-[1.75rem]">
+                      {member.name || "Member Name"}
+                    </h3>
+                    <p className="text-xs sm:text-sm font-bold text-amber-700 tracking-wider uppercase text-center min-h-[1.25rem]">
+                      {member.designation || "Member"}
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
+      {/* 5. Additional Categorized Member Sections */}
+      {memberCategories.map((category, catIdx) => (
+        <section
+          key={category.id}
+          id={category.id}
+          className={`py-16 sm:py-20 relative overflow-hidden border-t border-slate-200 ${
+            catIdx % 2 === 0 ? 'bg-slate-50' : 'bg-white'
+          }`}
+        >
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <div className="text-center max-w-3xl mx-auto space-y-3">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#030C1B] tracking-tight text-center">
+                {category.title}
+              </h2>
+              <p className="text-slate-600 text-sm sm:text-base leading-relaxed text-center">
+                {category.subtitle}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap justify-center items-stretch gap-6 sm:gap-8 max-w-[1440px] mx-auto">
+              {category.members.map((member, idx) => (
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: idx * 0.1 }}
+                  className="w-full sm:w-[calc(50%-1.25rem)] lg:w-[calc(25%-1.5rem)] min-w-[280px] max-w-[360px] bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xl hover:shadow-2xl hover:border-amber-400/60 transition-all flex flex-col items-center justify-between text-center group relative overflow-hidden"
+                >
+                  <div className="w-full space-y-4 flex flex-col items-center text-center">
+                    {/* Photo - Clean Portrait Placeholder */}
+                    <div className="relative w-full flex justify-center items-center">
+                      <div className="w-full h-80 sm:h-88 rounded-2xl overflow-hidden bg-slate-100 border-2 border-slate-200 group-hover:border-amber-400 transition-colors shadow-inner flex items-center justify-center">
+                        {member.image ? (
+                          <img
+                            src={member.image}
+                            alt={member.name || "Member"}
+                            className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                            onError={(e) => {
+                              e.target.onerror = null;
+                              e.target.src = '/profileHero1.jpg';
+                            }}
+                          />
+                        ) : (
+                          <div className="flex flex-col items-center justify-center w-full h-full text-slate-300 bg-gradient-to-b from-slate-50 to-slate-100 p-6">
+                            <User size={64} className="stroke-1 text-slate-300 group-hover:text-amber-500 transition-colors" />
+                          </div>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Member Info - Middle Centered */}
+                    <div className="space-y-1.5 text-center flex flex-col items-center justify-center w-full pt-2">
+                      <h3 className="font-extrabold text-xl sm:text-2xl text-[#030C1B] leading-tight text-center min-h-[1.75rem]">
+                        {member.name || "ANY NAME"}
+                      </h3>
+                      <p className="text-xs sm:text-sm font-bold text-amber-700 tracking-wider uppercase text-center min-h-[1.25rem]">
+                        {member.designation}
+                      </p>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+      ))}
+
       {/* 4. Executive Committee & Board of Trustees (Portfolio Grid) */}
-      <section className="py-16 sm:py-20 bg-white border-t border-slate-200">
+      {/* <section className="py-16 sm:py-20 bg-white border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
 
           <div className="text-center max-w-3xl mx-auto space-y-3">
@@ -327,10 +553,10 @@ export default function CommitteeMembersPage() {
           </div>
 
         </div>
-      </section>
+      </section> */}
 
       {/* 5. Specialized Governance Sub-Committees */}
-      <section className="py-16 sm:py-20 bg-slate-100/70 border-t border-slate-200">
+      {/* <section className="py-16 sm:py-20 bg-slate-100/70 border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
 
           <div className="text-center max-w-3xl mx-auto space-y-3">
@@ -382,10 +608,10 @@ export default function CommitteeMembersPage() {
           </div>
 
         </div>
-      </section>
+      </section> */}
 
       {/* 6. Core Governance Principles */}
-      <section className="py-16 sm:py-20 bg-white border-t border-slate-200">
+      {/* <section className="py-16 sm:py-20 bg-white border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
 
           <div className="text-center max-w-3xl mx-auto space-y-3">
@@ -423,15 +649,11 @@ export default function CommitteeMembersPage() {
           </div>
 
         </div>
-      </section>
+      </section> */}
 
       {/* 7. Call To Action (Contact / Vision) */}
       <section className="bg-gradient-to-br from-[#07132B] via-[#030C1B] to-[#0A1633] text-white py-16 px-4 border-t border-white/10 relative overflow-hidden">
         <div className="max-w-5xl mx-auto text-center space-y-6 relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold uppercase tracking-wider border border-amber-400/30">
-            <Mail size={14} /> <span>Society Secretariat Desk</span>
-          </div>
-
           <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
             {activeContent.ctaTitle}
           </h2>

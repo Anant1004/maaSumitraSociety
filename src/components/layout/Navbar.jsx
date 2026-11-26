@@ -188,7 +188,7 @@ export default function Navbar({
           ) : (
             <div className="flex items-center gap-2">
               <span className="bg-[#B91C1C] text-white font-bold px-2 py-0.5 rounded text-[11px] sm:text-xs uppercase tracking-wider flex items-center gap-1 shrink-0">
-                <Bell size={11} /> Reg. Society • 13
+                <Bell size={11} /> Regd. No - 13
               </span>
               <p className="truncate text-slate-300 text-xs hidden sm:block">
                 <span className="text-amber-300 font-semibold">Year: 2007-08</span>
@@ -273,70 +273,70 @@ export default function Navbar({
 
       {/* 2. Main Institutional Branding Header (White Background) */}
       <div className="w-full bg-white relative z-30 border-b border-slate-100 shadow-sm">
-        <div className="max-w-8xl mx-auto px-3 sm:px-6 lg:px-8 py-2 sm:py-2.5">
+        <div className="max-w-8xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3.5">
           <div className="flex items-center justify-between gap-2 sm:gap-4">
 
             {/* Dynamic Branding Header: Degree College vs Inter College vs Pathshala vs Society */}
             {isDegreeCollege ? (
-              <Link to="/degree-college" className="flex items-center gap-2.5 sm:gap-4 min-w-0 flex-1 group">
+              <Link to="/degree-college" className="flex items-center gap-3 sm:gap-4 md:gap-5 min-w-0 flex-1 group">
                 <img
                   src="/degree-clg.png"
                   alt="Maa Sumitra Thakur Degree College"
-                  className="w-11 h-11 sm:w-14 sm:h-14 lg:w-16 lg:h-16 shrink-0 object-contain transition-transform group-hover:scale-105"
+                  className="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 xl:w-28 xl:h-28 shrink-0 object-contain transition-transform group-hover:scale-105"
                 />
                 <div className="flex flex-col min-w-0">
-                  <span className="text-xs sm:text-base md:text-lg lg:text-xl xl:text-2xl font-extrabold text-[#990000] leading-tight font-serif tracking-tight truncate sm:whitespace-normal">
+                  <span className="text-sm sm:text-lg md:text-xl lg:text-2xl xl:text-3xl font-extrabold text-[#990000] leading-tight font-serif tracking-tight truncate sm:whitespace-normal">
                     Maa Sumitra Thakur Degree College
                   </span>
-                  <span className="text-[10px] sm:text-xs lg:text-[13px] font-semibold text-slate-600 tracking-wide truncate sm:whitespace-normal">
+                  <span className="text-[11px] sm:text-xs md:text-sm lg:text-[15px] font-semibold text-slate-600 tracking-wide truncate sm:whitespace-normal pt-0.5">
                     Dugda, Bokaro (Jharkhand) • Affiliated to BBMKU • Est. by MAEWS
                   </span>
                 </div>
               </Link>
             ) : isInterCollege ? (
-              <Link to="/inter-college" className="flex items-center gap-2.5 sm:gap-4 min-w-0 flex-1 group">
+              <Link to="/inter-college" className="flex items-center gap-3 sm:gap-4 md:gap-5 min-w-0 flex-1 group">
                 <img
                   src="/CN-logo.png"
                   alt="Chhotanagpur Inter College"
-                  className="w-11 h-11 sm:w-14 sm:h-14 lg:w-16 lg:h-16 shrink-0 object-contain transition-transform group-hover:scale-105"
+                  className="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 xl:w-28 xl:h-28 shrink-0 object-contain transition-transform group-hover:scale-105"
                 />
                 <div className="flex flex-col min-w-0">
-                  <span className="text-xs sm:text-base md:text-lg lg:text-xl xl:text-2xl font-extrabold text-[#161F4C] leading-tight font-serif tracking-tight truncate sm:whitespace-normal">
+                  <span className="text-sm sm:text-lg md:text-xl lg:text-2xl xl:text-3xl font-extrabold text-[#161F4C] leading-tight font-serif tracking-tight truncate sm:whitespace-normal">
                     Chhotanagpur Inter College
                   </span>
-                  <span className="text-[10px] sm:text-xs lg:text-[13px] font-semibold text-slate-600 tracking-wide truncate sm:whitespace-normal">
+                  <span className="text-[11px] sm:text-xs md:text-sm lg:text-[15px] font-semibold text-slate-600 tracking-wide truncate sm:whitespace-normal pt-0.5">
                     Dugda, Bokaro (Jharkhand) • Recognized by JAC Ranchi • Code: CNIC-BK
                   </span>
                 </div>
               </Link>
             ) : isPathshala ? (
-              <Link to="/institution/maa-sumitra-ki-pathshala" className="flex items-center gap-2.5 sm:gap-4 min-w-0 flex-1 group">
+              <Link to="/institution/maa-sumitra-ki-pathshala" className="flex items-center gap-3 sm:gap-4 md:gap-5 min-w-0 flex-1 group">
                 <img
                   src="/paathshala.jpeg"
                   alt="Maa Sumitra Ki Pathshala"
-                  className="w-11 h-11 sm:w-14 sm:h-14 lg:w-16 lg:h-16 shrink-0 object-contain transition-transform group-hover:scale-105"
+                  className="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 xl:w-28 xl:h-28 shrink-0 object-contain transition-transform group-hover:scale-105"
                 />
                 <div className="flex flex-col min-w-0">
-                  <span className="text-xs sm:text-base md:text-lg lg:text-xl xl:text-2xl font-extrabold text-[#047857] leading-tight font-serif tracking-tight truncate sm:whitespace-normal">
+                  <span className="text-sm sm:text-lg md:text-xl lg:text-2xl xl:text-3xl font-extrabold text-[#047857] leading-tight font-serif tracking-tight truncate sm:whitespace-normal">
                     Maa Sumitra Ki Pathshala
                   </span>
-                  <span className="text-[10px] sm:text-xs lg:text-[13px] font-semibold text-slate-600 tracking-wide truncate sm:whitespace-normal">
+                  <span className="text-[11px] sm:text-xs md:text-sm lg:text-[15px] font-semibold text-slate-600 tracking-wide truncate sm:whitespace-normal pt-0.5">
                     Bokaro (Jharkhand) • Smart Digital &amp; Primary Education Center
                   </span>
                 </div>
               </Link>
             ) : (
-              <Link to="/" className="flex items-center gap-2.5 sm:gap-4 min-w-0 flex-1 group">
+              <Link to="/" className="flex items-center gap-3 sm:gap-4 md:gap-5 min-w-0 flex-1 group">
                 <img
-                  src="/CN-logo.png"
+                  src="/societyLogo.jpeg"
                   alt="Manju Aryan Educational and Welfare Society"
-                  className="w-11 h-11 sm:w-14 sm:h-14 lg:w-16 lg:h-16 shrink-0 object-contain transition-transform group-hover:scale-105"
+                  className="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 xl:w-28 xl:h-28 shrink-0 object-contain transition-transform group-hover:scale-105"
                 />
                 <div className="flex flex-col min-w-0">
-                  <span className="text-xs sm:text-base md:text-lg lg:text-xl xl:text-2xl font-extrabold text-[#990000] leading-tight font-serif tracking-tight truncate sm:whitespace-normal">
+                  <span className="text-sm sm:text-lg md:text-xl lg:text-2xl xl:text-3xl font-extrabold text-[#990000] leading-tight font-serif tracking-tight truncate sm:whitespace-normal">
                     Manju Aryan Educational and Welfare Society
                   </span>
-                  <span className="text-[10px] sm:text-xs lg:text-[13px] font-semibold text-slate-600 tracking-wide truncate sm:whitespace-normal">
+                  <span className="text-[11px] sm:text-xs md:text-sm lg:text-[15px] font-semibold text-slate-600 tracking-wide truncate sm:whitespace-normal pt-0.5">
                     Reg. No. 13 (2007-08)
                   </span>
                 </div>

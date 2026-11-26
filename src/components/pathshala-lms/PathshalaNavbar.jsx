@@ -2,8 +2,9 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   Landmark, GraduationCap, Award, BookOpen, 
-  Globe, Home, Info, Phone, LogIn, Shield, Menu, X, ArrowRight, ChevronDown
+  Globe, Home, Info, Phone, LogIn, Shield, Menu, X, ArrowRight, ChevronDown, Languages
 } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
 import { pathshalaLmsData } from '../../data/pathshalaLmsData';
 
 export default function PathshalaNavbar({
@@ -13,8 +14,7 @@ export default function PathshalaNavbar({
   onOpenAdminModal
 }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [currentLang, setCurrentLang] = useState('English');
-  const [isLangDropdownOpen, setIsLangDropdownOpen] = useState(false);
+  const { lang, setLang } = useLanguage();
   const [isInstitutionsOpen, setIsInstitutionsOpen] = useState(false);
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
@@ -28,7 +28,7 @@ export default function PathshalaNavbar({
   return (
     <header className="w-full relative z-40">
       {/* 0. Top Society Institutional Bridge Bar */}
-      <div className="bg-[#081120] text-slate-200 text-xs py-2 px-4 sm:px-8 border-b border-white/10 flex items-center justify-between gap-3 flex-wrap">
+      {/* <div className="bg-[#081120] text-slate-200 text-xs py-2 px-4 sm:px-8 border-b border-white/10 flex items-center justify-between gap-3 flex-wrap">
         <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
           <span className="font-semibold text-slate-300 flex items-center gap-1.5">
             <Landmark size={13} className="text-amber-400" />
@@ -64,14 +64,14 @@ export default function PathshalaNavbar({
         >
           <span>← Society Portal</span>
         </Link>
-      </div>
+      </div> */}
 
       {/* 1. Official Government Top Bar */}
       <div className="bg-[#0f432b] text-white py-1.5 px-4 sm:px-8 border-b border-white/10">
         <div className="max-w-7xl mx-auto flex items-center justify-between text-xs sm:text-[13px]">
           <div className="flex items-center gap-2.5 font-semibold tracking-wide">
             <img
-              src="/assets/img/stumbh.png"
+              src="/assets/img"
               alt="Gov Seal"
               className="h-5 w-auto brightness-0 invert"
               onError={(e) => {
@@ -82,37 +82,37 @@ export default function PathshalaNavbar({
             <span>{pathshalaLmsData.portalInfo.district}</span>
           </div>
 
-          <div className="relative">
-            <button
-              onClick={() => setIsLangDropdownOpen(!isLangDropdownOpen)}
-              className="flex items-center gap-1.5 font-semibold text-white/95 hover:text-white transition-colors cursor-pointer bg-transparent border-0 p-0 text-xs sm:text-[13px]"
-            >
-              <Globe size={14} />
-              <span>{currentLang}</span>
-            </button>
-
-            {isLangDropdownOpen && (
-              <div className="absolute right-0 top-full mt-1.5 bg-white text-slate-800 shadow-xl rounded-lg py-1 z-50 text-xs w-28 border border-slate-200">
-                <button
-                  onClick={() => {
-                    setCurrentLang('English');
-                    setIsLangDropdownOpen(false);
-                  }}
-                  className={`w-full text-left px-3 py-1.5 hover:bg-emerald-50 ${currentLang === 'English' ? 'font-bold text-emerald-700 bg-emerald-50' : ''}`}
-                >
-                  English
-                </button>
-                <button
-                  onClick={() => {
-                    setCurrentLang('Hindi');
-                    setIsLangDropdownOpen(false);
-                  }}
-                  className={`w-full text-left px-3 py-1.5 hover:bg-emerald-50 ${currentLang === 'Hindi' ? 'font-bold text-emerald-700 bg-emerald-50' : ''}`}
-                >
-                  Hindi
-                </button>
-              </div>
-            )}
+          {/* Google Translate & Language Switcher in Header (Saved to LocalStorage) */}
+          <div className="flex items-center gap-1.5 pl-2 border-l border-white/20">
+            <div className="flex items-center gap-1 text-[11px] text-amber-300 font-semibold hidden xs:flex">
+              <Languages size={13} className="text-amber-400 shrink-0" />
+            </div>
+            <div className="inline-flex items-center bg-white/10 p-0.5 rounded-full border border-white/20 text-[11px] font-bold">
+              <button
+                type="button"
+                onClick={() => setLang('hi')}
+                className={`px-2.5 py-0.5 rounded-full transition-all cursor-pointer flex items-center gap-1 ${
+                  lang === 'hi'
+                    ? 'bg-amber-400 text-slate-950 shadow-sm font-black'
+                    : 'text-slate-200 hover:text-white'
+                }`}
+                title="Translate to Hindi (Google Translate)"
+              >
+                <span>Hindi</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang('en')}
+                className={`px-2.5 py-0.5 rounded-full transition-all cursor-pointer flex items-center gap-1 ${
+                  lang === 'en'
+                    ? 'bg-amber-400 text-slate-950 shadow-sm font-black'
+                    : 'text-slate-200 hover:text-white'
+                }`}
+                title="Translate to English (Google Translate)"
+              >
+                <span>English</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -127,7 +127,7 @@ export default function PathshalaNavbar({
               className="flex items-center gap-3 sm:gap-4 cursor-pointer select-none group min-w-0"
             >
               <img
-                src="/assets/img/logo1.png"
+                src="/assets/img"
                 alt="LMS Logo"
                 className="h-11 sm:h-13 w-auto object-contain transition-transform group-hover:scale-105 shrink-0"
                 onError={(e) => {
@@ -366,6 +366,44 @@ export default function PathshalaNavbar({
                     <Award size={14} className="text-amber-600" />
                     <span>Degree College</span>
                   </Link>
+                </div>
+              </div>
+
+              {/* Mobile Language Switcher */}
+              <div className="flex items-center justify-between p-2.5 rounded-xl bg-slate-100 border border-slate-200 mb-4">
+                <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                  <Languages size={14} className="text-emerald-700" />
+                  <span>Language</span>
+                </span>
+                <div className="inline-flex items-center bg-white p-0.5 rounded-full border border-slate-200 text-xs font-bold shadow-sm">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLang('hi');
+                      toggleMenu();
+                    }}
+                    className={`px-3 py-1 rounded-full transition-all ${
+                      lang === 'hi'
+                        ? 'bg-amber-400 text-slate-950 font-black shadow-sm'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    Hindi
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLang('en');
+                      toggleMenu();
+                    }}
+                    className={`px-3 py-1 rounded-full transition-all ${
+                      lang === 'en'
+                        ? 'bg-amber-400 text-slate-950 font-black shadow-sm'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    English
+                  </button>
                 </div>
               </div>
 

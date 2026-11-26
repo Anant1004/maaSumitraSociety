@@ -5,7 +5,7 @@ import { FaUserTie, FaQuoteLeft, FaCheckCircle, FaChevronRight } from 'react-ico
 // Inlined leadership messages in clean English (Google Translate handles Hindi dynamically)
 const presidentMessage = {
   title: "President's Message",
-  author: "Akhilanand Prasad",
+  author: "Dr. Kamlesh Thakur",
   designation: "President",
   organization: "Manju Aryan Educational & Welfare Society",
   salutation: "Dear Students, Parents, and Esteemed Members of the Community,",

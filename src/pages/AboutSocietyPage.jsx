@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import Typed from 'typed.js';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import {
   Landmark, GraduationCap, CheckCircle2,
@@ -47,17 +49,108 @@ const governingBody = [
 
 export default function AboutSocietyPage() {
   const { lang } = useLanguage();
+  const [showBadge, setShowBadge] = useState(false);
+  const typedTitleEl = useRef(null);
+  const typedSubtitleEl = useRef(null);
+  const typedTaglineEl = useRef(null);
+  const typedInstancesRef = useRef([]);
+
+  useEffect(() => {
+    let isMounted = true;
+    let loopTimeout = null;
+
+    function cleanup() {
+      if (loopTimeout) clearTimeout(loopTimeout);
+      typedInstancesRef.current.forEach((inst) => {
+        try {
+          inst.destroy();
+        } catch (e) {}
+      });
+      typedInstancesRef.current = [];
+    }
+
+    function runSequence() {
+      cleanup();
+      if (!isMounted) return;
+
+      setShowBadge(false);
+
+      if (!typedTitleEl.current || !typedSubtitleEl.current || !typedTaglineEl.current) return;
+
+      typedTitleEl.current.textContent = '';
+      typedSubtitleEl.current.textContent = '';
+      typedTaglineEl.current.textContent = '';
+
+      // 1. Line 1: Main Society Title
+      const t1 = new Typed(typedTitleEl.current, {
+        strings: ["Manju Aryan Educational & Welfare Society"],
+        typeSpeed: 50,
+        showCursor: false,
+        cursorChar: '|',
+        autoInsertCss: true,
+        contentType: 'null',
+        onComplete: () => {
+          if (!isMounted) return;
+          if (t1.cursor) t1.cursor.style.display = 'none';
+
+          // 2. Line 2: Government Registration Subtitle
+          const t2 = new Typed(typedSubtitleEl.current, {
+            strings: ["Registered By Govt. of Jharkhand Under Sociecty Act-21, 1860"],
+            typeSpeed: 40,
+            showCursor: false,
+            cursorChar: '|',
+            autoInsertCss: true,
+            contentType: 'null',
+            onComplete: () => {
+              if (!isMounted) return;
+              if (t2.cursor) t2.cursor.style.display = 'none';
+
+              // 3. Line 3: Golden Cursive Tagline
+              const t3 = new Typed(typedTaglineEl.current, {
+                strings: ["A complete Higher Educational & welfare Society"],
+                typeSpeed: 50,
+                showCursor: false ,
+                cursorChar: '|',
+                autoInsertCss: true,
+                contentType: 'null',
+                onComplete: () => {
+                  if (!isMounted) return;
+                  // Pop up the Regd. No badge after all typing effects complete!
+                  setShowBadge(true);
+
+                  // All 3 lines finished typing! Pause 5 seconds, then restart sequence
+                  loopTimeout = setTimeout(() => {
+                    if (isMounted) runSequence();
+                  }, 5000);
+                }
+              });
+              typedInstancesRef.current.push(t3);
+            }
+          });
+          typedInstancesRef.current.push(t2);
+        }
+      });
+      typedInstancesRef.current.push(t1);
+    }
+
+    runSequence();
+
+    return () => {
+      isMounted = false;
+      cleanup();
+    };
+  }, []);
 
   const activeContent = {
     toggleLabel: "English",
-    headerBadge: "Registered Society • Reg. No. 13 (2007–08)",
+    headerBadge: "Regd. No. 13 (2007–08)",
     headerTitle: "Manju Aryan Educational & Welfare Society",
-    headerSubtitle: "A proud legacy dedicated to higher education, holistic healthcare, and public welfare",
+    headerSubtitle: "Registered By Govt. of Jharkhand Under Sociecty Act-21, 1860",
     officialDetails: [
       { label: "Registered Name", value: "Manju Aryan Educational & Welfare Society" },
       { label: "Registration No.", value: "13" },
       { label: "Registration Year", value: "2007-08" },
-      { label: "Jurisdiction", value: "Entire Jharkhand" }
+      { label: "Registration No.", value: "13/2007-08" }
     ],
 
     // Merged Continuous Narrative: About the Society & Legacy + Healthcare & Social Welfare
@@ -95,7 +188,7 @@ export default function AboutSocietyPage() {
           "Modern science laboratories, central library & board mentoring"
         ],
         link: "/institutions/chhotanagpur-inter-college",
-        linkText: "Explore Chhotanagpur Inter College Portal"
+        linkText: "Chhotanagpur Inter College "
       },
       {
         id: "degree-college",
@@ -155,19 +248,17 @@ export default function AboutSocietyPage() {
         <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-red-600/10 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto space-y-4 text-center relative z-10">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/15 text-amber-400 text-xs sm:text-sm font-bold uppercase tracking-wider border border-amber-500/30">
-            <Landmark size={15} /> {activeContent.headerBadge}
-          </div>
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight">
-            {activeContent.headerTitle}
+        <div className="mx-auto space-y-6 text-center relative z-10">
+          
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight min-h-[3rem] sm:min-h-[4rem] lg:min-h-[4.75rem] flex items-center justify-center">
+            <span ref={typedTitleEl}></span>
           </h1>
-          <p className="text-slate-300 text-sm sm:text-base md:text-lg max-w-3xl mx-auto leading-relaxed">
-            {activeContent.headerSubtitle}
+          <p className="text-slate-300 text-sm sm:text-base font-extrabold md:text-2xl mx-auto leading-relaxed min-h-[2rem] flex items-center justify-center">
+            <span ref={typedSubtitleEl}></span>
           </p>
 
           {/* 4 Official Society Registration Info Cards */}
-          <div className="max-w-6xl mx-auto pt-4 pb-2 px-2">
+          {/* <div className="max-w-6xl mx-auto pt-4 pb-2 px-2">
             <div className="bg-gradient-to-r from-amber-500/15 via-slate-900/95 to-amber-500/15 backdrop-blur-md border-2 border-amber-400/60 rounded-2xl p-4 sm:p-5 shadow-[0_0_35px_rgba(245,158,11,0.25)] ring-1 ring-amber-400/30">
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 text-left">
                 {activeContent.officialDetails.map((item, idx) => {
@@ -209,12 +300,29 @@ export default function AboutSocietyPage() {
                 })}
               </div>
             </div>
+          </div> */}
+          <div className="h-9 flex items-center justify-center">
+            <AnimatePresence>
+              {showBadge && (
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.3, y: 10 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.5 }}
+                  transition={{ type: "spring", stiffness: 450, damping: 20 }}
+                  className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/15 text-amber-400 text-xs sm:text-sm font-bold uppercase tracking-wider border border-amber-500/30 shadow-[0_0_20px_rgba(245,158,11,0.25)] select-none"
+                >
+                  <Landmark size={15} /> {activeContent.headerBadge}
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
-
-          <div className="flex items-center justify-center gap-2 text-xs text-slate-400 pt-2">
-            <Link to="/" className="hover:text-amber-400 transition-colors">Home</Link>
-            <span>/</span>
-            <span className="text-amber-400 font-semibold">About Society</span>
+          <div className="flex items-center justify-center gap-2 pt-2 min-h-[3.25rem] sm:min-h-[4rem]">
+            <span
+              className="text-amber-400 font-cursive text-3xl sm:text-4xl lg:text-5xl font-black tracking-wide drop-shadow-sm select-none"
+              style={{ fontFamily: "'Dancing Script', 'Great Vibes', cursive" }}
+            >
+              <span ref={typedTaglineEl}></span>
+            </span>
           </div>
         </div>
       </div>
@@ -316,16 +424,17 @@ export default function AboutSocietyPage() {
           </div>
 
           {/* Cards for 3 Major Wings */}
-          <div className="grid lg:grid-cols-3 gap-8">
+          <div className="grid lg:grid-cols-3 gap-8 items-stretch">
             {activeContent.institutions.map((inst) => {
               const IconComponent = inst.icon;
               return (
                 <div
                   key={inst.id}
-                  className="bg-white rounded-3xl border border-slate-200 shadow-xl hover:shadow-2xl hover:border-slate-300 transition-all duration-300 flex flex-col justify-between overflow-hidden group"
+                  className="bg-white rounded-3xl border border-slate-200 shadow-xl hover:shadow-2xl hover:border-slate-300 transition-all duration-300 flex flex-col justify-between overflow-hidden group h-full"
                 >
-                  <div>
-                    <div className={`p-5 sm:p-6 bg-gradient-to-r ${inst.headerColor} text-white text-center flex flex-col items-center justify-center gap-2.5 sm:gap-3 relative overflow-hidden shrink-0`}>
+                  <div className="flex flex-col flex-1">
+                    {/* Header with uniform fixed height for 100% horizontal alignment */}
+                    <div className={`h-[220px] p-5 sm:p-6 bg-gradient-to-r ${inst.headerColor} text-white text-center flex flex-col items-center justify-between relative overflow-hidden shrink-0`}>
                       {inst.image ? (
                         <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white p-1.5 flex items-center justify-center shadow-lg shadow-black/20 ring-4 ring-white/30 transition-transform duration-300 group-hover:scale-105 shrink-0">
                           <img
@@ -340,51 +449,56 @@ export default function AboutSocietyPage() {
                         </div>
                       )}
 
-                      <div className="min-h-[48px] sm:min-h-[54px] w-full text-center flex flex-col items-center justify-center">
-                        <h3 className="font-bold text-lg sm:text-xl text-white leading-snug">
+                      <div className="h-[66px] w-full text-center flex flex-col items-center justify-center">
+                        <h3 className="font-bold text-lg sm:text-xl text-white leading-tight">
                           {inst.name}
                         </h3>
                         {inst.nameEn && (
-                          <p className="text-[10px] font-semibold text-slate-200 uppercase tracking-wider mt-0.5">
+                          <p className="text-[10px] font-semibold text-slate-200 uppercase tracking-wider mt-1">
                             {inst.nameEn}
                           </p>
                         )}
                       </div>
 
-                      <div className="min-h-[32px] shrink-0 flex items-center justify-center">
-                        <span className="inline-block text-[11px] font-bold px-3 py-1 rounded-full bg-white text-slate-900 shadow-sm leading-tight text-center">
+                      <div className="h-[32px] shrink-0 flex items-center justify-center w-full px-2">
+                        <span className="inline-block text-[11px] font-bold px-3 py-1 rounded-full bg-white text-slate-900 shadow-sm leading-tight text-center truncate max-w-full">
                           {inst.badge}
                         </span>
                       </div>
                     </div>
 
-                    <div className="p-6 sm:p-7 space-y-4">
-                      <div className={`min-h-[48px] sm:min-h-[52px] p-3 rounded-xl bg-gradient-to-r ${inst.headerColor} text-white text-base font-semibold text-center flex items-center justify-center shadow-md`}>
-                        {inst.leadership}
+                    {/* Content Body with aligned tiers */}
+                    <div className="p-6 sm:p-7 space-y-4 flex-1 flex flex-col justify-between">
+                      {/* Leadership Banner with uniform height */}
+                      <div className={`h-[62px] p-2.5 sm:p-3 rounded-xl bg-gradient-to-r ${inst.headerColor} text-white text-xs sm:text-sm font-bold text-center flex items-center justify-center shadow-md leading-snug shrink-0`}>
+                        <span>{inst.leadership}</span>
                       </div>
 
-                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed text-justify font-sans">
+                      {/* Description Paragraph with uniform height */}
+                      <p className="min-h-[175px] sm:min-h-[185px] text-xs sm:text-sm text-slate-600 leading-relaxed text-justify font-sans flex items-start">
                         {inst.details}
                       </p>
 
-                      <div className="pt-2 border-t border-slate-100 space-y-2">
+                      {/* Highlights with aligned top border & uniform height */}
+                      <div className="min-h-[130px] pt-3 border-t border-slate-100 flex flex-col justify-between gap-2 shrink-0">
                         {inst.highlights.map((h, i) => (
-                          <div key={i} className="flex items-start gap-2 text-sm text-slate-700">
+                          <div key={i} className="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
                             <FaHandPointRight size={13} className="text-emerald-600 shrink-0 mt-0.5" />
-                            <span>{h}</span>
+                            <span className="leading-snug">{h}</span>
                           </div>
                         ))}
                       </div>
                     </div>
                   </div>
 
+                  {/* Uniform Footer Button */}
                   <div className="p-6 pt-0">
                     <Link
                       to={inst.link}
-                      className="w-full py-3 px-4 rounded-xl bg-slate-100 hover:bg-[#030C1B] text-slate-800 hover:text-white font-bold text-xs uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-2 group-hover:bg-[#030C1B] group-hover:text-white cursor-pointer"
+                      className={`w-full h-12 rounded-xl text-white font-bold text-xs uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-2 shadow-md hover:shadow-xl bg-gradient-to-r ${inst.headerColor} hover:brightness-110 active:scale-[0.99] cursor-pointer`}
                     >
-                      <span>{inst.linkText}</span>
-                      <ArrowRight size={14} />
+                      <span className="truncate">{inst.linkText}</span>
+                      <ArrowRight size={14} className="shrink-0 transition-transform group-hover:translate-x-1" />
                     </Link>
                   </div>
                 </div>

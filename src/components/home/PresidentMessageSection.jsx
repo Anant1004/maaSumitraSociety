@@ -21,7 +21,7 @@ const presidentMessage = {
   ],
   motto: "Empowered Education, Prosperous Nation.",
   valediction: "Wishing you all a bright and successful future ahead.",
-  image: "/profileHero1.jpg"
+  image: "/akihilnanprasad98.jpeg"
 };
 
 export default function PresidentMessageSection() {
@@ -84,11 +84,11 @@ export default function PresidentMessageSection() {
                   <h3 className="font-extrabold text-xl sm:text-2xl text-white">
                     {presidentMessage.author}
                   </h3>
-                  <p className="text-[17px] text-red-700 font-semibold uppercase tracking-wider">
-                    {presidentMessage.organization}
+                  <p className="text-[17px] text-yellow-400 font-extrabold uppercase tracking-wider">
+                    {presidentMessage.designation}
                   </p>
                   <p className="text-[11px] text-slate-300 font-sans pt-0.5">
-                    Eminent Educationist &amp; Social Visionary
+                    {presidentMessage.organization}
                   </p>
                 </div>
               </div>
@@ -154,8 +154,8 @@ export default function PresidentMessageSection() {
                     onClick={() => navigate('/leadership-messages#president-message')}
                     className="inline-flex items-center gap-1.5 text-xs font-extrabold text-navy-900 hover:text-red-700 transition-colors cursor-pointer"
                   >
-                    <span>Read Full Message Page</span>
-                    <FaArrowTrendUp className="text-[10px]" />
+                    {/* <span>Read Full Message Page</span> */}
+                    {/* <FaArrowTrendUp className="text-[10px]" /> */}
                   </button>
                 </div>
               </div>
