@@ -171,7 +171,7 @@ export default function PresidentMessageSection() {
                   </p>
                   <p className="text-xs text-red-700 font-semibold">
                     {presidentMessage.designation}, Manju Aryan Educational &amp; Welfare Society
-                    </p>
+                  </p>
                 </div>
 
                 <div className="inline-flex items-center space-x-2 text-xs font-bold text-emerald-700 bg-emerald-50 px-4 py-2 rounded-xl border border-emerald-200">
