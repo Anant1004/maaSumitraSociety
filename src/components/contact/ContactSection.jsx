@@ -58,76 +58,76 @@ export default function ContactSection() {
     }, 4000);
   };
 
-  const desksList = [
-    {
-      id: 'secretariat',
-      name: societyData.name,
-      shortName: 'Central Society Secretariat & Head Office',
-      code: 'Reg. No. 13 (2007–08)',
-      badge: 'bg-amber-500 text-slate-950 font-bold',
-      icon: Landmark,
-      desc: '  Executive Leadership, Governance & Administration',
-      phone: societyData.phone || '+91 94311 25482',
-      altPhone: societyData.altPhone || '+91 98351 44520',
-      email: societyData.email || 'info@maasumitrasociety.edu.in',
-      address: societyData.headquarters || 'Dugda, Bokaro, Jharkhand - 828404',
-      hours: 'Mon – Sat: 09:30 AM – 05:00 PM',
-      actionText: 'View Society Leadership →',
-      portalLink: '/about-society'
-    },
-    {
-      id: 'health',
-      name: 'Healthcare & Free Medical Relief Cell',
-      shortName: 'Healthcare & Medical Relief Cell',
-      code: 'MAEWS Health Wing',
-      badge: 'bg-rose-600 text-white font-bold',
-      icon: Stethoscope,
-      desc: 'Free Diagnostic Camps, TB/Cancer Awareness & Medical Aid',
-      phone: '+91 94311 25482',
-      altPhone: '+91 98351 44520',
-      email: 'health@maasumitrasociety.edu.in',
-      address: 'Medical Relief Cell, Dugda, Bokaro, Jharkhand - 828404',
-      hours: 'Mon – Sat: 09:00 AM – 05:30 PM',
-      actionText: 'Explore Health Initiatives →',
-      portalLink: '/vision-mission#healthcare-programs'
-    },
-    {
-      id: 'education',
-      name: 'Educational Aid & Scholarship Assistance Cell',
-      shortName: 'Education & Scholarship Wing',
-      code: 'MAEWS Student Aid',
-      badge: 'bg-blue-600 text-white font-bold',
-      icon: BookOpen,
-      desc: 'Merit Scholarships, Free Book Banks & Digital Study Centers',
-      phone: '+91 94311 25482',
-      altPhone: '+91 98351 44520',
-      email: 'education@maasumitrasociety.edu.in',
-      address: 'Educational Support Desk, Dugda, Bokaro, Jharkhand - 828404',
-      hours: 'Mon – Sat: 09:30 AM – 05:00 PM',
-      actionText: 'Explore Educational Programs →',
-      portalLink: '/vision-mission#educational-initiatives'
-    },
-    {
-      id: 'welfare',
-      name: 'Social Welfare & Women Empowerment Wing',
-      shortName: 'Welfare & Women Empowerment Wing',
-      code: 'MAEWS Welfare Wing',
-      badge: 'bg-emerald-600 text-white font-bold',
-      icon: HeartHandshake,
-      desc: 'Vocational Training, Rural Relief & Women Self-Help Groups',
-      phone: '+91 94311 25482',
-      altPhone: '+91 98351 44520',
-      email: 'welfare@maasumitrasociety.edu.in',
-      address: 'Community Outreach Wing, Bokaro, Jharkhand - 828404',
-      hours: 'Mon – Sat: 10:00 AM – 04:30 PM',
-      actionText: 'Explore Welfare Initiatives →',
-      portalLink: '/vision-mission#women-empowerment'
-    }
-  ];
+  // const desksList = [
+  //   {
+  //     id: 'secretariat',
+  //     name: societyData.name,
+  //     shortName: 'Central Society Secretariat & Head Office',
+  //     code: 'Reg. No. 13 (2007–08)',
+  //     badge: 'bg-amber-500 text-slate-950 font-bold',
+  //     icon: Landmark,
+  //     desc: '  Executive Leadership, Governance & Administration',
+  //     phone: societyData.phone || '+91 94311 25482',
+  //     altPhone: societyData.altPhone || '+91 98351 44520',
+  //     email: societyData.email || 'info@maasumitrasociety.edu.in',
+  //     address: societyData.headquarters || 'Dugda, Bokaro, Jharkhand - 828404',
+  //     hours: 'Mon – Sat: 09:30 AM – 05:00 PM',
+  //     actionText: 'View Society Leadership →',
+  //     portalLink: '/about-society'
+  //   },
+  //   {
+  //     id: 'health',
+  //     name: 'Healthcare & Free Medical Relief Cell',
+  //     shortName: 'Healthcare & Medical Relief Cell',
+  //     code: 'MAEWS Health Wing',
+  //     badge: 'bg-rose-600 text-white font-bold',
+  //     icon: Stethoscope,
+  //     desc: 'Free Diagnostic Camps, TB/Cancer Awareness & Medical Aid',
+  //     phone: '+91 94311 25482',
+  //     altPhone: '+91 98351 44520',
+  //     email: 'health@maasumitrasociety.edu.in',
+  //     address: 'Medical Relief Cell, Dugda, Bokaro, Jharkhand - 828404',
+  //     hours: 'Mon – Sat: 09:00 AM – 05:30 PM',
+  //     actionText: 'Explore Health Initiatives →',
+  //     portalLink: '/vision-mission#healthcare-programs'
+  //   },
+  //   {
+  //     id: 'education',
+  //     name: 'Educational Aid & Scholarship Assistance Cell',
+  //     shortName: 'Education & Scholarship Wing',
+  //     code: 'MAEWS Student Aid',
+  //     badge: 'bg-blue-600 text-white font-bold',
+  //     icon: BookOpen,
+  //     desc: 'Merit Scholarships, Free Book Banks & Digital Study Centers',
+  //     phone: '+91 94311 25482',
+  //     altPhone: '+91 98351 44520',
+  //     email: 'education@maasumitrasociety.edu.in',
+  //     address: 'Educational Support Desk, Dugda, Bokaro, Jharkhand - 828404',
+  //     hours: 'Mon – Sat: 09:30 AM – 05:00 PM',
+  //     actionText: 'Explore Educational Programs →',
+  //     portalLink: '/vision-mission#educational-initiatives'
+  //   },
+  //   {
+  //     id: 'welfare',
+  //     name: 'Social Welfare & Women Empowerment Wing',
+  //     shortName: 'Welfare & Women Empowerment Wing',
+  //     code: 'MAEWS Welfare Wing',
+  //     badge: 'bg-emerald-600 text-white font-bold',
+  //     icon: HeartHandshake,
+  //     desc: 'Vocational Training, Rural Relief & Women Self-Help Groups',
+  //     phone: '+91 94311 25482',
+  //     altPhone: '+91 98351 44520',
+  //     email: 'welfare@maasumitrasociety.edu.in',
+  //     address: 'Community Outreach Wing, Bokaro, Jharkhand - 828404',
+  //     hours: 'Mon – Sat: 10:00 AM – 04:30 PM',
+  //     actionText: 'Explore Welfare Initiatives →',
+  //     portalLink: '/vision-mission#women-empowerment'
+  //   }
+  // ];
 
-  const filteredCards = selectedDesk === 'all'
-    ? desksList
-    : desksList.filter(item => item.id === selectedDesk);
+  // const filteredCards = selectedDesk === 'all'
+  //   ? desksList
+  //   : desksList.filter(item => item.id === selectedDesk);
 
   return (
     <section id="contact" className="py-16 sm:py-20 bg-slate-50 text-white relative overflow-hidden">
@@ -153,7 +153,7 @@ export default function ContactSection() {
         </div> */}
 
         {/* --- Department / Desk Selector Bar --- */}
-        <div className="flex items-center justify-center flex-wrap gap-2 max-w-4xl mx-auto">
+        {/* <div className="flex items-center justify-center flex-wrap gap-2 max-w-4xl mx-auto">
           <button
             onClick={() => setSelectedDesk('all')}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${selectedDesk === 'all'
@@ -175,10 +175,10 @@ export default function ContactSection() {
               {desk.shortName}
             </button>
           ))}
-        </div>
+        </div> */}
 
         {/* --- Society Department Cards --- */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-6 max-w-5xl mx-auto">
+        {/* <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-6 max-w-5xl mx-auto">
           {filteredCards.map((desk) => {
             const Icon = desk.icon;
             return (
@@ -242,7 +242,7 @@ export default function ContactSection() {
               </div>
             );
           })}
-        </div>
+        </div> */}
 
         {/* --- Interactive Society Inquiry Form & Governing Committee --- */}
         <div className="grid lg:grid-cols-12 gap-8 items-start">

@@ -22,6 +22,7 @@ import NoticesPage from './pages/NoticesPage';
 import GalleryPage from './pages/GalleryPage';
 import ContactPage from './pages/ContactPage';
 import SupportUsPage from './pages/SupportUsPage';
+import DonationPage from './pages/DonationPage';
 import LeadershipMessagesPage from './pages/LeadershipMessagesPage';
 import VisionMissionPage from './pages/VisionMissionPage';
 import CommitteeMembersPage from './pages/CommitteeMembersPage';
@@ -136,6 +137,14 @@ function AppContent() {
           <Route 
             path="/support-us" 
             element={<SupportUsPage />} 
+          />
+          <Route 
+            path="/donate" 
+            element={<DonationPage />} 
+          />
+          <Route 
+            path="/donation" 
+            element={<DonationPage />} 
           />
         </Routes>
       </main>

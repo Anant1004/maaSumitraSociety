@@ -3,7 +3,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
   Phone, Mail, Award, BookOpen, GraduationCap, Menu, X, Globe, Languages,
-  Search, UserCheck, ChevronDown, Bell, Landmark, Home, Image, User, Users, Info, Target, ShieldCheck, HeartHandshake, Atom, LogIn
+  Search, UserCheck, ChevronDown, Bell, Landmark, Home, Image, User, Users, Info, Target, ShieldCheck, HeartHandshake, Atom, LogIn, Heart
 } from 'lucide-react';
 
 // Inlined institution contact & registration metadata
@@ -956,6 +956,10 @@ export default function Navbar({
                     News &amp; Events
                   </NavLink>
 
+                  <NavLink to="/donate" className={navLinkClass}>
+                    Donate
+                  </NavLink>
+
                   <NavLink to="/contact" className={navLinkClass}>
                     Contact
                   </NavLink>
@@ -1470,6 +1474,14 @@ export default function Navbar({
                 className="px-4 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-[#161F4C] hover:text-white flex items-center gap-2"
               >
                 <Image size={18} className="text-[#161F4C]" /> Gallery
+              </NavLink>
+
+              <NavLink
+                to="/donate"
+                onClick={() => setMobileMenuOpen(false)}
+                className="px-4 py-2.5 rounded-xl font-medium text-slate-700 hover:bg-[#161F4C] hover:text-white flex items-center gap-2"
+              >
+                <Heart size={18} className="text-[#8e0604]" /> Donate
               </NavLink>
 
               <NavLink

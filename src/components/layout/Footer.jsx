@@ -623,6 +623,11 @@ export default function Footer({ onOpenApplyModal, onOpenPortalModal }) {
                     Gallery
                   </Link>
                 </li>
+                <li>
+                  <Link to="/donate" className="hover:text-red-500 hover:translate-x-1 inline-block transition-all">
+                    Donate / Support Us
+                  </Link>
+                </li>
               </ul>
             </div>
 

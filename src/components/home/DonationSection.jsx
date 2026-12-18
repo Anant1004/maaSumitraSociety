@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { 
   FaHandHoldingHeart, FaLandmark, FaQrcode, FaCopy, FaCheck, 
@@ -148,7 +149,15 @@ export default function DonationSection() {
 
         </div>
 
-    
+        <div className="text-center pt-2">
+          <Link
+            to="/donate"
+            className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-[#8e0604] to-[#B91C1C] hover:brightness-110 text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-lg transition-all"
+          >
+            <FaHandHoldingHeart className="text-base" />
+            <span>Donate Now &amp; Support Our Mission</span>
+          </Link>
+        </div>
 
       </div>
     </section>
