@@ -45,15 +45,14 @@ const CAUSES = [
   }
 ];
 
-const PRESET_AMOUNTS = [500, 1000, 2500, 5000, 10000];
 
-const IMPACT_BY_AMOUNT = [
-  { min: 10000, text: 'Sponsors a full academic scholarship, digital learning kit, and medical camp support.' },
-  { min: 5000, text: 'Helps fund a community health screening camp or full-semester college tuition aid.' },
-  { min: 2500, text: 'Supports monthly educational tuition and digital study access for rural students.' },
-  { min: 1000, text: 'Provides essential study books, exam fees support, or medical supplies for a family.' },
-  { min: 100, text: 'Contributes school notebooks, stationery kits, and nutritional aid to children in need.' }
-];
+// const IMPACT_BY_AMOUNT = [
+//   { min: 10000, text: 'Sponsors a full academic scholarship, digital learning kit, and medical camp support.' },
+//   { min: 5000, text: 'Helps fund a community health screening camp or full-semester college tuition aid.' },
+//   { min: 2500, text: 'Supports monthly educational tuition and digital study access for rural students.' },
+//   { min: 1000, text: 'Provides essential study books, exam fees support, or medical supplies for a family.' },
+//   { min: 100, text: 'Contributes school notebooks, stationery kits, and nutritional aid to children in need.' }
+// ];
 
 const BANK_DETAILS = {
   accountName: 'Manju Aryan Educational & Welfare Society',
@@ -320,7 +319,7 @@ export default function DonationPage() {
                 {/* Step 3: Donor Details */}
                 <div className="space-y-4">
                   <h2 className="text-lg sm:text-xl font-extrabold text-[#091122]">
-                    3. Donor Details (For Official Receipt)
+                    Donor Details (For Official Receipt)
                   </h2>
 
                   <div className="grid sm:grid-cols-2 gap-4">
@@ -434,7 +433,7 @@ export default function DonationPage() {
                 >
                   <Heart size={18} className="fill-white" />
                   <span>
-                    Confirm Rs. {effectiveAmount.toLocaleString('en-IN')} Donation Details
+                    Donate
                   </span>
                   <ArrowRight size={18} />
                 </button>
@@ -454,9 +453,6 @@ export default function DonationPage() {
                     <h3 className="text-lg sm:text-xl font-extrabold text-white mt-0.5">
                       Direct Society Transfer
                     </h3>
-                  </div>
-                  <div className="bg-amber-500/15 border border-amber-400/30 text-amber-300 px-3 py-1 rounded-xl text-xs font-extrabold">
-                    Rs. {effectiveAmount.toLocaleString('en-IN')}
                   </div>
                 </div>
 
@@ -500,9 +496,6 @@ export default function DonationPage() {
                         alt="Manju Aryan Educational & Welfare Society UPI QR Code"
                         className="w-full h-auto rounded-lg bg-white p-1.5"
                       />
-                      <div className="pt-2 text-[11px] font-extrabold text-slate-800 uppercase tracking-wider">
-                        {effectiveAmount > 0 ? `Pay Rs. ${effectiveAmount.toLocaleString('en-IN')}` : 'MAEWS Official UPI'}
-                      </div>
                     </div>
 
                     <div className="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5">
