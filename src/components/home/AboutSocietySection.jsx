@@ -56,7 +56,7 @@ export default function AboutSocietySection() {
             <div className="">
 
 
-              <div className="space-y-5 text-sm sm:text-base text-slate-700 leading-relaxed font-sans">
+              <div className="space-y-5 text-sm sm:text-base text-slate-700 leading-relaxed font-sans text-justify">
                 <p>
                   <strong className="font-bold text-[#0F172A]">Manju Aryan Educational and Welfare Society</strong> (Registration No.: <strong className="font-bold text-[#0F172A]">13</strong>, Year: <strong className="font-bold text-[#0F172A]">2007–08</strong>) is a leading and reputed registered educational and welfare society in Jharkhand. For more than one and a half decades, the Society has been working with unwavering dedication to promote higher education, empower rural youth through skill development, and improve the socio-economic conditions of underprivileged communities across rural and urban areas throughout Jharkhand. Our mission is to ensure that quality higher education is accessible to every section of society.
                 </p>
