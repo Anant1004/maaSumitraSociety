@@ -1,37 +1,22 @@
 import React, { useState } from 'react';
 import {
-  Phone, Mail, MapPin, Clock, Send, CheckCircle2,
-  ShieldCheck, Users, Landmark, UserCheck, BookOpen, Stethoscope, HeartHandshake, Sparkles
+  Phone, Mail, MapPin, Send, CheckCircle2,
+  ShieldCheck, Clock, ExternalLink
 } from 'lucide-react';
 
-// Inlined society contact & governing body
-const societyData = {
-  name: "Manju Aryan Educational & Welfare Society",
-  phone: "+91 94150 12345 / +91 98390 67890",
-  altPhone: undefined,
-  email: "info@maasumitrasociety.edu.in",
-  headquarters: "Main Office Campus, Bokaro, Jharkhand - 827001",
-  governingBody: [
-    {
-      "name": "Akhilanad Prasad",
-      "designation": "President",
-      "role": "Eminent Educationist and Social Visionary"
-    },
-    {
-      "name": "Dhaneshwar Kumar Thakur",
-      "designation": "Secretary",
-      "role": "Social Reformer and Managing Trustee"
-    },
-    {
-      "name": "Dr. Kamlesh Thakur",
-      "designation": "Founder & Chief Patron",
-      "role": "Visionary Founder and Academic Director"
-    }
-  ]
-};
+// Inlined society contact info
+const EXECUTIVE_PHONES = [
+  { label: "Executive Desk 1 (Society Office)", number: "+91 94311 25482" },
+  { label: "Executive Desk 2 (Secretary Office)", number: "+91 94313 72005" },
+  { label: "Executive Desk 3 (Administration)", number: "+91 94150 12345" },
+  { label: "Executive Desk 4 (Coordinator)", number: "+91 98351 44520" },
+  { label: "Executive Desk 5 (Welfare Helpline)", number: "+91 98390 67890" }
+];
+
+const SOCIETY_EMAIL = "info@maasumitrasociety.edu.in";
+const GOOGLE_MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Dugda,+Bokaro,+Jharkhand+828404";
 
 export default function ContactSection() {
-  const [selectedDesk, setSelectedDesk] = useState('all');
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
@@ -247,40 +232,88 @@ export default function ContactSection() {
         {/* --- Interactive Society Inquiry Form & Governing Committee --- */}
         <div className="grid lg:grid-cols-12 gap-8 items-start">
 
-          {/* Left Column: Governing Body Executive Committee Overview */}
-          <div className="lg:col-span-5 bg-slate-800/80 p-7 sm:p-8 rounded-3xl border border-slate-700 shadow-xl space-y-6">
+          {/* Left Column: Official Email, Executive Phone Numbers & Google Maps Link */}
+          <div className="lg:col-span-5 bg-slate-800/90 p-7 sm:p-8 rounded-3xl border border-slate-700 shadow-xl space-y-6">
             <div className="border-b border-slate-700 pb-4">
-              <span className="text-amber-400 text-xs font-bold uppercase tracking-widest block">Executive Leadership</span>
-              <h3 className="text-xl font-bold text-white">
-                Governing Body & Executive Committee
+              <span className="text-amber-400 text-xs font-bold uppercase tracking-widest block">Direct Communication</span>
+              <h3 className="text-xl font-bold text-white mt-0.5">
+                Executive Contact Details
               </h3>
               <p className="text-xs text-slate-400 mt-1">
-                Executive administration overseeing all educational initiatives, healthcare programs, and community welfare projects.
+                Reach out to our Society executives directly via email, phone, or visit our administrative campus.
               </p>
             </div>
 
-            <div className="space-y-4">
-              {societyData.governingBody?.map((member, idx) => (
-                <div key={idx} className="bg-slate-900/80 p-4 rounded-2xl border border-slate-700/70 flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-xl bg-[#B91C1C] text-white font-bold flex items-center justify-center shadow-xs shrink-0">
-                      <UserCheck size={18} />
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-sm text-white">{member.name}</h4>
-                      <p className="text-amber-400 text-[11px] font-semibold">{member.designation}</p>
-                    </div>
-                  </div>
-                  <span className="bg-slate-800 text-slate-300 text-[11px] font-semibold px-2.5 py-1 rounded-md border border-slate-700 shrink-0">
-                    {member.role}
-                  </span>
-                </div>
-              ))}
+            {/* Official Email ID */}
+            <div className="bg-slate-900/80 p-4 rounded-2xl border border-slate-700/70 flex items-center gap-3.5">
+              <div className="w-10 h-10 rounded-xl bg-[#B91C1C] text-white flex items-center justify-center shrink-0 shadow-xs">
+                <Mail size={18} />
+              </div>
+              <div className="min-w-0">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-amber-400 block">
+                  Official Email ID
+                </span>
+                <a
+                  href={`mailto:${SOCIETY_EMAIL}`}
+                  className="text-sm font-bold text-white hover:text-amber-300 transition-colors break-all"
+                >
+                  {SOCIETY_EMAIL}
+                </a>
+              </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-200/90 leading-relaxed">
-              <strong className="text-amber-300 block mb-1">Administrative Transparency:</strong>
-              Registered under Societies Registration Act 21, 1860 (Registration No. 13/2007-08). All community welfare, healthcare camps, and educational aid operate under the direct oversight of the Society executive committee.
+            {/* Executive Phone Numbers (5 Numbers) */}
+            <div className="space-y-2.5">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-amber-400 block">
+                Executive Phone Numbers
+              </span>
+              <div className="space-y-2.5">
+                {EXECUTIVE_PHONES.map((item, idx) => (
+                  <a
+                    key={idx}
+                    href={`tel:${item.number.replace(/[^0-9+]/g, '')}`}
+                    className="bg-slate-900/80 hover:bg-slate-900 p-3.5 rounded-2xl border border-slate-700/70 hover:border-amber-400/50 flex items-center justify-between gap-3 transition-all group"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-9 h-9 rounded-xl bg-slate-800 group-hover:bg-[#B91C1C] text-amber-400 group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                        <Phone size={16} />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-sm font-bold text-white group-hover:text-amber-300 transition-colors">
+                          {item.number}
+                        </p>
+                        <p className="text-[11px] text-slate-400 truncate">
+                          {item.label}
+                        </p>
+                      </div>
+                    </div>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 group-hover:text-amber-400 shrink-0">
+                      Call
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            {/* Google Maps Location Link */}
+            <div className="pt-2 border-t border-slate-700/80 space-y-3">
+              <div className="flex items-start gap-2.5 text-xs text-slate-300">
+                <MapPin size={16} className="text-amber-400 shrink-0 mt-0.5" />
+                <span className="leading-relaxed">
+                  Administrative Campus, Dugda, Bokaro, Jharkhand - 828404
+                </span>
+              </div>
+
+              <a
+                href={GOOGLE_MAPS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-3 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-md transition-all"
+              >
+                <MapPin size={15} />
+                <span>Open Location in Google Maps</span>
+                <ExternalLink size={14} />
+              </a>
             </div>
           </div>
 
