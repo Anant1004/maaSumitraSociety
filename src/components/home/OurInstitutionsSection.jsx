@@ -87,7 +87,7 @@ export default function OurInstitutionsSection({ onOpenApplyModal }) {
 
               {/* Body */}
               <div className="p-8 space-y-6 flex-grow flex flex-col justify-between">
-                <p className="text-sm text-slate-600 leading-relaxed font-light">
+                <p className="text-sm text-slate-600 leading-relaxed font-light text-justify">
                   {inst.shortDesc}
                 </p>
 

@@ -76,8 +76,8 @@ export default function CampusPage() {
           </div>
           <div className="max-w-3xl">
             <h2 className="section-title">Campus Overview</h2>
-            <p className="text-muted-foreground leading-relaxed mb-4">{campus.desc}</p>
-            <p className="text-muted-foreground leading-relaxed mb-6">
+            <p className="text-muted-foreground leading-relaxed mb-4 text-justify">{campus.desc}</p>
+            <p className="text-muted-foreground leading-relaxed mb-6 text-justify">
               This campus features state-of-the-art infrastructure including smart classrooms, research laboratories, a comprehensive library, sports facilities, and comfortable hostel accommodations. Our dedicated faculty members ensure a rich learning experience for every student.
             </p>
             <div className="flex items-center gap-4 text-sm text-muted-foreground">

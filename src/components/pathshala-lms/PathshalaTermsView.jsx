@@ -38,11 +38,11 @@ export default function PathshalaTermsView({ setActiveTab }) {
           <div className="w-14 h-1 bg-[#00897B] mt-2 rounded-full"></div>
         </div>
 
-        <p className="text-slate-700 leading-relaxed text-sm sm:text-base mb-8">
+        <p className="text-slate-700 leading-relaxed text-sm sm:text-base mb-8 text-justify">
           Welcome to <strong>Maa Sumitra Ki Pathshala</strong>. By accessing or using our website, you agree to comply with and be bound by the following Terms and Conditions. If you do not agree with these terms, please do not use this portal.
         </p>
 
-        <div className="space-y-6 text-slate-700 text-sm sm:text-base leading-relaxed">
+        <div className="space-y-6 text-slate-700 text-sm sm:text-base leading-relaxed text-justify">
           <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
             <h3 className="font-bold text-base sm:text-lg text-slate-900 mb-2 font-serif">1. Introduction &amp; Scope</h3>
             <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-0">

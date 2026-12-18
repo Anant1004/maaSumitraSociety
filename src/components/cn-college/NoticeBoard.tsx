@@ -34,7 +34,7 @@ export default function NoticeBoard() {
                   className="w-full md:w-64 h-28 object-cover rounded-lg shadow-md"
                 />
               </div>
-              <div>
+              <div className="text-justify">
                 <p className="text-muted-foreground leading-relaxed mb-4">
                   C.N. Inter College is a premier institution of higher education committed to academic excellence, research innovation, and holistic development. With multiple campuses across the country, we provide world-class education to over 25,000 students.
                 </p>

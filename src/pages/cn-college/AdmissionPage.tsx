@@ -79,7 +79,7 @@ export default function AdmissionPage() {
               Admission Procedure
             </h2>
 
-            <p className="text-muted-foreground leading-relaxed">
+            <p className="text-muted-foreground leading-relaxed text-justify">
               Admission to Chhotanagpur Inter College, Dugda is conducted
               according to the rules and regulations of the Jharkhand Academic
               Council (JAC), Ranchi. Selection of students is generally based

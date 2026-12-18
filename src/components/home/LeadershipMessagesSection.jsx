@@ -91,7 +91,7 @@ export default function LeadershipMessagesSection() {
               </div>
 
               {/* Message */}
-              <p className={`text-sm text-slate-300 leading-relaxed font-light ${expandedPresident ? '' : 'line-clamp-4'}`}>
+              <p className={`text-sm text-slate-300 leading-relaxed font-light text-justify ${expandedPresident ? '' : 'line-clamp-4'}`}>
                 {LEADERSHIP.president.message}
               </p>
             </div>
@@ -143,7 +143,7 @@ export default function LeadershipMessagesSection() {
               </div>
 
               {/* Message */}
-              <p className={`text-sm text-slate-300 leading-relaxed font-light ${expandedSecretary ? '' : 'line-clamp-4'}`}>
+              <p className={`text-sm text-slate-300 leading-relaxed font-light text-justify ${expandedSecretary ? '' : 'line-clamp-4'}`}>
                 {LEADERSHIP.secretary.message}
               </p>
             </div>

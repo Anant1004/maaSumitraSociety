@@ -110,7 +110,7 @@ export default function VisionMissionSection() {
               </div>
 
               {/* Description */}
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans">
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans text-justify">
                 Equal opportunities in medical and technical education through establishing world-class campuses:
               </p>
 
@@ -168,7 +168,7 @@ export default function VisionMissionSection() {
               </div>
 
               {/* Description */}
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-sans">
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-sans text-justify">
                 Providing quality higher education in underserved regions of Jharkhand while empowering youth to become self-reliant, skilled, and socially responsible citizens.
               </p>
 
@@ -228,7 +228,7 @@ export default function VisionMissionSection() {
               </div>
 
               {/* Description */}
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans">
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans text-justify">
                 Extending our compassionate mission beyond education through long-term welfare projects:
               </p>
 

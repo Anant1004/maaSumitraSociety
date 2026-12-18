@@ -37,7 +37,7 @@ export default function PathshalaGuidelinesView({ setActiveTab }) {
           <div className="w-14 h-1 bg-[#00897B] mt-2 rounded-full"></div>
         </div>
 
-        <p className="text-slate-700 leading-relaxed text-sm sm:text-base mb-8">
+        <p className="text-slate-700 leading-relaxed text-sm sm:text-base mb-8 text-justify">
           To ensure a productive and comfortable learning environment for everyone, we have established the following basic guidelines for evaluating and utilizing our resources effectively.
         </p>
 

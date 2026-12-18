@@ -130,7 +130,7 @@ export default function PresidentMessageSection() {
                 </div>
 
                 {/* Paragraphs List */}
-                <div className="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed font-sans font-normal">
+                <div className="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed font-sans font-normal text-justify">
                   {displayedParagraphs.map((para, idx) => (
                     <p key={idx} className="leading-relaxed">
                       {para}

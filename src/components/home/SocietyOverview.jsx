@@ -125,10 +125,10 @@ export default function SocietyOverview() {
                   </div>
                 </div>
                 
-                <p className="text-slate-700 text-sm leading-relaxed">
+                <p className="text-slate-700 text-sm leading-relaxed text-justify">
                   {introduction?.paragraphs[0]}
                 </p>
-                <p className="text-slate-700 text-sm leading-relaxed">
+                <p className="text-slate-700 text-sm leading-relaxed text-justify">
                   {introduction?.paragraphs[1]}
                 </p>
               </div>
@@ -146,10 +146,10 @@ export default function SocietyOverview() {
                   </div>
                 </div>
 
-                <p className="text-slate-700 text-sm leading-relaxed">
+                <p className="text-slate-700 text-sm leading-relaxed text-justify">
                   {introduction?.paragraphs[2]}
                 </p>
-                <p className="text-slate-700 text-sm leading-relaxed">
+                <p className="text-slate-700 text-sm leading-relaxed text-justify">
                   {introduction?.paragraphs[3]}
                 </p>
               </div>

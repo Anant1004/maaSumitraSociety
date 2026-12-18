@@ -134,7 +134,7 @@ export default function LeadershipMessagesPage() {
                 </div>
               </div>
 
-              <div className="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed font-sans font-normal">
+              <div className="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed font-sans font-normal text-justify">
                 {presidentMessage.paragraphs.map((para, idx) => (
                   <p key={idx} className="leading-relaxed">
                     {para}
@@ -217,7 +217,7 @@ export default function LeadershipMessagesPage() {
                 </div>
               </div>
 
-              <div className="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed font-sans font-normal">
+              <div className="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed font-sans font-normal text-justify">
                 {secretaryMessage.paragraphs.map((para, idx) => (
                   <p key={idx} className="leading-relaxed">
                     {para}

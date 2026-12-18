@@ -24,8 +24,8 @@ export default function AboutPage() {
               />
             </div>
 
-            <div>
-              <h2 className="section-title">About the College</h2>
+            <div className="text-justify">
+              <h2 className="section-title text-left">About the College</h2>
 
               <p className="text-muted-foreground leading-relaxed mb-4">
                 Chhotanagpur Inter College, Dugda is a distinguished educational
@@ -90,14 +90,14 @@ export default function AboutPage() {
                 <h2 className="text-2xl font-bold">Vision</h2>
               </div>
 
-              <p className="text-muted-foreground leading-relaxed">
+              <p className="text-muted-foreground leading-relaxed text-justify">
                 The vision of Chhotanagpur Inter College, Dugda is to become a
                 leading center of quality education that promotes academic
                 excellence, ethical values, and social responsibility among
                 students.
               </p>
 
-              <p className="text-muted-foreground leading-relaxed mt-4">
+              <p className="text-muted-foreground leading-relaxed mt-4 text-justify">
                 The college aims to empower young minds with knowledge,
                 skills, and character so that they can confidently face
                 the challenges of the modern world and contribute
@@ -149,7 +149,7 @@ export default function AboutPage() {
                 </p>
               </div>
 
-              <div className="lg:col-span-2">
+              <div className="lg:col-span-2 text-justify">
                 <p className="text-muted-foreground leading-relaxed mb-4">
                   It gives me immense pleasure to present the prospectus of
                   Chhotanagpur Inter College, Dugda, Bokaro, an institution

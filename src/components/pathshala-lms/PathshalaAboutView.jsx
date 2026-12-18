@@ -48,7 +48,7 @@ export default function PathshalaAboutView({ setActiveTab }) {
             <div className="w-14 h-1 bg-[#00897B] mt-2 rounded-full"></div>
           </div>
 
-          <div className="space-y-4 text-base sm:text-lg text-slate-700 leading-relaxed max-w-4xl">
+          <div className="space-y-4 text-base sm:text-lg text-slate-700 leading-relaxed max-w-4xl text-justify">
             <p className="font-medium text-slate-800 text-lg sm:text-xl">
               Maa Sumitra Ki Pathshala (LMS) is a flagship digital initiative of <strong>Maa Sumitra Ki Pathshala</strong> under <strong>Manju Aryan Educational & Welfare Society</strong>, designed to democratize access to quality education and skill development.
             </p>
@@ -69,7 +69,7 @@ export default function PathshalaAboutView({ setActiveTab }) {
                 <Eye size={24} />
               </div>
               <h3 className="text-xl font-bold text-slate-900 mb-2 font-serif">Our Vision</h3>
-              <p className="text-slate-700 leading-relaxed text-sm sm:text-base">
+              <p className="text-slate-700 leading-relaxed text-sm sm:text-base text-justify">
                 To establish Bokaro and Jharkhand as a hub for digital excellence and knowledge-based empowerment, ensuring 'Education at Every Doorstep' reaches every child and aspiring student.
               </p>
             </div>
@@ -81,7 +81,7 @@ export default function PathshalaAboutView({ setActiveTab }) {
                 <Target size={24} />
               </div>
               <h3 className="text-xl font-bold text-slate-900 mb-2 font-serif">Our Mission</h3>
-              <p className="text-slate-700 leading-relaxed text-sm sm:text-base">
+              <p className="text-slate-700 leading-relaxed text-sm sm:text-base text-justify">
                 To provide a comprehensive, transparent, and user-friendly digital ecosystem for education, fostering continuous skill enhancement and preparing our youth for the challenges of tomorrow.
               </p>
             </div>

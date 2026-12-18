@@ -38,11 +38,11 @@ export default function PathshalaPrivacyView({ setActiveTab }) {
           <div className="w-14 h-1 bg-[#00897B] mt-2 rounded-full"></div>
         </div>
 
-        <p className="text-slate-700 leading-relaxed text-sm sm:text-base mb-8">
+        <p className="text-slate-700 leading-relaxed text-sm sm:text-base mb-8 text-justify">
           Welcome to <strong>Maa Sumitra Ki Pathshala</strong>. Your privacy is paramount to us. This Privacy Policy details how we collect, utilize, and protect your student data when you access or interact with our learning management system.
         </p>
 
-        <div className="space-y-6 text-slate-700 text-sm sm:text-base leading-relaxed">
+        <div className="space-y-6 text-slate-700 text-sm sm:text-base leading-relaxed text-justify">
           <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
             <h3 className="font-bold text-base sm:text-lg text-slate-900 mb-2 font-serif">1. Information We Collect</h3>
             <p className="text-slate-600 text-xs sm:text-sm mb-2">
